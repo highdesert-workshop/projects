@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.1 (Snapmaker U1 / Snorca 2.4.1)</title>
+  <title>HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.2 (Snapmaker U1 / Snorca 2.4.1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -107,7 +107,7 @@
       <div class="flex flex-wrap items-center gap-2.5">
         <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white">HAM RADIO 3D-PRINT BADGE GENERATOR</h1>
         <span class="px-2.5 py-0.5 text-[11px] mono font-semibold rounded-full bg-[#1a253b] text-[#ffd100] border border-[#ffd100]/30">
-          rev1.1 — Snapmaker U1 / Snorca 2.4.1
+          rev1.2 — Snapmaker U1 / Snorca 2.4.1
         </span>
       </div>
     </div>
@@ -159,8 +159,8 @@
           <div>
             <label for="selFont" class="block text-xs text-slate-300 font-medium mb-1">Typography Style</label>
             <select id="selFont" class="studio-input w-full rounded-lg px-3 py-1.5 text-xs font-medium">
-              <option value="rounded" selected>Rounded Technical Bold (Default)</option>
-              <option value="sans">Classic Block Sans</option>
+              <option value="rounded">Rounded Technical Bold</option>
+              <option value="sans" selected>Classic Block Sans (Default)</option>
               <option value="slab">Heavy Slab</option>
             </select>
           </div>
@@ -225,7 +225,7 @@
 
         <select id="selMount" class="studio-input w-full rounded-lg px-3 py-2 text-xs font-semibold">
           <option value="feet" selected>1. Loose Snap-In Desk Feet (0.80 mm Pockets + 2 Feet)</option>
-          <option value="kickstand">2. Print-in-Place Perimeter Kickstand (rev1.1 Conical Clevis)</option>
+          <option value="kickstand">2. Print-in-Place Perimeter Kickstand (rev1.2 Conical Clevis)</option>
           <option value="flat">3. Flat Solid Back (Adhesive Bar / Velcro)</option>
           <option value="guide">4. Pin / Bar-Magnet Alignment Guide (45×13×0.4 mm)</option>
           <option value="magnets">5. Recessed Disc Magnet Pockets (Ø10.2 × 1.60 mm)</option>
@@ -408,10 +408,10 @@
 
   <script>
     /* =========================================================================
-       HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.1 (2026-12-23)
+       HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.2 (2026-12-23)
        Target Hardware: Snapmaker U1 (0.4 mm Standard Toolheads, Textured PEI)
        Target Slicer:   Snapmaker Orca (Snorca 2.4.1)
-       Upgrade rev1.1:  Bench-Verified Option B (3.20 mm Flush) Double-Shear
+       Upgrade rev1.2:  Bench-Verified Option B (3.20 mm Flush) Double-Shear
                         Conical Clevis Hinge & 45.0° Hard Compression Stop
        ========================================================================= */
 
@@ -425,7 +425,7 @@
       plaque: { key: 'plaque', label: 'Shack Plaque', w: 165.0, h: 76.0, scale: 2.00, estGrams: 46.8, estMins: 98, res: 5.2 }
     };
 
-    // Locked rev1.1 Double-Shear Conical Clevis Constants (mm) — 1:1 with bench-tested coupon
+    // Locked rev1.2 Double-Shear Conical Clevis Constants (mm) — 1:1 with bench-tested coupon
     const HINGE_SPEC = {
       gapXY:       0.40,  // Lateral XY print-in-place clearance gap
       legW:        3.60,  // Swinging U-frame leg & barrel width (9 lines @ 0.4 mm)
@@ -461,9 +461,9 @@
         card: '0.80 mm shallow rear catch pockets + 2× side-printed 18° feet placed beside badge on the Snapmaker U1 PEI bed.'
       },
       kickstand: {
-        title: 'rev1.1 Conical Clevis Kickstand',
+        title: 'rev1.2 Conical Clevis Kickstand',
         hint: 'Bench-verified Option B (3.20 mm flush) double-shear conical clevis hinges at upper outer corners + 3.60 mm wide swinging U-frame with 0.30 mm radial cone clearance and flat-on-flat 45.0° hard compression stop. Exported flat at 0° as one Toolhead 1 mesh so Snorca never drops floating parts.',
-        card: 'rev1.1 Double-Shear Conical Clevis: 0.30 mm radial gap, 3-layer roof/floor (Z=0.54/2.66), 45.0° flat compression stop.'
+        card: 'rev1.2 Double-Shear Conical Clevis: 0.30 mm radial gap, 3-layer roof/floor (Z=0.54/2.66), 45.0° flat compression stop.'
       },
       flat: {
         title: 'Flat Solid Back',
@@ -496,7 +496,7 @@
       callsign: 'W1AW',
       name: 'OPERATOR',
       qth: 'CITY, ST',
-      font: 'rounded',
+      font: 'sans',
       size: 'small',
       emblem: 'arrl_zia',
       mount: 'feet',
@@ -759,7 +759,7 @@
     // 4. WATERTIGHT MANIFOLD 3D MESH ENGINES
     //    (A) T-Junction-Free 2D Interval Grid Extruder for Typography/Emblems/Slab
     //    (B) Exact Signed-Distance-Field Marching-Cubes / SurfaceNet Manifold
-    //        Extractor for the rev1.1 Double-Shear Conical Clevis & Pockets!
+    //        Extractor for the rev1.2 Double-Shear Conical Clevis & Pockets!
     // -------------------------------------------------------------------------
     function getFontStack(fontKey) {
       if (fontKey === 'slab') return '"Roboto Slab", Georgia, serif';
@@ -950,7 +950,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. REV 1.1 DOUBLE-SHEAR CONICAL CLEVIS & SWINGING U-FRAME MESH GENERATOR
+    // 5. REV 1.2 DOUBLE-SHEAR CONICAL CLEVIS & SWINGING U-FRAME MESH GENERATOR
     //    Uses Dual-Contouring / SurfaceNets Isosurface Extraction over the exact
     //    bench-tested SDF equations! SurfaceNets guarantees 100% closed,
     //    watertight, 2-manifold meshes with exact sharp Z=0.00 / Z=3.20 clamping.
@@ -1118,7 +1118,7 @@
     }
 
     /**
-     * Builds the symmetrical left & right rev1.1 Fixed Double-Shear Clevis Ears + Conical Pins
+     * Builds the symmetrical left & right rev1.2 Fixed Double-Shear Clevis Ears + Conical Pins
      * AND the Swinging 3.60 mm U-Frame Kickstand (with internal conical pockets & 45° stop nose).
      * Returns separate watertight meshes for Fixed Clevis Ears and Swinging U-Frame so the 3D
      * preview can interactively animate the U-frame folding from 0° to 45°, while .3MF export
@@ -1986,7 +1986,7 @@
       const coreBaseMesh = buildManifoldFromIntervalGrid(nx, ny, pixelMM, baseZBot, baseZTop);
       const reliefMesh   = buildManifoldFromIntervalGrid(nx, ny, pixelMM, relZBot, relZTop);
 
-      // E. ATTACH REV 1.1 DOUBLE-SHEAR CONICAL CLEVIS KICKSTAND OR LOOSE SNAP-IN FEET
+      // E. ATTACH REV 1.2 DOUBLE-SHEAR CONICAL CLEVIS KICKSTAND OR LOOSE SNAP-IN FEET
       let kickstandData = null;
       let feetData = null;
       let exportBaseMesh = coreBaseMesh;
@@ -2462,7 +2462,7 @@
 
       const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
-  <metadata name="Application">Snapmaker Orca (Snorca 2.4.1) — Ham Radio 3D-Print Badge Generator rev1.1</metadata>
+  <metadata name="Application">Snapmaker Orca (Snorca 2.4.1) — Ham Radio 3D-Print Badge Generator rev1.2</metadata>
   <metadata name="Title">${escapeXml(assemblyName)}</metadata>
   <metadata name="CreationDate">2026-12-23</metadata>
   <metadata name="TargetPrinter">Snapmaker U1 (0.4 mm Standard Toolheads, Textured PEI Plate, 0.20 mm Layer)</metadata>
@@ -2522,7 +2522,7 @@ ${partConfigXml}
       const buf = new ArrayBuffer(84 + triCount * 50);
       const dv = new DataView(buf);
 
-      const hdr = 'Snapmaker U1 Ham Badge STL - Snorca 2.4.1 rev1.1';
+      const hdr = 'Snapmaker U1 Ham Badge STL - Snorca 2.4.1 rev1.2';
       for (let i = 0; i < 80; i++) {
         dv.setUint8(i, i < hdr.length ? hdr.charCodeAt(i) : 32);
       }
@@ -2611,7 +2611,7 @@ ${partConfigXml}
       const isFeet = state.mount === 'feet';
       const isLanyard = state.mount === 'lanyard';
 
-      // Exact outer dimensions including rev1.1 outer clevis cheeks & U-frame when active
+      // Exact outer dimensions including rev1.2 outer clevis cheeks & U-frame when active
       const outW = isKick ? (tier.w + 14.0) : tier.w;
       const outH = isKick ? (tier.h + 4.0) : (isLanyard ? tier.h + 5.6 : tier.h);
 
