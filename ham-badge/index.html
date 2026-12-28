@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.2 (Snapmaker U1 / Snorca 2.4.1)</title>
+  <title>Custom Ham Radio Callsign Badge Maker (REV 1.3) | High Desert Workshop</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -95,7 +95,8 @@
 
   <!-- TOP HEADER BAR -->
   <header class="h-auto lg:h-14 px-4 py-2.5 lg:py-0 bg-[#0e1422] border-b border-[#23304a] flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="../index.html" class="px-2.5 py-1 rounded-lg bg-[#19243a] hover:bg-[#22314f] border border-[#31446b] text-xs font-semibold text-[#ffd100] transition no-underline shrink-0">&larr; Return to High Desert Workshop</a>
       <!-- Badge App Icon -->
       <div class="w-9 h-9 rounded-lg bg-[#ffd100]/15 border border-[#ffd100]/60 flex items-center justify-center text-[#ffd100] shrink-0 shadow-sm">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -105,9 +106,9 @@
         </svg>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white">HAM RADIO 3D-PRINT BADGE GENERATOR</h1>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white">Ham Radio Callsign Badge Maker</h1>
         <span class="px-2.5 py-0.5 text-[11px] mono font-semibold rounded-full bg-[#1a253b] text-[#ffd100] border border-[#ffd100]/30">
-          rev1.2 — Snapmaker U1 / Snorca 2.4.1
+          REV 1.3
         </span>
       </div>
     </div>
@@ -115,7 +116,7 @@
     <div class="flex items-center gap-2.5">
       <div class="px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 flex items-center gap-2 text-xs text-emerald-300 font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Status: Multi-Part .3MF Ready (0.4 mm Nozzle / 0.20 mm Layer)</span>
+        <span>Ready to Print &bull; Two-Color .3MF</span>
       </div>
     </div>
   </header>
@@ -129,8 +130,8 @@
       <!-- SECTION 1: BADGE TEXT & TYPOGRAPHY -->
       <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">1. Badge Text &amp; Typography</h2>
-          <span class="text-[11px] text-slate-400 mono">Auto-Fit Kerning</span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">1. Your Callsign &amp; Info</h2>
+          <span class="text-[11px] text-slate-400">Auto-Sizes to Fit</span>
         </div>
 
         <div class="grid grid-cols-1 gap-2.5">
@@ -143,13 +144,13 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="inpName" class="block text-xs text-slate-300 font-medium mb-1">Operator Name</label>
+              <label for="inpName" class="block text-xs text-slate-300 font-medium mb-1">First Name / Handle</label>
               <input id="inpName" type="text" maxlength="18" value="OPERATOR"
                 class="studio-input w-full rounded-lg px-3 py-1.5 text-sm font-semibold"
                 placeholder="OPERATOR" />
             </div>
             <div>
-              <label for="inpQth" class="block text-xs text-slate-300 font-medium mb-1">QTH / Location</label>
+              <label for="inpQth" class="block text-xs text-slate-300 font-medium mb-1">City, State (or Club)</label>
               <input id="inpQth" type="text" maxlength="28" value="CITY, ST"
                 class="studio-input w-full rounded-lg px-3 py-1.5 text-sm font-semibold"
                 placeholder="CITY, ST" />
@@ -157,9 +158,9 @@
           </div>
 
           <div>
-            <label for="selFont" class="block text-xs text-slate-300 font-medium mb-1">Typography Style</label>
+            <label for="selFont" class="block text-xs text-slate-300 font-medium mb-1">Lettering Style</label>
             <select id="selFont" class="studio-input w-full rounded-lg px-3 py-1.5 text-xs font-medium">
-              <option value="rounded">Rounded Technical Bold</option>
+              <option value="rounded">Friendly Rounded Bold</option>
               <option value="sans" selected>Classic Block Sans (Default)</option>
               <option value="slab">Heavy Slab</option>
             </select>
@@ -170,7 +171,7 @@
       <!-- SECTION 2: SIZE TIER -->
       <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">2. Size Tier (2.17:1 Aspect Ratio)</h2>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">2. Badge or Desk Plaque Size</h2>
           <span id="lblScaleFactor" class="text-[11px] mono text-slate-400">1.00×</span>
         </div>
 
@@ -183,13 +184,13 @@
 
         <div class="bg-[#0d1320] border border-[#22304a] rounded-lg px-3 py-2 text-[11px] mono text-slate-300 space-y-1">
           <div class="flex items-center justify-between">
-            <span>Footprint: <strong id="lblFootprint" class="text-[#ffd100]">82.5 × 38.0 mm</strong></span>
-            <span>Total Z: <strong class="text-white">3.20 mm</strong></span>
+            <span>Size: <strong id="lblFootprint" class="text-[#ffd100]">82.5 × 38.0 mm</strong></span>
+            <span>Thickness: <strong class="text-white">3.2 mm</strong></span>
           </div>
-          <div>Base: <span class="text-amber-300">0.00–2.40 mm</span> | Relief: <span class="text-rose-400">2.40–3.20 mm</span></div>
+          <div>Background Plate: <span class="text-amber-300">2.4 mm</span> | Raised Letters: <span class="text-rose-400">+0.8 mm</span></div>
           <div class="flex items-center justify-between text-slate-400 pt-0.5 border-t border-[#1b273d]">
             <span>Est. Time: <strong id="lblTime" class="text-sky-300">~38 min</strong></span>
-            <span>Est. Mass: <strong id="lblWeight" class="text-emerald-300">~12.8 g PLA</strong></span>
+            <span>Plastic Used: <strong id="lblWeight" class="text-emerald-300">~12.8 g PLA</strong></span>
           </div>
         </div>
       </section>
@@ -197,8 +198,8 @@
       <!-- SECTION 3: LEFT EMBLEM SELECTION -->
       <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">3. Left Emblem Selection</h2>
-          <span class="text-[11px] text-slate-400 mono">&ge; 0.85 mm Traces</span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">3. Left-Side Radio Graphic</h2>
+          <span class="text-[11px] text-slate-400">Crisp 0.4 mm Nozzle Lines</span>
         </div>
 
         <select id="selEmblem" class="studio-input w-full rounded-lg px-3 py-1.5 text-xs font-semibold">
@@ -209,7 +210,7 @@
           <option value="zia_globe">5. Zia + DX Globe</option>
           <option value="zia_wave">6. Zia + Digital Waveform</option>
           <option value="arrl_zia" selected>7. ARRL Diamond Zia Fusion (Default)</option>
-          <option value="none">8. Plain Text Only (Centered Typography)</option>
+          <option value="none">8. No Graphic (Centered Callsign &amp; Name)</option>
         </select>
 
         <!-- 4x2 Visual Thumbnail Grid -->
@@ -219,18 +220,18 @@
       <!-- SECTION 4: MOUNTING & DISPLAY -->
       <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">4. Mounting &amp; Display</h2>
-          <span class="text-[11px] text-emerald-400 mono">Zero Supports</span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">4. How Will You Wear or Display It?</h2>
+          <span class="text-[11px] text-emerald-400">No Supports Needed!</span>
         </div>
 
         <select id="selMount" class="studio-input w-full rounded-lg px-3 py-2 text-xs font-semibold">
-          <option value="feet" selected>1. Loose Snap-In Desk Feet (0.80 mm Pockets + 2 Feet)</option>
-          <option value="kickstand">2. Print-in-Place Perimeter Kickstand (rev1.2 Conical Clevis)</option>
-          <option value="flat">3. Flat Solid Back (Adhesive Bar / Velcro)</option>
-          <option value="guide">4. Pin / Bar-Magnet Alignment Guide (45×13×0.4 mm)</option>
-          <option value="magnets">5. Recessed Disc Magnet Pockets (Ø10.2 × 1.60 mm)</option>
-          <option value="lanyard">6. Top Lanyard Slot (14.0 × 3.5 mm Tab)</option>
-          <option value="m3holes">7. Go-Box / Wall Mount (4× Corner M3 Countersunk Holes)</option>
+          <option value="feet" selected>1. Snap-In Desk Stand Feet (Prints 2 Little Feet Beside Badge)</option>
+          <option value="kickstand">2. Built-In Fold-Out Desk Kickstand (Prints All in One Piece!)</option>
+          <option value="flat">3. Flat Smooth Back (For Stick-On Magnet Bars or Velcro)</option>
+          <option value="guide">4. Alignment Outline on Back (For Gluing a 45×13 mm Name-Tag Magnet)</option>
+          <option value="magnets">5. Round Magnet Pockets on Back (Fits Two 10×1.5 mm Fridge Magnets)</option>
+          <option value="lanyard">6. Top Lanyard Slot (Clips Right onto Your Hamfest Lanyard)</option>
+          <option value="m3holes">7. Shack Wall or Go-Box Plaque (4 Corner Screw Holes)</option>
         </select>
 
         <p id="lblMountHint" class="text-[11px] text-slate-300 leading-relaxed bg-[#0d1320] border border-[#22304a] rounded-lg px-2.5 py-2"></p>
@@ -239,15 +240,15 @@
       <!-- SECTION 5: FILAMENT & TOOLHEAD MAPPING -->
       <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">5. Filament &amp; Toolhead Mapping</h2>
-          <span class="text-[11px] text-slate-400 mono">Snapmaker U1</span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">5. Pick Your Two Plastic Colors</h2>
+          <span class="text-[11px] text-slate-400">2-Color Print</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div class="bg-[#0d1320] border border-[#24324d] rounded-lg p-2 flex items-center gap-2.5">
             <input id="colBase" type="color" value="#FFD100" class="w-8 h-8 rounded shrink-0" />
             <div class="min-w-0">
-              <div class="text-[11px] font-bold text-slate-200 truncate">Toolhead 1 (Base)</div>
+              <div class="text-[11px] font-bold text-slate-200 truncate">Color 1 (Background)</div>
               <div id="hexBase" class="text-[10px] mono text-amber-300 truncate">#FFD100 • Base/Feet</div>
             </div>
           </div>
@@ -255,7 +256,7 @@
           <div class="bg-[#0d1320] border border-[#24324d] rounded-lg p-2 flex items-center gap-2.5">
             <input id="colRelief" type="color" value="#D32F2F" class="w-8 h-8 rounded shrink-0" />
             <div class="min-w-0">
-              <div class="text-[11px] font-bold text-slate-200 truncate">Toolhead 2 (Relief)</div>
+              <div class="text-[11px] font-bold text-slate-200 truncate">Color 2 (Letters &amp; Border)</div>
               <div id="hexRelief" class="text-[10px] mono text-rose-400 truncate">#D32F2F • Rim/Text</div>
             </div>
           </div>
@@ -263,7 +264,7 @@
 
         <label class="flex items-center gap-2.5 pt-1 cursor-pointer text-xs text-slate-200">
           <input id="chkIncludeRim" type="checkbox" checked class="w-4 h-4 accent-[#ffd100] rounded cursor-pointer" />
-          <span>Include Raised Outer Perimeter Rim (2.40–3.20 mm)</span>
+          <span>Add Raised Border Frame Around Edge</span>
         </label>
       </section>
 
@@ -286,10 +287,10 @@
               Back 3D View
             </button>
             <button data-view="xray" class="view-pill px-3 py-1.5 rounded-lg text-xs">
-              Hinge X-Ray / Slicer Z-Layers
+              Inside Cutaway View
             </button>
             <button data-view="plate" class="view-pill px-3 py-1.5 rounded-lg text-xs">
-              Plate Layout (.3MF Preview)
+              Print Bed View
             </button>
           </div>
 
@@ -337,7 +338,7 @@
           </div>
           <p id="cardMountDesc" class="text-[11px] text-slate-300 leading-snug"></p>
           <div class="mt-2 pt-2 border-t border-[#22314d] flex items-center justify-between text-[10px] mono text-slate-400">
-            <span>Mesh: <strong class="text-emerald-400">100% Manifold</strong></span>
+            <span>3D File: <strong class="text-emerald-400">Ready to Slice</strong></span>
             <span id="lblTriCount">0 tris</span>
           </div>
         </div>
@@ -345,7 +346,7 @@
         <!-- REBUILD / BUSY OVERLAY -->
         <div id="busyBadge" class="hidden absolute bottom-3 left-3.5 bg-[#11192b]/95 border border-[#ffd100]/50 text-[#ffd100] px-3 py-1.5 rounded-lg text-xs mono flex items-center gap-2 shadow-lg">
           <span class="w-2 h-2 rounded-full bg-[#ffd100] animate-ping"></span>
-          <span id="busyText">Compiling watertight manifold 3D mesh...</span>
+          <span id="busyText">Updating your 3D badge preview...</span>
         </div>
 
         <!-- CAMERA HINT -->
@@ -359,18 +360,18 @@
         <!-- Print Spec Summary -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
           <div>
-            <span class="text-slate-400">Printer / Slicer:</span>
-            <strong class="text-white">Snapmaker U1 / Snapmaker Orca (Snorca 2.4.1)</strong>
+            <span class="text-slate-400">Works Great In:</span>
+            <strong class="text-white">OrcaSlicer / Snapmaker Orca / PrusaSlicer</strong>
           </div>
           <span class="hidden sm:inline text-slate-600">•</span>
           <div>
-            <span class="text-slate-400">Assembly:</span>
+            <span class="text-slate-400">Parts Included:</span>
             <strong id="specParts" class="text-amber-300">Base + Relief + 2 Feet</strong>
           </div>
           <span class="hidden sm:inline text-slate-600">•</span>
           <div>
-            <span class="text-slate-400">Top Finish:</span>
-            <strong class="text-emerald-300">Rectilinear Ironing (0.20 mm)</strong>
+            <span class="text-slate-400">Recommended Plastic:</span>
+            <strong class="text-emerald-300">Standard PLA or PETG (0.20 mm Layer)</strong>
           </div>
         </div>
 
@@ -391,9 +392,9 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              EXPORT MULTI-PART .3MF (Snapmaker U1 / Snorca)
+              DOWNLOAD READY-TO-PRINT .3MF BADGE
             </span>
-            <span class="text-[10px] font-semibold text-slate-800">Auto-mapped Toolhead 1 + Toolhead 2 for Snorca 2.4.1</span>
+            <span class="text-[10px] font-semibold text-slate-800">Opens with Background + Raised Letters Already Lined Up!</span>
           </button>
         </div>
       </footer>
