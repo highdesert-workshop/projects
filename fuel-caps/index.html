@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Artifact: highdesert_rego7141_web_index_rev1_1_2026_12_27.html -->
+  <!-- Artifact: highdesert_rego7141_web_index_rev1_2_2026_12_27.html -->
   <title>RegO 7141 Propane Cap &amp; Plug Suite | High Desert Workshop</title>
   <style>
     :root {
-      --bg: #0f1419; --panel: #171f27; --border: #2a3644;
+      --bg: #0f1419; --panel: #171f27; --panel-alt: #121820; --border: #2a3644;
       --text: #e6edf3; --muted: #8b98a5; --accent: #f59e0b;
-      --accent-hover: #fbbf24; --code-bg: #11161d;
+      --accent-hover: #fbbf24; --code-bg: #0b0f14; --blue: #7dd3fc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -17,38 +17,68 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
       line-height: 1.55; padding: 2rem 1.25rem;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.25rem; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.1rem; }
     .back:hover { text-decoration: underline; }
-    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.95rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.96rem; max-width: 780px; }
     .panel {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 1.35rem; margin-bottom: 1.25rem;
     }
-    h2 { font-size: 1.12rem; margin-bottom: 0.85rem; color: var(--text); }
+    h2 { font-size: 1.12rem; margin-bottom: 0.9rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .diagram-card {
+      background: var(--panel-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem; text-align: center;
+    }
+    .diagram-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .diagram-cap { font-size: 0.81rem; color: var(--muted); margin-top: 0.45rem; }
+    svg { width: 100%; height: auto; max-height: 235px; display: block; margin: 0 auto; }
     ul { list-style: none; }
     li.dl-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+      gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    li.dl-row:last-child { border-bottom: none; }
-    .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: #7dd3fc; }
-    .fdesc { font-size: 0.85rem; color: var(--muted); max-width: 580px; }
+    li.dl-row:last-child { border-bottom: none; padding-bottom: 0.2rem; }
+    .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; color: var(--blue); font-weight: 600; }
+    .fdesc { font-size: 0.85rem; color: var(--muted); max-width: 600px; margin-top: 0.15rem; }
     .btn {
-      text-decoration: none; font-weight: 600; font-size: 0.82rem;
-      padding: 0.45rem 0.85rem; border-radius: 6px;
+      text-decoration: none; font-weight: 600; font-size: 0.84rem;
+      padding: 0.55rem 1rem; border-radius: 6px;
       background: var(--accent); color: #111827; white-space: nowrap;
     }
     .btn:hover { background: var(--accent-hover); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem; margin-bottom: 0.9rem;
+    }
+    .step-box {
+      background: var(--panel-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.95rem;
+    }
+    .step-num {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem; font-weight: 700; color: #111827; background: var(--accent);
+      padding: 0.12rem 0.48rem; border-radius: 4px; margin-bottom: 0.45rem;
+    }
+    .step-box h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .step-box p { font-size: 0.84rem; color: var(--muted); }
     pre {
       background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.9rem; overflow-x: auto;
+      border-radius: 6px; padding: 0.85rem 1rem; overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.83rem; color: #d1d5db; margin-top: 0.6rem;
+      font-size: 0.82rem; color: #d1d5db;
     }
-    .specs li { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.45rem; list-style: disc; margin-left: 1.25rem; }
+    .specs li { color: var(--muted); font-size: 0.89rem; margin-bottom: 0.5rem; list-style: disc; margin-left: 1.25rem; }
     .specs strong { color: var(--text); }
   </style>
 </head>
@@ -56,36 +86,153 @@
   <div class="container">
     <a class="back" href="../index.html">&larr; Back to High Desert Workshop</a>
     <h1>RegO 7141 Propane Cap &amp; Plug CAD Suite (REV 1.4)</h1>
-    <p class="sub">Parametric Python mesh generator for UV-resistant ASA 7141F male hose plugs and 7141M female tank dust caps with arched multi-color text inlays, free-spinning M3 pivot sleeves, and 90A TPU tether keepers.</p>
+    <p class="sub">Parametric Python SDF mesh generator for UV-stable two-color ASA <strong>7141F male liquid-hose dust plugs</strong> and <strong>7141M female tank-valve dust caps</strong> with flush arched tail-number inlays, free-spinning M3 pivot sleeves, and 90A TPU tether keepers.</p>
 
+    <!-- VISUAL OVERVIEW DIAGRAMS -->
+    <div class="hero-grid">
+      <!-- Card 1: Top-Down Cap, Plug & TPU Keeper Layout -->
+      <div class="diagram-card">
+        <div class="diagram-title">Face-Down Multi-Color Inlay &amp; TPU Keeper Overview</div>
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RegO 7141 Cap and Plug Face Diagram">
+          <defs>
+            <path id="archLeft" d="M 68,108 A 42,42 0 1,1 152,108" />
+            <path id="archRight" d="M 263,108 A 47,47 0 1,1 357,108" />
+          </defs>
+          <!-- TPU Tether Straps (Background) -->
+          <path d="M 110,108 L 110,185" stroke="#64748b" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="110" cy="188" r="18" fill="none" stroke="#64748b" stroke-width="7"/>
+          <circle cx="110" cy="188" r="11" fill="#121820"/>
+          <path d="M 310,108 L 310,185" stroke="#64748b" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="310" cy="188" r="21" fill="none" stroke="#64748b" stroke-width="7"/>
+          <circle cx="310" cy="188" r="14" fill="#121820"/>
+
+          <!-- 7141F Hose Plug (Left - Black Body / Yellow Inlay) -->
+          <circle cx="110" cy="105" r="56" fill="#1e242b" stroke="#f59e0b" stroke-width="2.5"/>
+          <circle cx="110" cy="105" r="50" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text fill="#f59e0b" font-family="monospace" font-weight="bold" font-size="15.5" letter-spacing="3.5">
+            <textPath href="#archLeft" startOffset="50%" text-anchor="middle">N123AB</textPath>
+          </text>
+          <text x="110" y="143" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="10.5" font-weight="bold">7141F PLUG</text>
+          <!-- M3 Screw Head -->
+          <circle cx="110" cy="105" r="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+          <polygon points="110,99 115,102 115,108 110,111 105,108 105,102" fill="#1e293b"/>
+
+          <!-- 7141M Tank Cap (Right - Yellow Body / Black Inlay) -->
+          <circle cx="310" cy="105" r="62" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
+          <circle cx="310" cy="105" r="55" fill="none" stroke="#a16207" stroke-width="1.8" stroke-dasharray="7 4"/>
+          <text fill="#111827" font-family="monospace" font-weight="bold" font-size="16.5" letter-spacing="4">
+            <textPath href="#archRight" startOffset="50%" text-anchor="middle">N123AB</textPath>
+          </text>
+          <text x="310" y="146" text-anchor="middle" fill="#111827" font-family="monospace" font-size="10.5" font-weight="bold">7141M CAP</text>
+          <!-- M3 Screw Head -->
+          <circle cx="310" cy="105" r="11" fill="#475569" stroke="#e2e8f0" stroke-width="1.5"/>
+          <polygon points="310,99 315,102 315,108 310,111 305,108 305,102" fill="#1e293b"/>
+
+          <!-- Labels -->
+          <text x="110" y="26" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">7141F Male Hose Plug</text>
+          <text x="310" y="26" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">7141M Female Tank Cap</text>
+          <text x="210" y="206" text-anchor="middle" fill="#94a3b8" font-size="10.5">90A TPU Tether Keepers</text>
+        </svg>
+        <div class="diagram-cap">Flush first-layer multi-color ASA text inlay (invert color pairing as desired in slicer).</div>
+      </div>
+
+      <!-- Card 2: Cross-Section of Free-Spinning Center Pivot -->
+      <div class="diagram-card">
+        <div class="diagram-title">Free-Spinning M3 Shoulder-Sleeve Pivot Stack</div>
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M3 Free Spinning Pivot Cross Section">
+          <!-- TPU Keeper Layer (Top around sleeve) -->
+          <rect x="85" y="54" width="76" height="22" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="219" y="54" width="76" height="22" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
+
+          <!-- ASA Cap Body Cross Section -->
+          <path d="M 65,80 L 166,80 L 166,132 L 154,132 L 154,154 L 92,154 L 92,192 L 65,192 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+          <path d="M 315,80 L 214,80 L 214,132 L 226,132 L 226,154 L 288,154 L 288,192 L 315,192 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+
+          <!-- ASA Top-Hat Shoulder Sleeve (Cyan highlight) -->
+          <path d="M 152,44 L 178,44 L 178,80 L 167,80 L 167,52 L 152,52 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
+          <path d="M 228,44 L 202,44 L 202,80 L 213,80 L 213,52 L 228,52 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
+
+          <!-- M3x12 Screw (Steel) -->
+          <rect x="160" y="28" width="60" height="15" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
+          <rect x="179" y="43" width="22" height="118" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+
+          <!-- Internal M3 Nyloc Nut inside Hex Pocket -->
+          <rect x="157" y="133" width="22" height="20" rx="2" fill="#f59e0b"/>
+          <rect x="201" y="133" width="22" height="20" rx="2" fill="#f59e0b"/>
+
+          <!-- Callout Lines & Labels -->
+          <line x1="221" y1="35" x2="305" y2="35" stroke="#94a3b8" stroke-width="1"/>
+          <text x="309" y="38" fill="#e6edf3" font-size="10.5" text-anchor="start">M3&times;12 Screw</text>
+
+          <line x1="229" y1="48" x2="305" y2="56" stroke="#7dd3fc" stroke-width="1"/>
+          <text x="309" y="59" fill="#7dd3fc" font-size="10.5" text-anchor="start">ASA Top-Hat Sleeve</text>
+
+          <line x1="295" y1="66" x2="305" y2="77" stroke="#94a3b8" stroke-width="1"/>
+          <text x="309" y="80" fill="#cbd5e1" font-size="10.5" text-anchor="start">90A TPU Keeper Eye</text>
+
+          <line x1="298" y1="112" x2="305" y2="112" stroke="#f59e0b" stroke-width="1"/>
+          <text x="309" y="115" fill="#e6edf3" font-size="10.5" text-anchor="start">ASA Cap / Plug Body</text>
+
+          <line x1="224" y1="143" x2="305" y2="143" stroke="#f59e0b" stroke-width="1"/>
+          <text x="309" y="146" fill="#fbbf24" font-size="10.5" text-anchor="start">Captive M3 Nyloc Nut</text>
+        </svg>
+        <div class="diagram-cap">Screw clamps the rigid sleeve against the cap boss—allowing 360&deg; spin with zero TPU pinch.</div>
+      </div>
+    </div>
+
+    <!-- DOWNLOADS -->
     <section class="panel">
-      <h2>Downloads</h2>
+      <h2>1. Download CAD Script &amp; Hardware STLs</h2>
       <ul>
         <li class="dl-row">
           <div>
             <div class="fname">rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</div>
-            <div class="fdesc">Parametric Python mesh generator (edit tail number / custom label text, outputs body + inlay STLs)</div>
+            <div class="fdesc">Parametric Python SDF mesh generator &mdash; customize your aircraft tail number or tank ID to generate matching cap, plug, and flush text-inlay STLs.</div>
           </div>
           <a class="btn" href="./rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py" download>Download .PY</a>
         </li>
         <li class="dl-row">
           <div>
             <div class="fname">rego7141_hardware_stls_rev1_4.zip (9.9 MB)</div>
-            <div class="fdesc">Includes ASA M3 top-hat shoulder sleeve STL, 7141F hose keeper 90A TPU STL, and 7141M tank keeper 90A TPU STL</div>
+            <div class="fdesc">Ready-to-slice companion STLs: ASA M3 top-hat shoulder sleeve, 7141F liquid-hose 90A TPU keeper, and 7141M cylinder-valve 90A TPU keeper.</div>
           </div>
           <a class="btn" href="./rego7141_hardware_stls_rev1_4.zip" download>Download .ZIP</a>
         </li>
       </ul>
     </section>
 
+    <!-- 3-STEP WORKFLOW -->
     <section class="panel">
-      <h2>Hardware &amp; Print Specifications</h2>
+      <h2>2. Quick-Start Customization Workflow</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">STEP 1</span>
+          <h3>Edit Tail Number / Label</h3>
+          <p>Open the <code>.py</code> script in any text editor and replace the sample <code>N123AB</code> string near the top configuration block with your registration or cylinder label.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 2</span>
+          <h3>Compile Body &amp; Inlay STLs</h3>
+          <p>Run the script with Python 3 (requires <code>numpy</code> and <code>scikit-image</code>). It exports paired <code>_body.stl</code> and <code>_inlay.stl</code> meshes aligned to a shared origin.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 3</span>
+          <h3>Import Together in Slicer</h3>
+          <p>Select both <code>_body.stl</code> and <code>_inlay.stl</code> at the same time and drag into OrcaSlicer as a single multi-part object; assign Toolhead A/B colors and print face-down.</p>
+        </div>
+      </div>
+      <pre>python3 -m pip install numpy scikit-image
+python3 rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</pre>
+    </section>
+
+    <!-- SPECS -->
+    <section class="panel">
+      <h2>3. Bill of Materials &amp; Print Settings</h2>
       <ul class="specs">
-        <li><strong>Cap &amp; Plug Filament:</strong> Two-color UV-stable ASA (0.4 mm nozzle, heated/enclosed chamber recommended; print face-down on Textured PEI with inlay filament sequenced first on Layer 1).</li>
-        <li><strong>Tether Keepers:</strong> 90A or 95A TPU (dry 8 hours prior to printing).</li>
-        <li><strong>Free-Spinning Center Pivot Hardware (per cap/plug):</strong> 1&times; M3&times;12 mm button- or socket-head screw + 1&times; M3 Nyloc hex nut (5.35 mm across flats, 2.26 mm height) seated inside the internal hex pocket + 1&times; printed ASA top-hat shoulder sleeve so the cap spins freely inside the TPU keeper loop without clamping drag.</li>
+        <li><strong>Cap, Plug &amp; Sleeve Filament:</strong> Two-color UV-stable ASA (0.4 mm nozzle, enclosed/pre-warmed chamber recommended). Place top face flat on Textured PEI and sequence the <strong>inlay color first on Layer 1</strong> for crisp lettering edges.</li>
+        <li><strong>Tether Keepers:</strong> 90A or 95A TPU (dry 8 hours prior to printing; print single or sequential by object to eliminate stringing).</li>
+        <li><strong>Hardware per Assembly:</strong> 1&times; Stainless M3&times;12 mm button-head or socket-head screw + 1&times; M3 Nyloc hex nut (5.35 mm across flats, 2.26 mm height) pressed into the internal hex pocket + 1&times; printed ASA top-hat shoulder sleeve inserted through the TPU keeper eye.</li>
       </ul>
-      <pre>python3 rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</pre>
     </section>
   </div>
 </body>
