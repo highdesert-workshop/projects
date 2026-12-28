@@ -3,237 +3,1156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Artifact: highdesert_rego7141_web_index_rev1_2_2026_12_27.html -->
-  <title>RegO 7141 Propane Cap &amp; Plug Suite | High Desert Workshop</title>
+  <!-- Artifact: highdesert_rego7141_sw_generator_rev1_6_2026_12_28.html -->
+  <title>Custom Balloon Propane Cap & Plug Maker | High Desert Workshop</title>
   <style>
     :root {
-      --bg: #0f1419; --panel: #171f27; --panel-alt: #121820; --border: #2a3644;
-      --text: #e6edf3; --muted: #8b98a5; --accent: #f59e0b;
-      --accent-hover: #fbbf24; --code-bg: #0b0f14; --blue: #7dd3fc;
+      --bg: #0f1419; --panel: #171f27; --panel-alt: #11171e; --border: #2a3644;
+      --text: #e6edf3; --muted: #94a3b8; --accent: #f59e0b; --accent-hover: #fbbf24;
+      --danger-bg: #2b1d12; --danger-border: #d97706; --blue: #7dd3fc; --ok: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-      line-height: 1.55; padding: 2rem 1.25rem;
+      line-height: 1.5; padding: 1.5rem 1.15rem 2.5rem;
     }
-    .container { max-width: 920px; margin: 0 auto; }
-    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.1rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     .back:hover { text-decoration: underline; }
-    h1 { font-size: 1.75rem; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.96rem; max-width: 780px; }
-    .panel {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.35rem; margin-bottom: 1.25rem;
+    .guide-pill {
+      display: inline-block; text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      padding: 0.42rem 0.85rem; border-radius: 6px; background: #1f2d3d; color: var(--blue); border: 1px solid #2f4760;
     }
-    h2 { font-size: 1.12rem; margin-bottom: 0.9rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
-    .hero-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 1rem; margin-bottom: 1.25rem;
+    .guide-pill:hover { border-color: var(--blue); }
+    h1 { font-size: 1.68rem; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.15rem; max-width: 850px; }
+    .asa-banner {
+      background: var(--danger-bg); border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--accent); border-radius: 8px;
+      padding: 0.88rem 1.05rem; margin-bottom: 1.25rem; font-size: 0.89rem; color: #fde68a;
     }
-    .diagram-card {
-      background: var(--panel-alt); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1rem; text-align: center;
+    .asa-banner strong { color: #fff; }
+    .app-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 860px) { .app-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.15rem; }
+    .panel h2 { font-size: 1.03rem; margin-bottom: 0.85rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .field { margin-bottom: 0.95rem; }
+    label.lbl { display: block; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.34rem; }
+    .hint { font-size: 0.79rem; color: var(--muted); margin-top: 0.3rem; }
+    input[type="text"], select {
+      width: 100%; background: var(--panel-alt); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; padding: 0.56rem 0.72rem;
+      font-size: 0.93rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    .diagram-title {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.5rem;
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
+    .qty-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+    .qty-btn {
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.5rem 0.4rem; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; text-align: center; transition: all 0.12s ease;
     }
-    .diagram-cap { font-size: 0.81rem; color: var(--muted); margin-top: 0.45rem; }
-    svg { width: 100%; height: auto; max-height: 235px; display: block; margin: 0 auto; }
-    ul { list-style: none; }
-    li.dl-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+    .qty-btn.active { background: #2c2210; border-color: var(--accent); color: var(--accent-hover); }
+    .head-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    @media (max-width: 520px) { .head-grid { grid-template-columns: 1fr; } }
+    .head-box { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+    .head-box-title { font-size: 0.79rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+    .color-row { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    input[type="color"] { width: 34px; height: 28px; border: 1px solid var(--border); border-radius: 4px; background: none; cursor: pointer; padding: 0; }
+    .swatch { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #475569; cursor: pointer; }
+    .chk-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .chk-item {
+      display: flex; align-items: center; gap: 0.6rem; background: var(--panel-alt);
+      border: 1px solid var(--border); border-radius: 7px; padding: 0.56rem 0.75rem; cursor: pointer; font-size: 0.88rem;
     }
-    li.dl-row:last-child { border-bottom: none; padding-bottom: 0.2rem; }
-    .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; color: var(--blue); font-weight: 600; }
-    .fdesc { font-size: 0.85rem; color: var(--muted); max-width: 600px; margin-top: 0.15rem; }
-    .btn {
-      text-decoration: none; font-weight: 600; font-size: 0.84rem;
-      padding: 0.55rem 1rem; border-radius: 6px;
-      background: var(--accent); color: #111827; white-space: nowrap;
+    .chk-item input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .radio-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .radio-item {
+      display: flex; align-items: flex-start; gap: 0.6rem; background: var(--panel-alt);
+      border: 1px solid var(--border); border-radius: 7px; padding: 0.6rem 0.75rem; cursor: pointer;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .steps-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.9rem; margin-bottom: 0.9rem;
+    .radio-item input { margin-top: 0.2rem; accent-color: var(--accent); cursor: pointer; }
+    .radio-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .radio-desc { font-size: 0.78rem; color: var(--muted); }
+    .btn-primary {
+      width: 100%; border: none; border-radius: 7px; padding: 0.82rem 1rem;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #111827; transition: background 0.15s ease;
     }
-    .step-box {
-      background: var(--panel-alt); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.95rem;
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+    .status-msg { font-size: 0.81rem; margin-top: 0.55rem; min-height: 1.2em; color: var(--muted); font-family: ui-monospace, monospace; }
+    .status-msg.err { color: #fca5a5; }
+    .status-msg.ok { color: var(--ok); }
+    .preview-wrap { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; text-align: center; }
+    canvas#previewCanvas { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+    .seq-badge {
+      display: inline-block; margin-top: 0.6rem; font-family: ui-monospace, monospace;
+      font-size: 0.77rem; padding: 0.28rem 0.65rem; border-radius: 5px;
+      background: #192430; border: 1px solid #2b4257; color: var(--blue);
     }
-    .step-num {
-      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.73rem; font-weight: 700; color: #111827; background: var(--accent);
-      padding: 0.12rem 0.48rem; border-radius: 4px; margin-bottom: 0.45rem;
+    .dl-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .dl-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .fname { font-size: 0.88rem; color: var(--blue); font-weight: 700; }
+    .fdesc { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+    .btn-sec {
+      text-decoration: none; font-weight: 600; font-size: 0.81rem; padding: 0.48rem 0.9rem;
+      border-radius: 6px; background: #263342; color: var(--text); border: 1px solid #3b4d63; white-space: nowrap;
     }
-    .step-box h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
-    .step-box p { font-size: 0.84rem; color: var(--muted); }
-    pre {
-      background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.85rem 1rem; overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem; color: #d1d5db;
-    }
-    .specs li { color: var(--muted); font-size: 0.89rem; margin-bottom: 0.5rem; list-style: disc; margin-left: 1.25rem; }
-    .specs strong { color: var(--text); }
+    .btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+    svg.xsec { width: 100%; height: auto; max-height: 195px; display: block; margin: 0.5rem auto 0; }
   </style>
 </head>
 <body>
   <div class="container">
-    <a class="back" href="../index.html">&larr; Back to High Desert Workshop</a>
-    <h1>RegO 7141 Propane Cap &amp; Plug CAD Suite (REV 1.4)</h1>
-    <p class="sub">Parametric Python SDF mesh generator for UV-stable two-color ASA <strong>7141F male liquid-hose dust plugs</strong> and <strong>7141M female tank-valve dust caps</strong> with flush arched tail-number inlays, free-spinning M3 pivot sleeves, and 90A TPU tether keepers.</p>
-
-    <!-- VISUAL OVERVIEW DIAGRAMS -->
-    <div class="hero-grid">
-      <!-- Card 1: Top-Down Cap, Plug & TPU Keeper Layout -->
-      <div class="diagram-card">
-        <div class="diagram-title">Face-Down Multi-Color Inlay &amp; TPU Keeper Overview</div>
-        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RegO 7141 Cap and Plug Face Diagram">
-          <defs>
-            <path id="archLeft" d="M 68,108 A 42,42 0 1,1 152,108" />
-            <path id="archRight" d="M 263,108 A 47,47 0 1,1 357,108" />
-          </defs>
-          <!-- TPU Tether Straps (Background) -->
-          <path d="M 110,108 L 110,185" stroke="#64748b" stroke-width="18" stroke-linecap="round"/>
-          <circle cx="110" cy="188" r="18" fill="none" stroke="#64748b" stroke-width="7"/>
-          <circle cx="110" cy="188" r="11" fill="#121820"/>
-          <path d="M 310,108 L 310,185" stroke="#64748b" stroke-width="18" stroke-linecap="round"/>
-          <circle cx="310" cy="188" r="21" fill="none" stroke="#64748b" stroke-width="7"/>
-          <circle cx="310" cy="188" r="14" fill="#121820"/>
-
-          <!-- 7141F Hose Plug (Left - Black Body / Yellow Inlay) -->
-          <circle cx="110" cy="105" r="56" fill="#1e242b" stroke="#f59e0b" stroke-width="2.5"/>
-          <circle cx="110" cy="105" r="50" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <text fill="#f59e0b" font-family="monospace" font-weight="bold" font-size="15.5" letter-spacing="3.5">
-            <textPath href="#archLeft" startOffset="50%" text-anchor="middle">N123AB</textPath>
-          </text>
-          <text x="110" y="143" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="10.5" font-weight="bold">7141F PLUG</text>
-          <!-- M3 Screw Head -->
-          <circle cx="110" cy="105" r="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
-          <polygon points="110,99 115,102 115,108 110,111 105,108 105,102" fill="#1e293b"/>
-
-          <!-- 7141M Tank Cap (Right - Yellow Body / Black Inlay) -->
-          <circle cx="310" cy="105" r="62" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
-          <circle cx="310" cy="105" r="55" fill="none" stroke="#a16207" stroke-width="1.8" stroke-dasharray="7 4"/>
-          <text fill="#111827" font-family="monospace" font-weight="bold" font-size="16.5" letter-spacing="4">
-            <textPath href="#archRight" startOffset="50%" text-anchor="middle">N123AB</textPath>
-          </text>
-          <text x="310" y="146" text-anchor="middle" fill="#111827" font-family="monospace" font-size="10.5" font-weight="bold">7141M CAP</text>
-          <!-- M3 Screw Head -->
-          <circle cx="310" cy="105" r="11" fill="#475569" stroke="#e2e8f0" stroke-width="1.5"/>
-          <polygon points="310,99 315,102 315,108 310,111 305,108 305,102" fill="#1e293b"/>
-
-          <!-- Labels -->
-          <text x="110" y="26" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">7141F Male Hose Plug</text>
-          <text x="310" y="26" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">7141M Female Tank Cap</text>
-          <text x="210" y="206" text-anchor="middle" fill="#94a3b8" font-size="10.5">90A TPU Tether Keepers</text>
-        </svg>
-        <div class="diagram-cap">Flush first-layer multi-color ASA text inlay (invert color pairing as desired in slicer).</div>
-      </div>
-
-      <!-- Card 2: Cross-Section of Free-Spinning Center Pivot -->
-      <div class="diagram-card">
-        <div class="diagram-title">Free-Spinning M3 Shoulder-Sleeve Pivot Stack</div>
-        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M3 Free Spinning Pivot Cross Section">
-          <!-- TPU Keeper Layer (Top around sleeve) -->
-          <rect x="85" y="54" width="76" height="22" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
-          <rect x="219" y="54" width="76" height="22" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
-
-          <!-- ASA Cap Body Cross Section -->
-          <path d="M 65,80 L 166,80 L 166,132 L 154,132 L 154,154 L 92,154 L 92,192 L 65,192 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
-          <path d="M 315,80 L 214,80 L 214,132 L 226,132 L 226,154 L 288,154 L 288,192 L 315,192 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
-
-          <!-- ASA Top-Hat Shoulder Sleeve (Cyan highlight) -->
-          <path d="M 152,44 L 178,44 L 178,80 L 167,80 L 167,52 L 152,52 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
-          <path d="M 228,44 L 202,44 L 202,80 L 213,80 L 213,52 L 228,52 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
-
-          <!-- M3x12 Screw (Steel) -->
-          <rect x="160" y="28" width="60" height="15" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
-          <rect x="179" y="43" width="22" height="118" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
-
-          <!-- Internal M3 Nyloc Nut inside Hex Pocket -->
-          <rect x="157" y="133" width="22" height="20" rx="2" fill="#f59e0b"/>
-          <rect x="201" y="133" width="22" height="20" rx="2" fill="#f59e0b"/>
-
-          <!-- Callout Lines & Labels -->
-          <line x1="221" y1="35" x2="305" y2="35" stroke="#94a3b8" stroke-width="1"/>
-          <text x="309" y="38" fill="#e6edf3" font-size="10.5" text-anchor="start">M3&times;12 Screw</text>
-
-          <line x1="229" y1="48" x2="305" y2="56" stroke="#7dd3fc" stroke-width="1"/>
-          <text x="309" y="59" fill="#7dd3fc" font-size="10.5" text-anchor="start">ASA Top-Hat Sleeve</text>
-
-          <line x1="295" y1="66" x2="305" y2="77" stroke="#94a3b8" stroke-width="1"/>
-          <text x="309" y="80" fill="#cbd5e1" font-size="10.5" text-anchor="start">90A TPU Keeper Eye</text>
-
-          <line x1="298" y1="112" x2="305" y2="112" stroke="#f59e0b" stroke-width="1"/>
-          <text x="309" y="115" fill="#e6edf3" font-size="10.5" text-anchor="start">ASA Cap / Plug Body</text>
-
-          <line x1="224" y1="143" x2="305" y2="143" stroke="#f59e0b" stroke-width="1"/>
-          <text x="309" y="146" fill="#fbbf24" font-size="10.5" text-anchor="start">Captive M3 Nyloc Nut</text>
-        </svg>
-        <div class="diagram-cap">Screw clamps the rigid sleeve against the cap boss—allowing 360&deg; spin with zero TPU pinch.</div>
-      </div>
+    <div class="topbar">
+      <a class="back" href="../index.html">&larr; Back to High Desert Workshop</a>
+      <a class="guide-pill" href="./slicing-guide.html">First Time Printing These? Read the Easy How-To Guide &rarr;</a>
     </div>
 
-    <!-- DOWNLOADS -->
-    <section class="panel">
-      <h2>1. Download CAD Script &amp; Hardware STLs</h2>
-      <ul>
-        <li class="dl-row">
-          <div>
-            <div class="fname">rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</div>
-            <div class="fdesc">Parametric Python SDF mesh generator &mdash; customize your aircraft tail number or tank ID to generate matching cap, plug, and flush text-inlay STLs.</div>
-          </div>
-          <a class="btn" href="./rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py" download>Download .PY</a>
-        </li>
-        <li class="dl-row">
-          <div>
-            <div class="fname">rego7141_hardware_stls_rev1_4.zip (9.9 MB)</div>
-            <div class="fdesc">Ready-to-slice companion STLs: ASA M3 top-hat shoulder sleeve, 7141F liquid-hose 90A TPU keeper, and 7141M cylinder-valve 90A TPU keeper.</div>
-          </div>
-          <a class="btn" href="./rego7141_hardware_stls_rev1_4.zip" download>Download .ZIP</a>
-        </li>
-      </ul>
-    </section>
+    <h1>Custom Balloon Propane Dust Cap &amp; Plug Maker</h1>
+    <p class="sub">Put your balloon&rsquo;s <strong>&ldquo;N&rdquo; number</strong> (or <code>TANK 1</code> / <code>SPARE</code>) onto custom two-color RegO 7141 propane tank caps and liquid hose plugs&mdash;ready to open straight in your 3D slicer, no CAD or coding needed!</p>
 
-    <!-- 3-STEP WORKFLOW -->
-    <section class="panel">
-      <h2>2. Quick-Start Customization Workflow</h2>
-      <div class="steps-grid">
-        <div class="step-box">
-          <span class="step-num">STEP 1</span>
-          <h3>Edit Tail Number / Label</h3>
-          <p>Open the <code>.py</code> script in any text editor and replace the sample <code>N123AB</code> string near the top configuration block with your registration or cylinder label.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">STEP 2</span>
-          <h3>Compile Body &amp; Inlay STLs</h3>
-          <p>Run the script with Python 3 (requires <code>numpy</code> and <code>scikit-image</code>). It exports paired <code>_body.stl</code> and <code>_inlay.stl</code> meshes aligned to a shared origin.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">STEP 3</span>
-          <h3>Import Together in Slicer</h3>
-          <p>Select both <code>_body.stl</code> and <code>_inlay.stl</code> at the same time and drag into OrcaSlicer as a single multi-part object; assign Toolhead A/B colors and print face-down.</p>
-        </div>
+    <div class="asa-banner">
+      <strong>HEADS-UP ON PLASTIC CHOICE &mdash; PRINT THESE IN ASA, NOT PLA!</strong> That starter roll of PLA that came with your new printer is awesome for indoor toys, but it softens and warps in a hot pickup bed or sunny launch field&mdash;and the threads won&rsquo;t fit right because these threads are sized for ASA shrinkage. Grab two colors of <strong>ASA filament</strong> so your caps shrug off summer sun, cold winter mornings, and propane splashes.
+    </div>
+
+    <div class="app-grid">
+      <!-- LEFT COLUMN: CONTROLS -->
+      <div>
+        <section class="panel">
+          <h2>1. Your &ldquo;N&rdquo; Number (or Tank Name) &amp; Basket Quantity</h2>
+          <div class="field">
+            <label class="lbl" for="inpLabel">Top-Arc Lettering (Up to 8 Characters, or Leave Blank)</label>
+            <input type="text" id="inpLabel" maxlength="8" value="N123AB" placeholder="e.g. N123AB or TANK 1" autocomplete="off" spellcheck="false">
+            <div class="hint">Put your balloon&rsquo;s <strong>&ldquo;N&rdquo; number</strong> (like <code>N123AB</code> or <code>N13US</code>) or a handy basket label (<code>TANK 1</code>, <code>TANK 2</code>, <code>SPARE</code>). Letters <code>A&ndash;Z</code>, numbers <code>0&ndash;9</code>, <code>-</code>, and spaces work great.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">Which Parts Do You Want on the Build Plate?</label>
+            <div class="chk-list">
+              <label class="chk-item">
+                <input type="checkbox" id="chkPlug" checked>
+                <span><strong>Liquid Hose Plug</strong> &mdash; <em>Male threads (screws into your burner or refueling hose)</em></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" id="chkCap" checked>
+                <span><strong>Tank Valve Cap</strong> &mdash; <em>Female threads (screws onto your propane cylinder valve)</em></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" id="chkSleeve" checked>
+                <span id="lblSleeveQty"><strong>Free-Spinning Center Bushings</strong> &mdash; <em>Auto-included (2&times;)</em></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl">How Many Sets on This Print Plate? (Most Baskets Use 2 to 4)</label>
+            <div class="qty-row" id="qtyGroup">
+              <button type="button" class="qty-btn active" data-qty="1">1 Set</button>
+              <button type="button" class="qty-btn" data-qty="2">2 Sets</button>
+              <button type="button" class="qty-btn" data-qty="3">3 Sets</button>
+              <button type="button" class="qty-btn" data-qty="4">4 Sets</button>
+            </div>
+            <div class="hint">Automatically spaces all copies and matching center bushings across your build plate in one file.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>2. Where Are Your Two ASA Colors Loaded?</h2>
+          <p class="hint" style="margin-bottom:0.75rem;">Tell the app which toolheads hold your two filament colors right now. Your printer will lay down the <strong>Lettering Color first</strong> on Layer 1 so the text comes out super crisp.</p>
+          <div class="head-grid">
+            <div class="head-box">
+              <div class="head-box-title">Lettering Color (Prints 1st)</div>
+              <select id="selInlayHead">
+                <option value="">-- Pick Toolhead --</option>
+                <option value="1">Head 1</option>
+                <option value="2">Head 2</option>
+                <option value="3">Head 3</option>
+                <option value="4">Head 4</option>
+              </select>
+              <div class="color-row">
+                <input type="color" id="colInlay" value="#18181b" title="Lettering Color">
+                <span class="swatch" style="background:#18181b" data-target="colInlay" data-hex="#18181b" title="Black"></span>
+                <span class="swatch" style="background:#eab308" data-target="colInlay" data-hex="#eab308" title="Yellow"></span>
+                <span class="swatch" style="background:#f8fafc" data-target="colInlay" data-hex="#f8fafc" title="White"></span>
+                <span class="swatch" style="background:#ef4444" data-target="colInlay" data-hex="#ef4444" title="Red"></span>
+                <span class="swatch" style="background:#f97316" data-target="colInlay" data-hex="#f97316" title="Orange"></span>
+                <span class="swatch" style="background:#3b82f6" data-target="colInlay" data-hex="#3b82f6" title="Blue"></span>
+              </div>
+            </div>
+
+            <div class="head-box">
+              <div class="head-box-title">Main Cap &amp; Bushing Color</div>
+              <select id="selBodyHead">
+                <option value="">-- Pick Toolhead --</option>
+                <option value="1">Head 1</option>
+                <option value="2">Head 2</option>
+                <option value="3">Head 3</option>
+                <option value="4">Head 4</option>
+              </select>
+              <div class="color-row">
+                <input type="color" id="colBody" value="#eab308" title="Main Cap Color">
+                <span class="swatch" style="background:#eab308" data-target="colBody" data-hex="#eab308" title="Yellow"></span>
+                <span class="swatch" style="background:#18181b" data-target="colBody" data-hex="#18181b" title="Black"></span>
+                <span class="swatch" style="background:#f97316" data-target="colBody" data-hex="#f97316" title="Orange"></span>
+                <span class="swatch" style="background:#ef4444" data-target="colBody" data-hex="#ef4444" title="Red"></span>
+                <span class="swatch" style="background:#3b82f6" data-target="colBody" data-hex="#3b82f6" title="Blue"></span>
+                <span class="swatch" style="background:#94a3b8" data-target="colBody" data-hex="#94a3b8" title="Grey"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>3. Choose Your Printer Type &amp; Download .3MF</h2>
+          <div class="field">
+            <div class="radio-list">
+              <label class="radio-item">
+                <input type="radio" name="expMode" value="snorca" checked>
+                <div>
+                  <div class="radio-title">Snapmaker U1 / OrcaSlicer Ready-to-Slice .3MF (Recommended)</div>
+                  <div class="radio-desc">Pre-loads the dialed-in fine thread speeds, wall strength, No-Supports rule, and Layer-1 lettering order automatically.</div>
+                </div>
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="expMode" value="generic">
+                <div>
+                  <div class="radio-title">Standard Multi-Color .3MF (Other Multi-Color Printers)</div>
+                  <div class="radio-desc">Clean pre-aligned 3D parts for Prusa, Qidi, Voron, or other enclosed printers&mdash;just match the 5 easy settings in the How-To Guide.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button id="btnGenerate" class="btn-primary" disabled>Pick Both Toolheads in Step 2 to Download .3MF</button>
+          <div id="statusMsg" class="status-msg">Choose your Lettering and Main Cap toolheads above to unlock download.</div>
+        </section>
       </div>
-      <pre>python3 -m pip install numpy scikit-image
-python3 rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</pre>
-    </section>
 
-    <!-- SPECS -->
-    <section class="panel">
-      <h2>3. Bill of Materials &amp; Print Settings</h2>
-      <ul class="specs">
-        <li><strong>Cap, Plug &amp; Sleeve Filament:</strong> Two-color UV-stable ASA (0.4 mm nozzle, enclosed/pre-warmed chamber recommended). Place top face flat on Textured PEI and sequence the <strong>inlay color first on Layer 1</strong> for crisp lettering edges.</li>
-        <li><strong>Tether Keepers:</strong> 90A or 95A TPU (dry 8 hours prior to printing; print single or sequential by object to eliminate stringing).</li>
-        <li><strong>Hardware per Assembly:</strong> 1&times; Stainless M3&times;12 mm button-head or socket-head screw + 1&times; M3 Nyloc hex nut (5.35 mm across flats, 2.26 mm height) pressed into the internal hex pocket + 1&times; printed ASA top-hat shoulder sleeve inserted through the TPU keeper eye.</li>
-      </ul>
-    </section>
+      <!-- RIGHT COLUMN: LIVE PREVIEW + COMPANION FILES -->
+      <div>
+        <section class="panel">
+          <h2>Live Top-Face Preview</h2>
+          <div class="preview-wrap">
+            <canvas id="previewCanvas" width="460" height="300"></canvas>
+            <div id="seqReadout" class="seq-badge">Waiting for Toolhead Selection</div>
+          </div>
+          <p class="hint" style="margin-top:0.65rem;">Caps print face-down on your textured build plate so the top surface gets a clean factory finish (the app flips the text on the bed automatically so it reads right-side-up in your hand).</p>
+        </section>
+
+                <section class="panel">
+          <h2>Step-by-Step How-To Guide &amp; Flexible Rubber Straps</h2>
+          <div class="dl-row">
+            <div>
+              <div class="fname">Easy How-To &amp; Slicer Setup Guide</div>
+              <div class="fdesc">Plain-English walkthrough: printing ASA caps, cloning 2&ndash;4 rubber tether sets without stringing, hardware store screw list, and assembly.</div>
+            </div>
+            <a class="btn-sec" href="./slicing-guide.html">Read How-To Guide</a>
+          </div>
+          <div class="dl-row">
+            <div>
+              <div class="fname">Flexible Rubber Keeper Straps (.3MF &bull; 90A TPU)</div>
+              <div class="fdesc">1&times; Hose Strap + 1&times; Tank Strap on one plate. Need 2 or 3 sets for your basket? Right-click &rarr; <strong>Clone</strong> in OrcaSlicer (details in the guide!).</div>
+            </div>
+            <a class="btn-sec" href="./rego7141_tpu_keepers_rev1_2.3mf" download>Download Straps .3MF</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>How the Free-Spinning Center Pivot Fits Together</h2>
+          <svg class="xsec" viewBox="0 0 420 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M3 Pivot Cross Section">
+            <rect x="85" y="46" width="76" height="20" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
+            <rect x="219" y="46" width="76" height="20" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.2"/>
+            <path d="M 65,74 L 166,74 L 166,122 L 154,122 L 154,144 L 92,144 L 92,178 L 65,178 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+            <path d="M 315,74 L 214,74 L 214,122 L 226,122 L 226,144 L 288,144 L 288,178 L 315,178 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+            <path d="M 152,35 L 178,35 L 178,74 L 167,74 L 167,43 L 152,43 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
+            <path d="M 228,35 L 202,35 L 202,74 L 213,74 L 213,43 L 228,43 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>
+            <rect x="160" y="19" width="60" height="15" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
+            <rect x="179" y="34" width="22" height="114" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+            <rect x="157" y="123" width="22" height="20" rx="2" fill="#f59e0b"/>
+            <rect x="201" y="123" width="22" height="20" rx="2" fill="#f59e0b"/>
+            <text x="304" y="30" fill="#e6edf3" font-size="10.5">M3&times;12 Stainless Screw</text>
+            <text x="304" y="51" fill="#7dd3fc" font-size="10.5">Printed Center Bushing</text>
+            <text x="304" y="71" fill="#cbd5e1" font-size="10.5">Rubber Tether Loop (Spins Free!)</text>
+            <text x="304" y="106" fill="#e6edf3" font-size="10.5">ASA Cap or Plug</text>
+            <text x="304" y="137" fill="#fbbf24" font-size="10.5">M3 Nylon Locknut Inside</text>
+          </svg>
+          <p class="hint" style="margin-top:0.5rem;">The screw tightens against the printed center bushing instead of pinching the rubber strap&mdash;so the cap spins 360&deg; effortlessly with one hand!</p>
+        </section>
+      </div>
+    </div>
   </div>
+
+<script>
+const SNORCA_PROJECT_TEMPLATE = {"accel_to_decel_enable":["1","1"],"accel_to_decel_factor":["50%","50%"],"activate_air_filtration":["0","1","1","1"],"activate_chamber_temp_control":["0","0","0","0"],"adaptive_bed_mesh_margin":"0","adaptive_pressure_advance":["0","0","0","0"],"adaptive_pressure_advance_bridges":["0","0","0","0"],"adaptive_pressure_advance_model":["0,0,0\n0,0,0","0,0,0\n0,0,0","0,0,0\n0,0,0","0,0,0\n0,0,0"],"adaptive_pressure_advance_overhangs":["0","0","0","0"],"additional_cooling_fan_speed":["70","0","0","0","0","0","0"],"align_infill_direction_to_model":"0","alternate_extra_wall":"0","auxiliary_fan":"1","bbl_calib_mark_logo":"1","bbl_use_printhost":"0","bed_custom_model":"","bed_custom_texture":"","bed_exclude_area":["0x0"],"bed_mesh_max":"99999,99999","bed_mesh_min":"-99999,-99999","bed_mesh_probe_distance":"50,50","before_layer_change_gcode":";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\nTIMELAPSE_TAKE_FRAME\nDEFECT_DETECTION_DETECT","best_object_pos":"0.5,0.5","bottom_color_penetration_layers":"3","bottom_shell_layers":"5","bottom_shell_thickness":"0","bottom_solid_infill_flow_ratio":"1","bottom_surface_density":"100%","bottom_surface_pattern":"monotonic","bridge_acceleration":["50%","50%"],"bridge_angle":"0","bridge_density":"100%","bridge_flow":"1","bridge_no_support":"0","bridge_speed":["50","50"],"brim_ears_detection_length":"1","brim_ears_max_angle":"125","brim_object_gap":"0.15","brim_type":"no_brim","brim_width":"4","calib_flowrate_topinfill_special_order":"0","chamber_temperature":["0","0","0","0"],"change_extrusion_role_gcode":"","change_filament_gcode":";===== date: 20261003 =====================\n; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])\n; max_layer_z [max_layer_z]\n; max_print_height [max_print_height]\n; print_sequence [print_sequence]\n\n{\nlocal move_z = 1.5;\nlocal max_speed_toolchange = 350.0;\nlocal wait_for_extruder_temp = true;\nposition[2] = position[2] + 2.0;\nlocal speed_toolchange = max_speed_toolchange;\n\nif travel_speed < max_speed_toolchange then\n      speed_toolchange = travel_speed;\nendif\n\nif print_sequence == \"by object\" then\n\n    move_z = max_print_height;\n    if max_layer_z < ((max_print_height - z_offset) - 2) then\n        move_z = z_offset + min(((max_layer_z - z_offset) + 2), max_print_height);\n    endif\n\n\"G90\nG1 Z\" + move_z + \" F600\n\";\n\nelse\n\n\"G91\nG1 Z\" + move_z + \" F600\nG90\n\";\n\nendif\n\"G1 F\" + (speed_toolchange * 60) + \"\n\";\nif wait_for_extruder_temp and not((layer_num < 0) and (next_extruder == initial_tool)) then\n      \"\n\";\n      \"; \" + layer_num + \"\n\";\n      if layer_num == 0 then\n            \"M109 S\" + first_layer_temperature[next_extruder] + \" T\" + next_extruder + \"\n\";\n      else\n            \"M109 S\" + temperature[next_extruder] + \" T\" + next_extruder + \"\n\";\n      endif\nendif\n\"M400\" + \"\n\";\n\"T\" + next_extruder + \"\n\";\nif filament_type[next_extruder] == \"PVA\" then\n\"SET_VELOCITY_LIMIT ACCEL=3000\n\";\nelse\nendif\nif previous_extruder != next_extruder and initial_extruder != next_extruder then\n\"SM_PRINT_PREEXTRUDE_FILAMENT INDEX=\" + next_extruder + \"\n\";\nendif\n\"G90\n\";\n}","close_fan_the_first_x_layers":["1","3","3","3"],"complete_print_exhaust_fan_speed":["70","70","0","0"],"cool_plate_temp":["35","0","0","0"],"cool_plate_temp_initial_layer":["35","0","0","0"],"cooling_tube_length":"5","cooling_tube_retraction":"91.5","counterbore_hole_bridging":"none","curr_bed_type":"Textured PEI Plate","default_acceleration":["10000","10000"],"default_bed_type":"Textured PEI Plate","default_filament_colour":["","","#FFFF00","#000000"],"default_filament_profile":["Snapmaker PLA"],"default_jerk":["0","0"],"default_junction_deviation":["0","0"],"default_print_profile":"0.20 Standard @Snapmaker U1 (0.4 nozzle)","delta_temperature":"0","deretraction_speed":["30","30","30","30"],"detect_narrow_internal_solid_infill":"1","detect_overhang_wall":"1","detect_thin_wall":"0","different_settings_to_system":["bottom_shell_layers;brim_object_gap;brim_type;brim_width;extra_perimeters_on_overhangs;initial_layer_infill_speed;initial_layer_line_width;initial_layer_print_height;initial_layer_speed;inner_wall_line_width;inner_wall_speed;internal_solid_infill_speed;layer_height;line_width;outer_wall_line_width;outer_wall_speed;overhang_2_4_speed;overhang_3_4_speed;overhang_4_4_speed;sparse_infill_density;sparse_infill_pattern;wall_generator;wall_loops","fan_max_speed;fan_min_speed;filament_deretraction_speed;filament_max_volumetric_speed;filament_retract_length_toolchange;filament_retraction_length;filament_retraction_speed;filament_z_hop;nozzle_temperature;nozzle_temperature_initial_layer;overhang_fan_speed;textured_plate_temp;textured_plate_temp_initial_layer","","complete_print_exhaust_fan_speed;default_filament_colour;during_print_exhaust_fan_speed;fan_max_speed;fan_min_speed;filament_flow_ratio;filament_max_volumetric_speed;internal_bridge_fan_speed;nozzle_temperature;nozzle_temperature_initial_layer;overhang_fan_speed;reduce_fan_stop_start_freq;support_material_interface_fan_speed","complete_print_exhaust_fan_speed;default_filament_colour;during_print_exhaust_fan_speed;fan_max_speed;fan_min_speed;filament_flow_ratio;filament_max_volumetric_speed;filament_vendor;internal_bridge_fan_speed;nozzle_temperature;nozzle_temperature_initial_layer;overhang_fan_speed;overhang_fan_threshold;reduce_fan_stop_start_freq;support_material_interface_fan_speed",""],"disable_m73":"0","dithering_local_z_direct_multicolor":"0","dithering_local_z_infill":"0","dithering_local_z_mode":"0","dithering_local_z_whole_objects":"0","dithering_step_painted_zones_only":"1","dithering_z_step_size":"0","dont_filter_internal_bridges":"disabled","dont_slow_down_outer_wall":["0","0","0","0"],"draft_shield":"disabled","during_print_exhaust_fan_speed":["70","70","0","0"],"elefant_foot_compensation":"0.15","elefant_foot_compensation_layers":"1","emit_machine_limits_to_gcode":"1","enable_arc_fitting":"0","enable_change_pressure_when_wiping":"1","enable_extra_bridge_layer":"disabled","enable_filament_ramming":"0","enable_long_retraction_when_cut":"0","enable_overhang_bridge_fan":["1","1","1","1"],"enable_overhang_speed":["1","1"],"enable_pressure_advance":["0","1","1","1","1","1","1"],"enable_prime_tower":"1","enable_support":"0","enable_tower_interface_cooldown_during_tower":"0","enable_tower_interface_features":"0","enforce_support_layers":"0","eng_plate_temp":["45","0","0","0"],"eng_plate_temp_initial_layer":["45","0","0","0"],"ensure_vertical_shell_thickness":"ensure_all","exclude_object":"1","extra_loading_move":"-2","extra_perimeters_on_overhangs":"1","extra_solid_infills":"","extruder_clearance_height_to_lid":"140","extruder_clearance_height_to_rod":"27.5","extruder_clearance_radius":"72.5","extruder_colour":["#FCE94F","#FCE94F","#FCE94F","#FCE94F"],"extruder_offset":["0x0","0x0","0x0","0x0"],"extrusion_rate_smoothing_external_perimeter_only":["0","0"],"fan_cooling_layer_time":["40","35","35","35"],"fan_kickstart":"0","fan_max_speed":["80","30","25","0","25","0","25"],"fan_min_speed":["50","10","10","0","10","0","10"],"fan_speedup_overhangs":"1","fan_speedup_time":"0","filament_adhesiveness_category":["600","200","200","200"],"filament_colour":["#BFBFBF","#FFE800","#FFFF00","#000000"],"filament_colour_mode":["0","0","0","0"],"filament_cooling_final_speed":["3.4","3.4","3.4","3.4"],"filament_cooling_initial_speed":["2.2","2.2","2.2","2.2"],"filament_cooling_moves":["4","4","4","4"],"filament_cost":["29.99","20","20","20"],"filament_density":["1.22","1.04","1.04","1.04"],"filament_deretraction_speed":["10","nil","nil","nil","nil","nil","nil"],"filament_diameter":["1.75","1.75","1.75","1.75"],"filament_end_gcode":[" ","","",""],"filament_flow_ratio":["1","0.95","0.94","0.93","0.94","0.93","0.94"],"filament_flow_step_size":["1","2","2","2"],"filament_flow_support":["standard","standard","high_flow","standard","high_flow","standard","high_flow"],"filament_grouping_mode":"standard","filament_ids":["STPU001","25418661980","25418661980","25418661980"],"filament_is_high_temperature":["0","1","1","1"],"filament_is_support":["0","0","0","0"],"filament_loading_speed":["28","28","28","28"],"filament_loading_speed_start":["3","3","3","3"],"filament_long_retractions_when_cut":["nil","nil","nil","nil"],"filament_max_volumetric_speed":["1.2","15","22","12","22","12","22"],"filament_minimal_purge_on_wipe_tower":["15","15","15","15","15","15","15"],"filament_multi_colors":["#BFBFBF","#FFE800","#FFFF00","#000000"],"filament_multitool_ramming":["1","1","1","1","1","1","1"],"filament_multitool_ramming_flow":["10","20","20","20","20","20","20"],"filament_multitool_ramming_volume":["0.1","10","10","10","10","10","10"],"filament_notes":["","","",""],"filament_ramming_parameters":["120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6","120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6","120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6","120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"],"filament_retract_before_wipe":["nil","nil","nil","nil"],"filament_retract_length_toolchange":["1","5","5","5","5","5","5"],"filament_retract_lift_above":["nil","nil","nil","nil"],"filament_retract_lift_below":["nil","nil","nil","nil"],"filament_retract_lift_enforce":["nil","nil","nil","nil"],"filament_retract_restart_extra":["nil","nil","nil","nil"],"filament_retract_restart_extra_toolchange":["nil","nil","nil","nil"],"filament_retract_when_changing_layer":["nil","nil","nil","nil"],"filament_retraction_distances_when_cut":["nil","nil","nil","nil"],"filament_retraction_length":["0","0.2","0.6","0.2","0.6","0.2","0.6"],"filament_retraction_minimum_travel":["nil","nil","nil","nil"],"filament_retraction_speed":["15","nil","nil","nil","nil","nil","nil"],"filament_settings_id":["TPU 90A - rego7141","Snapmaker ASA @U1 0.4 nozzle","ASA - rego7141(rego7141_asa_master_template_rev1_4_2026_12_10.3mf)","Polymaker ASA -rego7141"],"filament_shrink":["100%","100%","100%","100%"],"filament_shrinkage_compensation_z":["100%","100%","100%","100%"],"filament_soluble":["0","0","0","0"],"filament_stamping_distance":["0","0","0","0"],"filament_stamping_loading_speed":["0","0","0","0"],"filament_start_gcode":[" ","","",""],"filament_toolchange_delay":["0","0","0","0"],"filament_tower_interface_pre_extrusion_dist":["10","10","10","10"],"filament_tower_interface_pre_extrusion_length":["0","0","0","0"],"filament_tower_interface_print_temp":["-1","-1","-1","-1"],"filament_tower_ironing_area":["4","4","4","4"],"filament_type":["TPU","ASA","ASA","ASA"],"filament_unloading_speed":["90","90","90","90"],"filament_unloading_speed_start":["100","100","100","100"],"filament_vendor":["Snapmaker","Snapmaker","Snapmaker","Polymaker"],"filament_volume_type":["standard","standard","standard","standard"],"filament_wipe":["nil","nil","nil","nil"],"filament_wipe_distance":["nil","nil","nil","nil","nil","nil","nil"],"filament_z_hop":["0","nil","nil","nil"],"filament_z_hop_types":["nil","Slope Lift","Slope Lift","Slope Lift","Slope Lift","Slope Lift","Slope Lift"],"filename_format":"{input_filename_base}_{filament_type[initial_tool]}_{print_time}.gcode","fill_multiline":"1","filter_out_gap_fill":"0","first_layer_print_sequence":["0"],"first_layer_travel_acceleration":"100%","first_layer_travel_jerk":"100%","flush_into_infill":"0","flush_into_objects":"0","flush_into_support":"1","flush_multiplier":"1","flush_volumes_matrix":["0","437","468","203","337","0","227","266","340","203","0","270","600","784","800","0"],"flush_volumes_vector":["140","140","140","140","140","140","140","140"],"from":"project","full_fan_speed_layer":["0","0","0","0"],"fuzzy_skin":"none","fuzzy_skin_first_layer":"0","fuzzy_skin_mode":"displacement","fuzzy_skin_noise_type":"classic","fuzzy_skin_octaves":"4","fuzzy_skin_persistence":"0.5","fuzzy_skin_point_distance":"0.3","fuzzy_skin_scale":"1","fuzzy_skin_thickness":"0.2","gap_fill_target":"topbottom","gap_infill_speed":["250","250"],"gcode_add_line_number":"0","gcode_comments":"0","gcode_flavor":"klipper","gcode_label_objects":"1","graphic_effect_plate_temp":["35","0","0","0"],"graphic_effect_plate_temp_initial_layer":["35","0","0","0"],"has_scarf_joint_seam":"0","head_wrap_detect_zone":[],"high_current_on_filament_swap":"0","hole_to_polyhole":"0","hole_to_polyhole_threshold":"0.01","hole_to_polyhole_twisted":"1","host_type":"octoprint","hot_plate_temp":["35","100","100","100"],"hot_plate_temp_initial_layer":["35","100","100","100"],"idle_temperature":["0","0","0","0"],"independent_support_layer_height":"0","infill_anchor":"400%","infill_anchor_max":"20","infill_combination":"0","infill_combination_max_layer_height":"100%","infill_direction":"45","infill_jerk":["9","9"],"infill_lock_depth":"1","infill_overhang_angle":"60","infill_shift_step":"0.4","infill_wall_overlap":"15%","inherits_group":["0.20mm Standard @Snapmaker U1 (0.4 nozzle)","Snapmaker TPU @U1 0.4 nozzle","","Snapmaker ASA @U1 0.4 nozzle","Snapmaker ASA @U1 0.4 nozzle",""],"initial_layer_acceleration":["500","500"],"initial_layer_infill_speed":["35","105"],"initial_layer_jerk":["9","9"],"initial_layer_line_width":"0.42","initial_layer_min_bead_width":"85%","initial_layer_print_height":"0.2","initial_layer_speed":["35","50"],"initial_layer_travel_speed":["100%","100%"],"inner_wall_acceleration":["10000","10000"],"inner_wall_jerk":["9","9"],"inner_wall_line_width":"0.5","inner_wall_speed":["80","600"],"interface_shells":"0","interlocking_beam":"0","interlocking_beam_layer_count":"2","interlocking_beam_width":"0.8","interlocking_boundary_avoidance":"2","interlocking_depth":"2","interlocking_orientation":"22.5","internal_bridge_angle":"0","internal_bridge_density":"100%","internal_bridge_fan_speed":["-1","-1","15","15"],"internal_bridge_flow":"1","internal_bridge_speed":["150%","150%"],"internal_solid_infill_acceleration":["100%","100%"],"internal_solid_infill_line_width":"0.42","internal_solid_infill_pattern":"rectilinear","internal_solid_infill_speed":["80","600"],"ironing_angle":"-1","ironing_fan_speed":["-1","-1","-1","-1"],"ironing_flow":"10%","ironing_inset":"0","ironing_pattern":"rectilinear","ironing_spacing":"0.15","ironing_speed":["30","30"],"ironing_type":"no ironing","is_infill_first":"0","lateral_lattice_angle_1":"-45","lateral_lattice_angle_2":"45","layer_change_gcode":";AFTER_LAYER_CHANGE\n;[layer_z]\nSET_PRINT_STATS_INFO TOTAL_LAYER={total_layer_count} CURRENT_LAYER={layer_num+1}","layer_height":"0.12","line_width":"0.48","local_z_wipe_tower_purge_lines":"3","long_retractions_when_cut":["0","0","0","0"],"machine_end_gcode":";===== date: 20261003 =====================\n; layer [layer_num]\n; max_layer_z [max_layer_z]\n; print_sequence [print_sequence]\n\n{if print_sequence == \"by object\"}\n{\nlocal move_z = 0.0;\nmove_z = max_print_height;\n\nif max_layer_z < ((max_print_height - z_offset) - 2) then\n    move_z = z_offset + min(((max_layer_z - z_offset) + 2), max_print_height);\nendif\n}\n\nG91\nG1 X2 Y2 Z1 F24000\nG90\nG1 Z{move_z} F600\n{endif}\n\nPRINT_END\nTIMELAPSE_STOP","machine_load_filament_time":"0","machine_max_acceleration_e":["5000","5000"],"machine_max_acceleration_extruding":["20000","20000"],"machine_max_acceleration_retracting":["5000","5000"],"machine_max_acceleration_travel":["20000","20000"],"machine_max_acceleration_x":["20000","20000"],"machine_max_acceleration_y":["20000","20000"],"machine_max_acceleration_z":["500","200"],"machine_max_jerk_e":["2.5","2.5"],"machine_max_jerk_x":["9","9"],"machine_max_jerk_y":["9","9"],"machine_max_jerk_z":["3","0.4"],"machine_max_junction_deviation":["0","0"],"machine_max_speed_e":["30","25"],"machine_max_speed_x":["500","200"],"machine_max_speed_y":["500","200"],"machine_max_speed_z":["20","12"],"machine_min_extruding_rate":["0","0"],"machine_min_travel_rate":["0","0"],"machine_pause_gcode":"M600","machine_start_gcode":";===== date: 20260128 =====================\n\nPRINT_START\nDEFECT_DETECTION_START\nSET_PRINT_STATS_INFO TOTAL_LAYER={total_layer_count} CURRENT_LAYER=0\nTIMELAPSE_START\nM140 S{bed_temperature_initial_layer_single}\nM104 T{initial_extruder} S140\nM204 S10000\n{if chamber_cooling_mode==0}\n; \u4fdd\u6e29\nSET_PURIFIER_MODE MODE=3 DESIRE_TEMP=45 FAN_SPEED=0.6 DELAY_OFF=600\n{elsif chamber_cooling_mode==2}\n; \u5f3a\u51b7\nSET_PURIFIER_MODE MODE=1 DESIRE_TEMP=42 ALARM_TEMP=48 FAN_SPEED=0.6 DELAY_OFF=0\n{else}\n; \u5f31\u51b7\nSET_PURIFIER_MODE MODE=1 DESIRE_TEMP=45 ALARM_TEMP=51 FAN_SPEED=0.6 DELAY_OFF=0\n\n{endif}                                                                                                                                                       \nG28 X Y\nDEFECT_DETECT_NOODLE_FIRST\n;===== \u5e8a\u9762\u5f02\u7269\u68c0\u6d4b ========\nT{initial_extruder}\nG90\nDEFECT_DETECTION_DETECT_BED\n;===== \u53d6\u653e\u5934\u68c0\u6d4b =================\nSM_PRINT_CHECK_SWITCH_EXTRUDER\n\n;===== \u81ea\u52a8\u8fdb\u6599 & \u6324\u51fa\u6d41\u91cf & \u9884\u6324\u51fa ======================\nSM_PRINT_EXTRUDER_PREHEAT EXTRUDER=1 TEMP=140\nSM_PRINT_AUTO_FEED EXTRUDER=0\nSM_PRINT_FLOW_CALIBRATE EXTRUDER=0\nSM_PRINT_EXTRUDER_PREHEAT EXTRUDER=2 TEMP=140\nSM_PRINT_AUTO_FEED EXTRUDER=1\nSM_PRINT_FLOW_CALIBRATE EXTRUDER=1\nSM_PRINT_EXTRUDER_PREHEAT EXTRUDER=3 TEMP=140\nSM_PRINT_AUTO_FEED EXTRUDER=2\nSM_PRINT_FLOW_CALIBRATE EXTRUDER=2\nSM_PRINT_AUTO_FEED EXTRUDER=3\nSM_PRINT_FLOW_CALIBRATE EXTRUDER=3\nM104 S0 T0 A0\nM104 S0 T1 A0\nM104 S0 T2 A0\nM104 S0 T3 A0\n\n;==== \u9884\u6324\u51fa\u8017\u6750 =====\nM104 T{initial_extruder} S{nozzle_temperature[initial_extruder]}\nT{initial_extruder}\nM109 T{initial_extruder} S{nozzle_temperature[initial_extruder]}\nSM_PRINT_PREEXTRUDE_FILAMENT INDEX={initial_extruder}\nM104 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 90}\n\n;===== \u7c97\u56de\u96f6 =================\nT{initial_extruder}\nM106 S255\nM106 P2 S0\nMOVE_TO_DISCARD_FILAMENT_POSITION\nM109 T{initial_extruder} S{nozzle_temperature[initial_extruder] - 90}\nROUGHLY_CLEAN_NOZZLE_WITH_DISCARD\nMOVE_TO_XY_IDLE_POSITION_EXTRUDER\nM107\nG28 Z I140 J140\n\n;===== \u68c0\u6d4b\u94a2\u677f =================\nM107\nDETECT_BED_PLATE\n\n;===== \u6df1\u5ea6\u6e05\u6d01\u55b7\u5634 =================\nM106 S255\nG90\nG0 Z5 F10000\nMOVE_TO_DISCARD_FILAMENT_POSITION\nM109 S{nozzle_temperature[initial_extruder] - 50}\nROUGHLY_CLEAN_NOZZLE\nMOVE_TO_XY_IDLE_POSITION_EXTRUDER\nFINELY_CLEAN_NOZZLE_STAGE_1\nM104 S{nozzle_temperature[initial_extruder] - 90}\nG0 Z5 F10000\nMOVE_TO_DISCARD_FILAMENT_POSITION\nROUGHLY_CLEAN_NOZZLE\nMOVE_TO_XY_IDLE_POSITION_EXTRUDER\nFINELY_CLEAN_NOZZLE_STAGE_2\n\n;===== \u7cbe\u56de\u96f6 =================\nM106 S255\nM109 S{nozzle_temperature[initial_extruder] - 90}\nM190 S{bed_temperature_initial_layer_single}\nM107 P2\nG90\nG0 Z5 F10000\nWAIT_CHAMBER_TEMP TIMEOUT=180\nM107\n{if curr_bed_type==\"High Temp Plate\"}                                                                                                                                                                                                               \nG28 Z Z_OFFSET -0.07                                                                                                                                                                                                                                    \n{elsif curr_bed_type==\"Graphic Effect Plate\"}                                                                                                                                                                                                          \nG28 Z Z_OFFSET -0.07                                                                                                                                                                                                                                     \n{else}                                                                                                                                                                                                               \nG28 Z                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \n{endif} \n\n\n;===== \u70ed\u5e8a\u8c03\u5e73 =================\nM107\n{if curr_bed_type==\"Smooth PEI Plate\"}                                                                                                                                                                                                               \nBED_MESH_CALIBRATE PROBE_COUNT=11,11 Z_OFFSET=-0.07                                                                                                                                                                                                                                  \n{elsif curr_bed_type==\"Graphic Effect Plate\"}                                                                                                                                                                                                          \nBED_MESH_CALIBRATE PROBE_COUNT=11,11 Z_OFFSET=-0.07                                                                                                                                                                                                                                    \n{else}                                                                                                                                                                                                               \nBED_MESH_CALIBRATE PROBE_COUNT=11,11                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \n{endif} \n\n\n;===== \u753b\u8d77\u59cb\u7ebf =================\nG90\nG1 Z1.5\nG0 X85 Y1 Z2 F18000\nM109 S{nozzle_temperature_initial_layer[initial_extruder]}\nG1 Z0.2\nM83\nG1 X185 E15 F360\nG1 Z1.5\n\nG90\nM106 S0","machine_tool_change_time":"5","machine_unload_filament_time":"0","make_overhang_printable":"0","make_overhang_printable_angle":"55","make_overhang_printable_hole_size":"0","manual_filament_change":"0","max_bridge_length":"0","max_layer_height":["0.32","0.32","0.32","0.32"],"max_resonance_avoidance_speed":"120","max_travel_detour_distance":"0","max_volumetric_extrusion_rate_slope":["0","0"],"max_volumetric_extrusion_rate_slope_segment_length":["3","3"],"min_bead_width":"85%","min_feature_size":"25%","min_layer_height":["0.08","0.08","0.08","0.08"],"min_length_factor":"0.5","min_resonance_avoidance_speed":"70","min_skirt_length":"0","min_width_top_surface":"200%","minimum_sparse_infill_area":"15","mixed_color_layer_height_a":"0","mixed_color_layer_height_b":"0","mixed_filament_advanced_dithering":"0","mixed_filament_component_bias_enabled":"0","mixed_filament_definitions":"","mixed_filament_gradient_mode":"0","mixed_filament_height_lower_bound":"0.04","mixed_filament_height_upper_bound":"0.16","mixed_filament_pointillism_line_gap":"0","mixed_filament_pointillism_pixel_size":"0","mixed_filament_region_collapse":"1","mixed_filament_surface_indentation":"0","mmu_segmented_region_interlocking_depth":"0","mmu_segmented_region_max_width":"0","name":"project_settings","notes":"","nozzle_diameter":["0.4","0.4","0.4","0.4"],"nozzle_height":"2.5","nozzle_hrc":"0","nozzle_temperature":["240","270","280","250","280","250","280"],"nozzle_temperature_initial_layer":["240","270","280","250","280","250","280"],"nozzle_temperature_range_high":["250","280","280","280"],"nozzle_temperature_range_low":["200","240","240","240"],"nozzle_type":"hardened_steel","nozzle_volume":"143","nozzle_volume_type":["standard","standard","standard","standard"],"only_one_wall_first_layer":"0","only_one_wall_top":"1","ooze_prevention":"1","other_layers_print_sequence":["0"],"other_layers_print_sequence_nums":"0","outer_wall_acceleration":["5000","5000"],"outer_wall_jerk":["9","9"],"outer_wall_line_width":"0.48","outer_wall_speed":["50","500"],"overhang_1_4_speed":["0","0"],"overhang_2_4_speed":["15","50"],"overhang_3_4_speed":["15","30"],"overhang_4_4_speed":["15","10"],"overhang_fan_speed":["81","80","55","15"],"overhang_fan_threshold":["25%","25%","25%","75%"],"overhang_reverse":"0","overhang_reverse_internal_only":"0","overhang_reverse_threshold":"50%","parking_pos_retraction":"92","pellet_flow_coefficient":["0.4157","0.4157","0.4157","0.4157"],"pellet_modded_printer":"0","post_process":[],"precise_outer_wall":"0","precise_z_height":"0","preferred_orientation":"0","preheat_steps":"1","preheat_time":"30","pressure_advance":["0.15","0.02","0.02","0.02","0.02","0.02","0.02"],"prime_tower_brim_chamfer":"1","prime_tower_brim_chamfer_max_width":"4","prime_tower_brim_width":"5","prime_tower_enable_framework":"0","prime_tower_width":"30","prime_volume":"45","print_compatible_printers":["Snapmaker U1 (0.4 nozzle)"],"print_flow_ratio":"1","print_order":"default","print_sequence":"by layer","print_settings_id":"RegO 7141 ASA 0.12mm - Master","printable_area":["0.5x1","270.5x1","270.5x271","0.5x271"],"printable_height":"270.05","printer_flow_support":["standard","high_flow"],"printer_model":"Snapmaker U1","printer_notes":"","printer_settings_id":"Snapmaker U1 (0.4 nozzle)","printer_structure":"undefine","printer_technology":"FFF","printer_variant":"0.4","printhost_authorization_type":"key","printhost_ssl_ignore_revoke":"0","printing_by_object_gcode":"","process_flow_support":["standard","high_flow"],"project_schema_version":"1","purge_in_prime_tower":"0","raft_contact_distance":"0.1","raft_expansion":"1.5","raft_first_layer_density":"90%","raft_first_layer_expansion":"-1","raft_layers":"0","ramming_line_width_ratio":"2","ramming_pressure_advance_value":"0.02","reduce_crossing_wall":"0","reduce_fan_stop_start_freq":["1","1","0","0"],"reduce_infill_retraction":"1","required_nozzle_HRC":["3","3","3","3"],"resolution":"0.012","resonance_avoidance":"0","retract_before_wipe":["0%","0%","0%","0%"],"retract_length_toolchange":["10","10","10","10"],"retract_lift_above":["0","0","0","0"],"retract_lift_below":["269","269","269","269"],"retract_lift_enforce":["All Surfaces","All Surfaces","All Surfaces","All Surfaces"],"retract_restart_extra":["0","0","0","0"],"retract_restart_extra_toolchange":["0","0","0","0"],"retract_when_changing_layer":["1","1","1","1"],"retraction_distances_when_cut":["18","18","18","18"],"retraction_length":["1.5","1.5","1.5","1.5"],"retraction_minimum_travel":["1","1","1","1"],"retraction_speed":["30","30","30","30"],"role_based_wipe_speed":"1","scan_first_layer":"0","scarf_angle_threshold":"155","scarf_joint_flow_ratio":"1","scarf_joint_speed":"100%","scarf_overhang_threshold":"40%","seam_gap":"15%","seam_position":"aligned","seam_slope_conditional":"0","seam_slope_entire_loop":"0","seam_slope_inner_walls":"0","seam_slope_min_length":"20","seam_slope_start_height":"0","seam_slope_steps":"10","seam_slope_type":"none","silent_mode":"0","single_extruder_multi_material":"0","single_extruder_multi_material_priming":"0","single_loop_draft_shield":"0","skeleton_infill_density":"25%","skeleton_infill_line_width":"100%","skin_infill_density":"25%","skin_infill_depth":"2","skin_infill_line_width":"100%","skirt_distance":"2","skirt_height":"1","skirt_loops":"0","skirt_speed":"50","skirt_start_angle":"-135","skirt_type":"combined","slice_closing_radius":"0.049","slicing_mode":"regular","slow_down_for_layer_cooling":["1","1","1","1"],"slow_down_layer_time":["10","12","12","12"],"slow_down_layers":["0","0"],"slow_down_min_speed":["10","20","20","20"],"slowdown_for_curled_perimeters":["0","0"],"small_area_infill_flow_compensation":"0","small_area_infill_flow_compensation_model":["0,0","\n0.2,0.4444","\n0.4,0.6145","\n0.6,0.7059","\n0.8,0.7619","\n1.5,0.8571","\n2,0.8889","\n3,0.9231","\n5,0.9520","\n10,1"],"small_perimeter_speed":["50%","50%"],"small_perimeter_threshold":["0","0"],"solid_infill_direction":"45","solid_infill_filament":"1","solid_infill_rotate_template":"","sparse_infill_acceleration":["100%","100%"],"sparse_infill_density":"25%","sparse_infill_filament":"1","sparse_infill_line_width":"0.45","sparse_infill_pattern":"gyroid","sparse_infill_rotate_template":"","sparse_infill_speed":["270","600"],"spiral_finishing_flow_ratio":"0","spiral_mode":"0","spiral_mode_max_xy_smoothing":"200%","spiral_mode_smooth":"0","spiral_starting_flow_ratio":"0","staggered_inner_seams":"0","standby_temperature_delta":"-150","start_end_points":["30x-3","54x245"],"supertack_plate_temp":["0","0","0","0"],"supertack_plate_temp_initial_layer":["0","0","0","0"],"support_air_filtration":"1","support_angle":"0","support_base_pattern":"default","support_base_pattern_spacing":"2.5","support_bottom_interface_spacing":"0.5","support_bottom_z_distance":"0.2","support_chamber_temp_control":"1","support_critical_regions_only":"0","support_expansion":"0","support_filament":"0","support_interface_bottom_layers":"2","support_interface_filament":"0","support_interface_loop_pattern":"0","support_interface_min_area":"0.25","support_interface_not_for_body":"1","support_interface_pattern":"auto","support_interface_spacing":"0.5","support_interface_speed":["80","80"],"support_interface_top_layers":"2","support_ironing":"0","support_ironing_flow":"10%","support_ironing_pattern":"rectilinear","support_ironing_spacing":"0.1","support_line_width":"0.42","support_material_interface_fan_speed":["-1","-1","15","15"],"support_multi_bed_types":"0","support_object_first_layer_gap":"0.2","support_object_xy_distance":"0.35","support_on_build_plate_only":"0","support_remove_small_overhang":"1","support_speed":["150","150"],"support_style":"default","support_threshold_angle":"30","support_threshold_overlap":"50%","support_top_z_distance":"0.2","support_transition_flow_ratio":"1","support_transition_perimeter":"1","support_transition_speed":["50"],"support_type":"tree(auto)","symmetric_infill_y_axis":"0","temperature_vitrification":["30","100","100","100"],"template_custom_gcode":"","textured_cool_plate_temp":["40","40","40","40"],"textured_cool_plate_temp_initial_layer":["40","40","40","40"],"textured_plate_temp":["40","100","100","100"],"textured_plate_temp_initial_layer":["40","100","100","100"],"thick_bridges":"0","thick_internal_bridges":"1","thumbnails":"48x48/PNG, 300x300/PNG","thumbnails_format":"PNG","time_cost":"0","time_lapse_gcode":"","timelapse_type":"0","tool_change_temprature_wait":"0","top_bottom_infill_wall_overlap":"25%","top_color_penetration_layers":"5","top_shell_layers":"5","top_shell_thickness":"1","top_solid_infill_flow_ratio":"1","top_surface_acceleration":["2000","2000"],"top_surface_density":"100%","top_surface_jerk":["9","9"],"top_surface_line_width":"0.42","top_surface_pattern":"monotonicline","top_surface_speed":["200","200"],"travel_acceleration":["10000","10000"],"travel_jerk":["12","12"],"travel_slope":["3","3","3","3"],"travel_speed":["500","500"],"travel_speed_z":"0","tree_support_adaptive_layer_height":"1","tree_support_angle_slow":"25","tree_support_auto_brim":"1","tree_support_branch_angle":"45","tree_support_branch_angle_organic":"45","tree_support_branch_diameter":"2","tree_support_branch_diameter_angle":"5","tree_support_branch_diameter_organic":"2","tree_support_branch_distance":"5","tree_support_branch_distance_organic":"1","tree_support_brim_width":"3","tree_support_tip_diameter":"0.8","tree_support_top_rate":"30%","tree_support_transition_layers":"2","tree_support_wall_count":"0","upward_compatible_machine":[],"use_firmware_retraction":"0","use_relative_e_distances":"1","version":"2.4.1","wall_direction":"auto","wall_distribution_count":"1","wall_filament":"1","wall_generator":"arachne","wall_loops":"4","wall_sequence":"inner wall/outer wall","wall_transition_angle":"10","wall_transition_filter_deviation":"25%","wall_transition_length":"100%","wipe":["1","1","1","1"],"wipe_before_external_loop":"0","wipe_distance":["2","2","2","2"],"wipe_on_loops":"0","wipe_speed":"50","wipe_tower_bridging":"10","wipe_tower_cone_angle":"15","wipe_tower_extra_flow":"100%","wipe_tower_extra_rib_length":"8","wipe_tower_extra_spacing":"120%","wipe_tower_filament":"0","wipe_tower_fillet_wall":"1","wipe_tower_max_purge_speed":"90","wipe_tower_no_sparse_layers":"0","wipe_tower_rib_width":"8","wipe_tower_rotation_angle":"0","wipe_tower_wall_gap":"1","wipe_tower_wall_type":"rib","wipe_tower_x":["13"],"wipe_tower_y":["135"],"wiping_volumes_extruders":["70","70","70","70","70","70","70","70","70","70"],"xy_contour_compensation":"0","xy_hole_compensation":"0","z_hop":["0.4","0.4","0.4","0.4"],"z_hop_types":["Auto Lift","Auto Lift","Auto Lift","Auto Lift"],"z_hop_when_prime":["0","0","0","0"],"z_offset":"0"};
+
+const C = {
+  KNOB_R_AVG: 21.75, KNOB_R_AMP: 1.25, N_SCALLOPS: 8,
+  BASE_FLOOR_Z: 7.50, PIVOT_WEB_Z: 3.00, M3_CLEAR_R: 1.65, HEX_INRADIUS: 2.875,
+  SLEEVE_FLG_R: 5.75, SLEEVE_FLG_H: 2.10, SLEEVE_BRL_R: 3.00, SLEEVE_TOT_H: 5.25, SLEEVE_BORE_R: 1.625,
+  INLAY_DEPTH: 0.68, ARC_RADIUS: 13.25, GLYPH_SCALE: 0.78, STROKE_HALF: 0.60,
+  PITCH: 5.08, TAN_14_5: Math.tan(14.5 * Math.PI / 180), TAN_OVERHANG: Math.tan(32.0 * Math.PI / 180),
+  PLUG_KNOB_H: 14.50, PLUG_BOSS_Z0: 13.50, PLUG_TOTAL_H: 30.50, PLUG_BORE_R: 9.50,
+  M_MAJOR_R: 15.625, M_MINOR_R: 13.025, M_CREST_W: 1.75,
+  CAP_TOTAL_H: 25.50, CAP_RELIEF_TOP: 9.50, F_MAJOR_R: 16.175, F_MINOR_R: 13.625, F_VALLEY_W: 1.75
+};
+
+const GLYPH_PRIMS = {
+  'A': [['S',-1.65,-2.95, 0.00, 2.95], ['S', 1.65,-2.95, 0.00, 2.95], ['S',-1.05,-0.75, 1.05,-0.75]],
+  'B': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95, 0.15, 2.95], ['S',-1.55, 0.10, 0.25, 0.10],
+        ['S',-1.55,-2.95, 0.25,-2.95], ['A', 0.15, 1.525,1.425,-90,90], ['A', 0.25,-1.425,1.525,-90,90]],
+  'C': [['A', 0.00, 1.25, 1.65,  30,180], ['S',-1.65,-1.25,-1.65, 1.25], ['A', 0.00,-1.25, 1.65,-180,-30]],
+  'D': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95,-0.10, 2.95], ['S',-1.55,-2.95,-0.10,-2.95],
+        ['A',-0.10, 1.20, 1.75,   0, 90], ['S', 1.65,-1.20, 1.65, 1.20], ['A',-0.10,-1.20, 1.75,-90,  0]],
+  'E': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95, 1.55, 2.95], ['S',-1.55, 0.05, 1.15, 0.05], ['S',-1.55,-2.95, 1.55,-2.95]],
+  'F': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95, 1.55, 2.95], ['S',-1.55, 0.05, 1.15, 0.05]],
+  'G': [['A', 0.00, 1.25, 1.70,  35,180], ['S',-1.70,-1.25,-1.70, 1.25], ['A', 0.00,-1.25, 1.70,-180,  0],
+        ['S', 1.70,-1.25, 1.70,-0.35], ['S', 0.65,-0.35, 1.70,-0.35]],
+  'H': [['S',-1.60,-2.95,-1.60, 2.95], ['S', 1.60,-2.95, 1.60, 2.95], ['S',-1.60, 0.00, 1.60, 0.00]],
+  'I': [['S', 0.00,-2.95, 0.00, 2.95], ['S',-1.15, 2.95, 1.15, 2.95], ['S',-1.15,-2.95, 1.15,-2.95]],
+  'J': [['S', 1.45,-1.35, 1.45, 2.95], ['A',-0.10,-1.35, 1.55,-180, 0], ['S',-1.65,-1.35,-1.65,-0.85]],
+  'K': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55,-0.25, 1.60, 2.95], ['S',-0.45, 0.85, 1.65,-2.95]],
+  'L': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55,-2.95, 1.55,-2.95]],
+  'M': [['S',-1.75,-2.95,-1.75, 2.95], ['S', 1.75,-2.95, 1.75, 2.95], ['S',-1.75, 2.95, 0.00,-0.65], ['S', 1.75, 2.95, 0.00,-0.65]],
+  'N': [['S',-1.60,-2.95,-1.60, 2.95], ['S', 1.60,-2.95, 1.60, 2.95], ['S',-1.60, 2.95, 1.60,-2.95]],
+  'O': [['A', 0.00, 1.30, 1.65,   0,180], ['A', 0.00,-1.30, 1.65,-180, 0], ['S',-1.65,-1.30,-1.65, 1.30], ['S', 1.65,-1.30, 1.65, 1.30]],
+  'P': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95, 0.20, 2.95], ['S',-1.55, 0.05, 0.20, 0.05], ['A', 0.20, 1.50, 1.45,-90, 90]],
+  'Q': [['A', 0.00, 1.30, 1.65,   0,180], ['A', 0.00,-1.30, 1.65,-180, 0], ['S',-1.65,-1.30,-1.65, 1.30], ['S', 1.65,-1.30, 1.65, 1.30],
+        ['S', 0.35,-1.25, 1.75,-2.95]],
+  'R': [['S',-1.55,-2.95,-1.55, 2.95], ['S',-1.55, 2.95, 0.20, 2.95], ['S',-1.55, 0.05, 0.20, 0.05], ['A', 0.20, 1.50, 1.45,-90, 90],
+        ['S', 0.30, 0.05, 1.60,-2.95]],
+  'S': [['A', 0.00, 1.45, 1.50,  20,255], ['A', 0.00,-1.45, 1.50,-160, 75], ['S',-0.40, 0.05, 0.40,-0.05]],
+  'T': [['S',-1.70, 2.95, 1.70, 2.95], ['S', 0.00,-2.95, 0.00, 2.95]],
+  'U': [['S',-1.60,-1.30,-1.60, 2.95], ['S', 1.60,-1.30, 1.60, 2.95], ['A', 0.00,-1.30, 1.60,-180, 0]],
+  'V': [['S',-1.65, 2.95, 0.00,-2.95], ['S', 1.65, 2.95, 0.00,-2.95]],
+  'W': [['S',-1.80, 2.95,-0.95,-2.95], ['S',-0.95,-2.95, 0.00, 0.70], ['S', 0.00, 0.70, 0.95,-2.95], ['S', 0.95,-2.95, 1.80, 2.95]],
+  'X': [['S',-1.60,-2.95, 1.60, 2.95], ['S',-1.60, 2.95, 1.60,-2.95]],
+  'Y': [['S',-1.65, 2.95, 0.00, 0.15], ['S', 1.65, 2.95, 0.00, 0.15], ['S', 0.00,-2.95, 0.00, 0.15]],
+  'Z': [['S',-1.60, 2.95, 1.60, 2.95], ['S', 1.60, 2.95,-1.60,-2.95], ['S',-1.60,-2.95, 1.60,-2.95]],
+  '0': [['A', 0.00, 1.35, 1.60,   0,180], ['A', 0.00,-1.35, 1.60,-180, 0], ['S',-1.60,-1.35,-1.60, 1.35], ['S', 1.60,-1.35, 1.60, 1.35]],
+  '1': [['S', 0.15,-2.95, 0.15, 2.95], ['S',-0.95, 1.95, 0.15, 2.95], ['S',-1.15,-2.95, 1.35,-2.95]],
+  '2': [['A', 0.00, 1.35, 1.60, -15,165], ['S', 1.55, 0.95,-1.60,-2.95], ['S',-1.60,-2.95, 1.65,-2.95]],
+  '3': [['A',-0.05, 1.475,1.475,-90,150], ['A',-0.05,-1.475,1.475,-150,90], ['S',-0.55, 0.00,-0.05, 0.00]],
+  '4': [['S', 0.85,-2.95, 0.85, 2.95], ['S', 0.85, 2.95,-1.65,-0.95], ['S',-1.65,-0.95, 1.65,-0.95]],
+  '5': [['S',-1.60, 2.95, 1.55, 2.95], ['S',-1.60, 0.20,-1.60, 2.95], ['S',-1.60, 0.20, 0.025,0.20],
+        ['A', 0.025,-1.375,1.575,-90,90], ['S',-1.60,-2.95, 0.025,-2.95]],
+  '6': [['A', 0.05, 1.35, 1.55,  35,180], ['S',-1.50,-1.40,-1.50, 1.35], ['A', 0.00,-1.40, 1.50,-180,180]],
+  '7': [['S',-1.60, 2.95, 1.65, 2.95], ['S', 1.65, 2.95,-0.55,-2.95]],
+  '8': [['A', 0.00, 1.525,1.425,-180,180], ['A', 0.00,-1.45, 1.525,-180,180]],
+  '9': [['A', 0.00, 1.40, 1.50,-180,180], ['S', 1.50,-1.35, 1.50, 1.40], ['A',-0.05,-1.35, 1.55,-145, 0]],
+  '-': [['S',-1.15, 0.00, 1.15, 0.00]]
+};
+
+function sanitizeLabel(raw) {
+  return raw.toUpperCase().split('').filter(c => GLYPH_PRIMS[c] || c === ' ').join('').slice(0, 8);
+}
+
+function sdSeg2D(px, py, ax, ay, bx, by) {
+  const pax = px - ax, pay = py - ay, bax = bx - ax, bay = by - ay;
+  let h = (pax * bax + pay * bay) / (bax * bax + bay * bay);
+  if (h < 0) h = 0; else if (h > 1) h = 1;
+  return Math.hypot(pax - bax * h, pay - bay * h);
+}
+
+function sdArc2D(px, py, cx, cy, r, deg0, deg1) {
+  const mid = 0.5 * (deg0 + deg1) * Math.PI / 180;
+  const half = 0.5 * (deg1 - deg0) * Math.PI / 180;
+  const dx = px - cx, dy = py - cy;
+  const cm = Math.cos(mid), sm = Math.sin(mid);
+  const qx = dx * cm + dy * sm;
+  const qy = Math.abs(-dx * sm + dy * cm);
+  const ch = Math.cos(half), sh = Math.sin(half);
+  if (-qx * sh + qy * ch < 0) return Math.abs(Math.hypot(qx, qy) - r);
+  return Math.hypot(qx - r * ch, qy - r * sh);
+}
+
+function evalArchSDF2D(x, y, cleanLabel) {
+  const n = cleanLabel.length;
+  if (n === 0) return 1e6;
+  const tx = -x, ty = y;
+  const stepDeg = n <= 6 ? 22.0 : (132.0 / (n - 1));
+  const scale = n <= 6 ? C.GLYPH_SCALE : C.GLYPH_SCALE * Math.pow(6.0 / n, 0.7);
+  const strokeH = n <= 6 ? C.STROKE_HALF : Math.max(0.48, C.STROKE_HALF * Math.pow(6.0 / n, 0.5));
+  let dMin = 1e6;
+  for (let i = 0; i < n; i++) {
+    const ch = cleanLabel[i];
+    if (ch === ' ') continue;
+    const prims = GLYPH_PRIMS[ch];
+    if (!prims) continue;
+    const a = ((i - 0.5 * (n - 1)) * stepDeg) * Math.PI / 180;
+    const sa = Math.sin(a), ca = Math.cos(a);
+    const dx = tx - C.ARC_RADIUS * sa, dy = ty - C.ARC_RADIUS * ca;
+    const gx = (dx * ca - dy * sa) / scale, gy = (dx * sa + dy * ca) / scale;
+    if (Math.abs(gx) > 3.2 || Math.abs(gy) > 4.4) continue;
+    let gd = 1e6;
+    for (let k = 0; k < prims.length; k++) {
+      const p = prims[k];
+      const d = p[0] === 'S' ? sdSeg2D(gx, gy, p[1], p[2], p[3], p[4]) : sdArc2D(gx, gy, p[1], p[2], p[3], p[4], p[5]);
+      if (d < gd) gd = d;
+    }
+    const scaled = gd * scale;
+    if (scaled < dMin) dMin = scaled;
+  }
+  return dMin - strokeH;
+}
+
+class MeshBuilder {
+  constructor() {
+    this.vMap = new Map();
+    this.verts = [];
+    this.tris = [];
+  }
+  addV(x, y, z) {
+    const kx = Math.round(x * 2000), ky = Math.round(y * 2000), kz = Math.round(z * 2000);
+    const key = kx + ',' + ky + ',' + kz;
+    let idx = this.vMap.get(key);
+    if (idx === undefined) {
+      idx = this.verts.length;
+      this.verts.push([kx / 2000, ky / 2000, kz / 2000]);
+      this.vMap.set(key, idx);
+    }
+    return idx;
+  }
+  addTri(x0,y0,z0, x1,y1,z1, x2,y2,z2) {
+    const i0 = this.addV(x0,y0,z0), i1 = this.addV(x1,y1,z1), i2 = this.addV(x2,y2,z2);
+    if (i0 !== i1 && i1 !== i2 && i2 !== i0) this.tris.push([i0, i1, i2]);
+  }
+  addQuad(ax,ay,az, bx,by,bz, cx,cy,cz, dx,dy,dz) {
+    this.addTri(ax,ay,az, bx,by,bz, cx,cy,cz);
+    this.addTri(ax,ay,az, cx,cy,cz, dx,dy,dz);
+  }
+}
+
+function knobOuterR(theta, z, zTop) {
+  const rLobe = C.KNOB_R_AVG + C.KNOB_R_AMP * Math.cos(C.N_SCALLOPS * theta);
+  const cBot = rLobe - 0.80 + z;
+  const cTop = rLobe - 0.80 + (zTop - z);
+  return Math.min(rLobe, cBot, cTop);
+}
+
+function hexRadiusAtAngle(theta, rIn) {
+  const sector = Math.PI / 3;
+  const a = ((theta % sector) + sector) % sector - Math.PI / 6;
+  return rIn / Math.cos(a);
+}
+
+function buildFaceInlaySlabs(zTopPart, cleanLabel) {
+  const bodySlab = new MeshBuilder();
+  const inlaySlab = new MeshBuilder();
+  const NT = 240;
+  const NR = 68;
+  const z0 = 0.0, z1 = C.INLAY_DEPTH;
+  const rMin = C.M3_CLEAR_R;
+  const cellIsInlay = new Uint8Array(NT * NR);
+
+  for (let it = 0; it < NT; it++) {
+    const thMid = ((it + 0.5) / NT) * 2 * Math.PI;
+    const rOutMid = knobOuterR(thMid, 0.0, zTopPart);
+    for (let ir = 0; ir < NR; ir++) {
+      const fMid = (ir + 0.5) / NR;
+      const rMid = rMin + fMid * (rOutMid - rMin);
+      const xm = rMid * Math.cos(thMid), ym = rMid * Math.sin(thMid);
+      if (rMid > rMin + 1.2 && rMid < rOutMid - 1.0 && evalArchSDF2D(xm, ym, cleanLabel) <= 0.0) {
+        cellIsInlay[it * NR + ir] = 1;
+      }
+    }
+  }
+
+  function ptAt(it, ir, z) {
+    const th = ((it % NT) / NT) * 2 * Math.PI;
+    const rOut = knobOuterR(th, z, zTopPart);
+    const f = ir / NR;
+    const r = rMin + f * (rOut - rMin);
+    return [r * Math.cos(th), r * Math.sin(th), z];
+  }
+
+  for (let it = 0; it < NT; it++) {
+    const itNext = (it + 1) % NT;
+    for (let ir = 0; ir < NR; ir++) {
+      const isInl = cellIsInlay[it * NR + ir] === 1;
+      const target = isInl ? inlaySlab : bodySlab;
+      const b00 = ptAt(it, ir, z0),     b10 = ptAt(itNext, ir, z0);
+      const b11 = ptAt(itNext, ir+1, z0), b01 = ptAt(it, ir+1, z0);
+      const t00 = ptAt(it, ir, z1),     t10 = ptAt(itNext, ir, z1);
+      const t11 = ptAt(itNext, ir+1, z1), t01 = ptAt(it, ir+1, z1);
+
+      target.addQuad(b00[0],b00[1],z0, b01[0],b01[1],z0, b11[0],b11[1],z0, b10[0],b10[1],z0);
+      if (isInl) {
+        inlaySlab.addQuad(t00[0],t00[1],z1, t10[0],t10[1],z1, t11[0],t11[1],z1, t01[0],t01[1],z1);
+        bodySlab.addQuad(t00[0],t00[1],z1, t01[0],t01[1],z1, t11[0],t11[1],z1, t10[0],t10[1],z1);
+      }
+      if (ir === 0) {
+        target.addQuad(b00[0],b00[1],z0, b10[0],b10[1],z0, t10[0],t10[1],z1, t00[0],t00[1],z1);
+      }
+      if (ir === NR - 1) {
+        target.addQuad(b01[0],b01[1],z0, t01[0],t01[1],z1, t11[0],t11[1],z1, b11[0],b11[1],z0);
+      }
+      if (ir < NR - 1 && isInl !== (cellIsInlay[it * NR + (ir + 1)] === 1)) {
+        target.addQuad(b01[0],b01[1],z0, t01[0],t01[1],z1, t11[0],t11[1],z1, b11[0],b11[1],z0);
+      }
+      if (ir > 0 && isInl !== (cellIsInlay[it * NR + (ir - 1)] === 1)) {
+        target.addQuad(b00[0],b00[1],z0, b10[0],b10[1],z0, t10[0],t10[1],z1, t00[0],t00[1],z1);
+      }
+      if (isInl !== (cellIsInlay[itNext * NR + ir] === 1)) {
+        target.addQuad(b10[0],b10[1],z0, b11[0],b11[1],z0, t11[0],t11[1],z1, t10[0],t10[1],z1);
+      }
+      const itPrev = (it + NT - 1) % NT;
+      if (isInl !== (cellIsInlay[itPrev * NR + ir] === 1)) {
+        target.addQuad(b00[0],b00[1],z0, t00[0],t00[1],z1, t01[0],t01[1],z1, b01[0],b01[1],z0);
+      }
+    }
+  }
+  return { bodySlab, inlaySlab, NT };
+}
+
+function loftTubeSection(mb, NT, zLevels, rInFn, rOutFn, closeBot, closeTop) {
+  const nZ = zLevels.length;
+  for (let iz = 0; iz < nZ - 1; iz++) {
+    const z0 = zLevels[iz], z1 = zLevels[iz + 1];
+    for (let it = 0; it < NT; it++) {
+      const it1 = (it + 1) % NT;
+      const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+      const ro00 = rOutFn(th0, z0), ro10 = rOutFn(th1, z0);
+      const ro11 = rOutFn(th1, z1), ro01 = rOutFn(th0, z1);
+      const ri00 = rInFn(th0, z0),  ri10 = rInFn(th1, z0);
+      const ri11 = rInFn(th1, z1),  ri01 = rInFn(th0, z1);
+      const c0 = Math.cos(th0), s0 = Math.sin(th0), c1 = Math.cos(th1), s1 = Math.sin(th1);
+      mb.addQuad(ro00*c0,ro00*s0,z0, ro01*c0,ro01*s0,z1, ro11*c1,ro11*s1,z1, ro10*c1,ro10*s1,z0);
+      mb.addQuad(ri00*c0,ri00*s0,z0, ri10*c1,ri10*s1,z0, ri11*c1,ri11*s1,z1, ri01*c0,ri01*s0,z1);
+    }
+  }
+  if (closeBot) {
+    const zB = zLevels[0];
+    for (let it = 0; it < NT; it++) {
+      const it1 = (it + 1) % NT;
+      const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+      const ri0 = rInFn(th0, zB), ri1 = rInFn(th1, zB), ro0 = rOutFn(th0, zB), ro1 = rOutFn(th1, zB);
+      mb.addQuad(ri0*Math.cos(th0),ri0*Math.sin(th0),zB, ro0*Math.cos(th0),ro0*Math.sin(th0),zB,
+                 ro1*Math.cos(th1),ro1*Math.sin(th1),zB, ri1*Math.cos(th1),ri1*Math.sin(th1),zB);
+    }
+  }
+  if (closeTop) {
+    const zT = zLevels[nZ - 1];
+    for (let it = 0; it < NT; it++) {
+      const it1 = (it + 1) % NT;
+      const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+      const ri0 = rInFn(th0, zT), ri1 = rInFn(th1, zT), ro0 = rOutFn(th0, zT), ro1 = rOutFn(th1, zT);
+      mb.addQuad(ri0*Math.cos(th0),ri0*Math.sin(th0),zT, ri1*Math.cos(th1),ri1*Math.sin(th1),zT,
+                 ro1*Math.cos(th1),ro1*Math.sin(th1),zT, ro0*Math.cos(th0),ro0*Math.sin(th0),zT);
+    }
+  }
+}
+
+function addAnnularShelf(mb, NT, z, rInnerFn, rOuterFn, normalUp) {
+  for (let it = 0; it < NT; it++) {
+    const it1 = (it + 1) % NT;
+    const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+    const c0 = Math.cos(th0), s0 = Math.sin(th0), c1 = Math.cos(th1), s1 = Math.sin(th1);
+    const ri0 = rInnerFn(th0), ri1 = rInnerFn(th1), ro0 = rOuterFn(th0), ro1 = rOuterFn(th1);
+    if (normalUp) {
+      mb.addQuad(ri0*c0,ri0*s0,z, ri1*c1,ri1*s1,z, ro1*c1,ro1*s1,z, ro0*c0,ro0*s0,z);
+    } else {
+      mb.addQuad(ri0*c0,ri0*s0,z, ro0*c0,ro0*s0,z, ro1*c1,ro1*s1,z, ri1*c1,ri1*s1,z);
+    }
+  }
+}
+
+function maleThreadR(theta, z) {
+  let phase = ((z - 2.50) - (theta / (2 * Math.PI)) * C.PITCH) % C.PITCH;
+  if (phase < 0) phase += C.PITCH;
+  const phaseRootBot = 0.5 * C.PITCH - 0.5 * C.M_CREST_W - (C.M_MAJOR_R - C.M_MINOR_R) * C.TAN_14_5;
+  const rLower = C.M_MINOR_R + Math.max(0.0, phase - phaseRootBot) / C.TAN_OVERHANG;
+  const rUpper = C.M_MAJOR_R - Math.max(0.0, (phase - 0.5 * C.PITCH) - 0.5 * C.M_CREST_W) / C.TAN_14_5;
+  const rAcme = Math.min(C.M_MAJOR_R, Math.max(C.M_MINOR_R, Math.min(rLower, rUpper)));
+  const rEnv = Math.min(C.M_MAJOR_R, C.M_MINOR_R + 0.8 + (C.PLUG_TOTAL_H - z));
+  return Math.min(rAcme, rEnv);
+}
+
+function femaleCavityR(theta, z) {
+  let phase = ((z - 2.50) - (theta / (2 * Math.PI)) * C.PITCH) % C.PITCH;
+  if (phase < 0) phase += C.PITCH;
+  const distValley = Math.abs(phase - 0.5 * C.PITCH);
+  const flankTan = phase <= 0.5 * C.PITCH ? C.TAN_14_5 : C.TAN_OVERHANG;
+  const rAcme = Math.min(C.F_MAJOR_R, Math.max(C.F_MINOR_R, C.F_MAJOR_R - Math.max(0.0, distValley - 0.5 * C.F_VALLEY_W) / flankTan));
+  const rRelief = C.F_MAJOR_R - Math.max(0.0, z - (C.CAP_RELIEF_TOP - 1.20)) / C.TAN_OVERHANG;
+  const rMouth = C.F_MINOR_R + (z - (C.CAP_TOTAL_H - (C.F_MAJOR_R - C.F_MINOR_R + 0.4)));
+  return Math.max(rAcme, rRelief, rMouth);
+}
+
+function rangeSteps(z0, z1, step) {
+  const n = Math.max(1, Math.round((z1 - z0) / step));
+  const arr = [];
+  for (let i = 0; i <= n; i++) arr.push(z0 + (i / n) * (z1 - z0));
+  return arr;
+}
+
+function build7141FHosePlug(cleanLabel) {
+  const { bodySlab, inlaySlab, NT } = buildFaceInlaySlabs(C.PLUG_KNOB_H, cleanLabel);
+  loftTubeSection(bodySlab, NT, [0.68, 0.80, 3.00], () => C.M3_CLEAR_R, (th, z) => knobOuterR(th, z, C.PLUG_KNOB_H), false, false);
+  addAnnularShelf(bodySlab, NT, 3.00, () => C.M3_CLEAR_R, (th) => hexRadiusAtAngle(th, C.HEX_INRADIUS), true);
+  loftTubeSection(bodySlab, NT, [3.00, 7.15, 7.50],
+    (th, z) => hexRadiusAtAngle(th, C.HEX_INRADIUS + Math.max(0.0, z - 7.15)),
+    (th, z) => knobOuterR(th, z, C.PLUG_KNOB_H), false, false);
+  addAnnularShelf(bodySlab, NT, 7.50, (th) => hexRadiusAtAngle(th, C.HEX_INRADIUS + 0.35), () => C.PLUG_BORE_R, true);
+  loftTubeSection(bodySlab, NT, [7.50, 13.70, 14.50], () => C.PLUG_BORE_R, (th, z) => knobOuterR(th, z, C.PLUG_KNOB_H), false, false);
+  addAnnularShelf(bodySlab, NT, 14.50, (th) => maleThreadR(th, 14.50), (th) => knobOuterR(th, 14.50, C.PLUG_KNOB_H), true);
+  loftTubeSection(bodySlab, NT, rangeSteps(14.50, 30.50, 0.16),
+    (th, z) => Math.max(C.PLUG_BORE_R, C.PLUG_BORE_R + (z - 29.50)),
+    (th, z) => maleThreadR(th, z), false, true);
+  return { body: bodySlab, inlay: inlaySlab };
+}
+
+function build7141MTankCap(cleanLabel) {
+  const { bodySlab, inlaySlab, NT } = buildFaceInlaySlabs(C.CAP_TOTAL_H, cleanLabel);
+  loftTubeSection(bodySlab, NT, [0.68, 0.80, 3.00], () => C.M3_CLEAR_R, (th, z) => knobOuterR(th, z, C.CAP_TOTAL_H), false, false);
+  addAnnularShelf(bodySlab, NT, 3.00, () => C.M3_CLEAR_R, (th) => hexRadiusAtAngle(th, C.HEX_INRADIUS), true);
+  loftTubeSection(bodySlab, NT, [3.00, 7.15, 7.50],
+    (th, z) => hexRadiusAtAngle(th, C.HEX_INRADIUS + Math.max(0.0, z - 7.15)),
+    (th, z) => knobOuterR(th, z, C.CAP_TOTAL_H), false, false);
+  addAnnularShelf(bodySlab, NT, 7.50, (th) => hexRadiusAtAngle(th, C.HEX_INRADIUS + 0.35), (th) => femaleCavityR(th, 7.50), true);
+  loftTubeSection(bodySlab, NT, rangeSteps(7.50, 25.50, 0.16),
+    (th, z) => femaleCavityR(th, z),
+    (th, z) => knobOuterR(th, z, C.CAP_TOTAL_H), false, true);
+  return { body: bodySlab, inlay: inlaySlab };
+}
+
+function buildM3ShoulderSleeve() {
+  const mb = new MeshBuilder();
+  const NT = 96;
+  const profile = [
+    [0.00, C.SLEEVE_FLG_R - 0.30],
+    [0.30, C.SLEEVE_FLG_R],
+    [1.80, C.SLEEVE_FLG_R],
+    [2.10, C.SLEEVE_FLG_R - 0.30],
+    [2.10, C.SLEEVE_BRL_R],
+    [5.00, C.SLEEVE_BRL_R],
+    [5.25, C.SLEEVE_BRL_R - 0.25]
+  ];
+  for (let i = 0; i < profile.length - 1; i++) {
+    const [z0, r0] = profile[i], [z1, r1] = profile[i + 1];
+    for (let it = 0; it < NT; it++) {
+      const it1 = (it + 1) % NT;
+      const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+      const c0 = Math.cos(th0), s0 = Math.sin(th0), c1 = Math.cos(th1), s1 = Math.sin(th1);
+      if (Math.abs(z1 - z0) < 1e-6) {
+        mb.addQuad(r1*c0,r1*s0,z0, r1*c1,r1*s1,z0, r0*c1,r0*s1,z0, r0*c0,r0*s0,z0);
+      } else {
+        mb.addQuad(r0*c0,r0*s0,z0, r1*c0,r1*s0,z1, r1*c1,r1*s1,z1, r0*c1,r0*s1,z0);
+      }
+    }
+  }
+  const rb = C.SLEEVE_BORE_R, rBot = profile[0][1], rTop = profile[profile.length - 1][1];
+  for (let it = 0; it < NT; it++) {
+    const it1 = (it + 1) % NT;
+    const th0 = (it / NT) * 2 * Math.PI, th1 = (it1 / NT) * 2 * Math.PI;
+    const c0 = Math.cos(th0), s0 = Math.sin(th0), c1 = Math.cos(th1), s1 = Math.sin(th1);
+    mb.addQuad(rb*c0,rb*s0,0, rb*c1,rb*s1,0, rb*c1,rb*s1,5.25, rb*c0,rb*s0,5.25);
+    mb.addQuad(rb*c0,rb*s0,0, rBot*c0,rBot*s0,0, rBot*c1,rBot*s1,0, rb*c1,rb*s1,0);
+    mb.addQuad(rb*c0,rb*s0,5.25, rb*c1,rb*s1,5.25, rTop*c1,rTop*s1,5.25, rTop*c0,rTop*s0,5.25);
+  }
+  return mb;
+}
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+async function compressRawDeflate(u8) {
+  if (typeof CompressionStream !== 'undefined') {
+    const cs = new CompressionStream('deflate-raw');
+    const writer = cs.writable.getWriter();
+    writer.write(u8);
+    writer.close();
+    const buf = await new Response(cs.readable).arrayBuffer();
+    return { data: new Uint8Array(buf), method: 8 };
+  }
+  return { data: u8, method: 0 };
+}
+
+async function buildZipArchive(files) {
+  const enc = new TextEncoder();
+  const entries = [];
+  let offset = 0;
+  for (const f of files) {
+    const nameBytes = enc.encode(f.name);
+    const raw = typeof f.content === 'string' ? enc.encode(f.content) : f.content;
+    const crc = crc32(raw);
+    const comp = await compressRawDeflate(raw);
+    const localHdr = new Uint8Array(30 + nameBytes.length);
+    const dv = new DataView(localHdr.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0, true);
+    dv.setUint16(8, comp.method, true);
+    dv.setUint16(10, 0, true);
+    dv.setUint16(12, 0x599c, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, comp.data.length, true);
+    dv.setUint32(22, raw.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    localHdr.set(nameBytes, 30);
+    entries.push({ nameBytes, crc, compLen: comp.data.length, rawLen: raw.length, method: comp.method, localHdr, compData: comp.data, offset });
+    offset += localHdr.length + comp.data.length;
+  }
+
+  const cdChunks = [];
+  let cdSize = 0;
+  for (const e of entries) {
+    const cd = new Uint8Array(46 + e.nameBytes.length);
+    const dv = new DataView(cd.buffer);
+    dv.setUint32(0, 0x02014b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 20, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, e.method, true);
+    dv.setUint16(12, 0, true);
+    dv.setUint16(14, 0x599c, true);
+    dv.setUint32(16, e.crc, true);
+    dv.setUint32(20, e.compLen, true);
+    dv.setUint32(24, e.rawLen, true);
+    dv.setUint16(28, e.nameBytes.length, true);
+    dv.setUint16(30, 0, true);
+    dv.setUint16(32, 0, true);
+    dv.setUint16(34, 0, true);
+    dv.setUint16(36, 0, true);
+    dv.setUint32(38, 0, true);
+    dv.setUint32(42, e.offset, true);
+    cd.set(e.nameBytes, 46);
+    cdChunks.push(cd);
+    cdSize += cd.length;
+  }
+
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(8, entries.length, true);
+  edv.setUint16(10, entries.length, true);
+  edv.setUint32(12, cdSize, true);
+  edv.setUint32(16, offset, true);
+
+  const out = new Uint8Array(offset + cdSize + 22);
+  let pos = 0;
+  for (const e of entries) {
+    out.set(e.localHdr, pos); pos += e.localHdr.length;
+    out.set(e.compData, pos); pos += e.compData.length;
+  }
+  for (const c of cdChunks) { out.set(c, pos); pos += c.length; }
+  out.set(eocd, pos);
+  return new Blob([out], { type: 'application/vnd.ms-package.3dmanufacturing-3dmodel+xml' });
+}
+
+function meshToXmlObject(id, name, mb) {
+  const vLines = new Array(mb.verts.length);
+  for (let i = 0; i < mb.verts.length; i++) {
+    const v = mb.verts[i];
+    vLines[i] = `     <vertex x="${v[0].toFixed(4)}" y="${v[1].toFixed(4)}" z="${v[2].toFixed(4)}"/>`;
+  }
+  const tLines = new Array(mb.tris.length);
+  for (let i = 0; i < mb.tris.length; i++) {
+    const t = mb.tris[i];
+    tLines[i] = `     <triangle v1="${t[0]}" v2="${t[1]}" v3="${t[2]}"/>`;
+  }
+  return `  <object id="${id}" name="${name}" type="model">\n   <mesh>\n    <vertices>\n${vLines.join('\n')}\n    </vertices>\n    <triangles>\n${tLines.join('\n')}\n    </triangles>\n   </mesh>\n  </object>`;
+}
+
+// Reuses compiled mesh IDs across 1..4 copies so multi-set .3MF stays compact (~3 MB even for 4 sets!)
+async function generate3MFPackage(opts) {
+  const { cleanLabel, incPlug, incCap, incSleeve, setQty, inlayHead, bodyHead, colInlay, colBody, isSnorca } = opts;
+  const meshObjectsXml = [];
+  const assembliesXml = [];
+  const buildItemsXml = [];
+  const modelSettingsObjects = [];
+  const plateInstances = [];
+
+  const cx = isSnorca ? 135.0 : 110.0;
+  const cy = isSnorca ? 135.0 : 110.0;
+  let nextId = 1;
+
+  const tag = cleanLabel ? cleanLabel.replace(/[^A-Z0-9-]/g, '_') : 'BLANK';
+
+  // Build unique geometry ONCE, then place setQty assembly instances across the bed!
+  let plugIds = null, capIds = null, slvMeshId = null;
+  if (incPlug) {
+    const mp = build7141FHosePlug(cleanLabel);
+    const bId = nextId++;
+    meshObjectsXml.push(meshToXmlObject(bId, `rego7141f_plug_${tag}_body_mesh`, mp.body));
+    let iId = null;
+    if (mp.inlay.tris.length > 0) {
+      iId = nextId++;
+      meshObjectsXml.push(meshToXmlObject(iId, `rego7141f_plug_${tag}_inlay_mesh`, mp.inlay));
+    }
+    plugIds = { bId, iId };
+  }
+  if (incCap) {
+    const mc = build7141MTankCap(cleanLabel);
+    const bId = nextId++;
+    meshObjectsXml.push(meshToXmlObject(bId, `rego7141m_cap_${tag}_body_mesh`, mc.body));
+    let iId = null;
+    if (mc.inlay.tris.length > 0) {
+      iId = nextId++;
+      meshObjectsXml.push(meshToXmlObject(iId, `rego7141m_cap_${tag}_inlay_mesh`, mc.inlay));
+    }
+    capIds = { bId, iId };
+  }
+  if (incSleeve) {
+    const ms = buildM3ShoulderSleeve();
+    slvMeshId = nextId++;
+    meshObjectsXml.push(meshToXmlObject(slvMeshId, `rego7141_m3_sleeve_rev1_6_mesh`, ms));
+  }
+
+  function placePairedInstance(baseName, ids, posX, posY) {
+    const asmId = nextId++;
+    let compXml = `    <component objectid="${ids.bId}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n`;
+    if (ids.iId) compXml += `    <component objectid="${ids.iId}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n`;
+    assembliesXml.push(`  <object id="${asmId}" name="${baseName}" type="model">\n   <components>\n${compXml}   </components>\n  </object>`);
+    buildItemsXml.push(`  <item objectid="${asmId}" transform="1 0 0 0 1 0 0 0 1 ${posX.toFixed(2)} ${posY.toFixed(2)} 0"/>`);
+
+    let partsCfg = `    <part id="${ids.bId}" subtype="normal_part">\n      <metadata key="name" value="${baseName}_body"/>\n      <metadata key="extruder" value="${bodyHead}"/>\n    </part>\n`;
+    if (ids.iId) {
+      partsCfg += `    <part id="${ids.iId}" subtype="normal_part">\n      <metadata key="name" value="${baseName}_inlay"/>\n      <metadata key="extruder" value="${inlayHead}"/>\n    </part>\n`;
+    }
+    modelSettingsObjects.push(`  <object id="${asmId}">\n    <metadata key="name" value="${baseName}"/>\n    <metadata key="extruder" value="${bodyHead}"/>\n${partsCfg}  </object>`);
+    plateInstances.push(`    <model_instance>\n      <metadata key="object_id" value="${asmId}"/>\n      <metadata key="instance_id" value="0"/>\n    </model_instance>`);
+  }
+
+  function placeSleeveInstance(idxNum, posX, posY) {
+    const asmId = nextId++;
+    const sName = `rego7141_m3_bushing_${idxNum}`;
+    assembliesXml.push(`  <object id="${asmId}" name="${sName}" type="model">\n   <components>\n    <component objectid="${slvMeshId}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n   </components>\n  </object>`);
+    buildItemsXml.push(`  <item objectid="${asmId}" transform="1 0 0 0 1 0 0 0 1 ${posX.toFixed(2)} ${posY.toFixed(2)} 0"/>`);
+    modelSettingsObjects.push(`  <object id="${asmId}">\n    <metadata key="name" value="${sName}"/>\n    <metadata key="extruder" value="${bodyHead}"/>\n    <part id="${slvMeshId}" subtype="normal_part">\n      <metadata key="name" value="${sName}"/>\n      <metadata key="extruder" value="${bodyHead}"/>\n    </part>\n  </object>`);
+    plateInstances.push(`    <model_instance>\n      <metadata key="object_id" value="${asmId}"/>\n      <metadata key="instance_id" value="0"/>\n    </model_instance>`);
+  }
+
+  // Row layout: each set occupies one Y row (52 mm spacing); Plug at X-28, Cap at X+28, Sleeves neatly to the right or front
+  const rowPitch = 52.0;
+  for (let s = 0; s < setQty; s++) {
+    const rowY = cy + (s - 0.5 * (setQty - 1)) * rowPitch;
+    if (incPlug && incCap) {
+      placePairedInstance(`rego7141f_hose_plug_${tag}_${s+1}`, plugIds, cx - 50.0, rowY);
+      placePairedInstance(`rego7141m_tank_cap_${tag}_${s+1}`,  capIds,  cx +  4.0, rowY);
+      if (incSleeve) {
+        placeSleeveInstance(s * 2 + 1, cx + 46.0, rowY - 9.0);
+        placeSleeveInstance(s * 2 + 2, cx + 46.0, rowY + 9.0);
+      }
+    } else if (incPlug) {
+      placePairedInstance(`rego7141f_hose_plug_${tag}_${s+1}`, plugIds, cx - 12.0, rowY);
+      if (incSleeve) placeSleeveInstance(s + 1, cx + 30.0, rowY);
+    } else if (incCap) {
+      placePairedInstance(`rego7141m_tank_cap_${tag}_${s+1}`,  capIds,  cx - 12.0, rowY);
+      if (incSleeve) placeSleeveInstance(s + 1, cx + 30.0, rowY);
+    } else if (incSleeve) {
+      placeSleeveInstance(s + 1, cx + (s - 0.5 * (setQty - 1)) * 18.0, cy);
+    }
+  }
+
+  const seq = [inlayHead, bodyHead];
+  for (let h = 1; h <= 4; h++) if (!seq.includes(h)) seq.push(h);
+  const seqStr = seq.join(' ');
+
+  const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
+<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">
+ <metadata name="Application">HighDesertWorkshop-RegO7141-REV1.6</metadata>
+ <metadata name="BambuStudio:3mfVersion">1</metadata>
+ <resources>
+${meshObjectsXml.join('\n')}
+${assembliesXml.join('\n')}
+ </resources>
+ <build>
+${buildItemsXml.join('\n')}
+ </build>
+</model>`;
+
+  const modelSettingsXml = `<?xml version="1.0" encoding="UTF-8"?>
+<config>
+${modelSettingsObjects.join('\n')}
+  <plate>
+    <metadata key="plater_id" value="1"/>
+    <metadata key="plater_name" value="RegO_7141_ASA_REV1_6"/>
+    <metadata key="locked" value="false"/>
+    <metadata key="first_layer_print_sequence" value="${seqStr}"/>
+${plateInstances.join('\n')}
+  </plate>
+</config>`;
+
+  const files = [
+    {
+      name: '[Content_Types].xml',
+      content: `<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n <Default Extension="config" ContentType="text/xml"/>\n</Types>`
+    },
+    {
+      name: '_rels/.rels',
+      content: `<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n</Relationships>`
+    },
+    { name: '3D/3dmodel.model', content: modelXml },
+    { name: 'Metadata/model_settings.config', content: modelSettingsXml }
+  ];
+
+  if (isSnorca) {
+    const proj = JSON.parse(JSON.stringify(SNORCA_PROJECT_TEMPLATE));
+    const cols = Array.isArray(proj.filament_colour) ? proj.filament_colour.slice() : ['#94A3B8', '#EAB308', '#EAB308', '#18181B'];
+    while (cols.length < 4) cols.push('#94A3B8');
+    cols[inlayHead - 1] = colInlay.toUpperCase();
+    cols[bodyHead - 1]  = colBody.toUpperCase();
+    proj.filament_colour = cols;
+    proj.first_layer_print_sequence = seq.map(String);
+    files.push({ name: 'Metadata/project_settings.config', content: JSON.stringify(proj, null, 2) });
+  }
+
+  return await buildZipArchive(files);
+}
+
+let currentSetQty = 1;
+const inpLabel = document.getElementById('inpLabel');
+const chkPlug = document.getElementById('chkPlug');
+const chkCap = document.getElementById('chkCap');
+const chkSleeve = document.getElementById('chkSleeve');
+const lblSleeveQty = document.getElementById('lblSleeveQty');
+const selInlayHead = document.getElementById('selInlayHead');
+const selBodyHead = document.getElementById('selBodyHead');
+const colInlay = document.getElementById('colInlay');
+const colBody = document.getElementById('colBody');
+const btnGenerate = document.getElementById('btnGenerate');
+const statusMsg = document.getElementById('statusMsg');
+const seqReadout = document.getElementById('seqReadout');
+const canvas = document.getElementById('previewCanvas');
+const ctx = canvas.getContext('2d');
+
+document.querySelectorAll('.qty-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSetQty = parseInt(btn.dataset.qty, 10);
+    updateUI();
+  });
+});
+
+function drawScallopedCircle(cx, cy, scale, fillHex, strokeHex) {
+  ctx.beginPath();
+  for (let i = 0; i <= 160; i++) {
+    const th = (i / 160) * 2 * Math.PI;
+    const r = (C.KNOB_R_AVG + C.KNOB_R_AMP * Math.cos(C.N_SCALLOPS * th)) * scale;
+    const x = cx + r * Math.cos(th), y = cy - r * Math.sin(th);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fillHex;
+  ctx.fill();
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = strokeHex;
+  ctx.stroke();
+}
+
+function drawArchedGlyphs2D(cx, cy, scale, cleanLabel, colorHex) {
+  const n = cleanLabel.length;
+  if (n === 0) return;
+  const stepDeg = n <= 6 ? 22.0 : (132.0 / (n - 1));
+  const gScale = n <= 6 ? C.GLYPH_SCALE : C.GLYPH_SCALE * Math.pow(6.0 / n, 0.7);
+  const strokeW = (n <= 6 ? C.STROKE_HALF * 2 : Math.max(0.96, C.STROKE_HALF * 2 * Math.pow(6.0 / n, 0.5))) * scale;
+
+  ctx.save();
+  ctx.strokeStyle = colorHex;
+  ctx.lineWidth = strokeW;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  for (let i = 0; i < n; i++) {
+    const ch = cleanLabel[i];
+    if (ch === ' ' || !GLYPH_PRIMS[ch]) continue;
+    const a = ((i - 0.5 * (n - 1)) * stepDeg) * Math.PI / 180;
+    const sa = Math.sin(a), ca = Math.cos(a);
+    const ox = cx + C.ARC_RADIUS * sa * scale;
+    const oy = cy - C.ARC_RADIUS * ca * scale;
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.rotate(a);
+    for (const p of GLYPH_PRIMS[ch]) {
+      ctx.beginPath();
+      if (p[0] === 'S') {
+        ctx.moveTo(p[1] * gScale * scale, -p[2] * gScale * scale);
+        ctx.lineTo(p[3] * gScale * scale, -p[4] * gScale * scale);
+      } else {
+        const r = p[3] * gScale * scale;
+        const a0 = -p[5] * Math.PI / 180, a1 = -p[4] * Math.PI / 180;
+        ctx.arc(p[1] * gScale * scale, -p[2] * gScale * scale, r, a0, a1, false);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function updateUI() {
+  const clean = sanitizeLabel(inpLabel.value);
+  const incP = chkPlug.checked, incC = chkCap.checked, incS = chkSleeve.checked;
+  const perSet = (incP && incC) ? 2 : 1;
+  const totalBushings = incS ? (perSet * currentSetQty) : 0;
+  lblSleeveQty.innerHTML = `<strong>Free-Spinning Center Bushings</strong> &mdash; <em>Auto-included (${totalBushings}&times;)</em>`;
+
+  const hInl = parseInt(selInlayHead.value, 10);
+  const hBod = parseInt(selBodyHead.value, 10);
+  const hasAnyPart = incP || incC || incS;
+
+  if (!hasAnyPart) {
+    btnGenerate.disabled = true;
+    btnGenerate.textContent = 'Check at Least One Part Above';
+    statusMsg.className = 'status-msg err';
+    statusMsg.textContent = 'Check at least one part in Step 1.';
+    seqReadout.textContent = 'No Parts Selected';
+  } else if (!hInl || !hBod) {
+    btnGenerate.disabled = true;
+    btnGenerate.textContent = 'Pick Both Toolheads in Step 2 to Download .3MF';
+    statusMsg.className = 'status-msg';
+    statusMsg.textContent = 'Choose your Lettering and Main Cap toolheads above to unlock download.';
+    seqReadout.textContent = 'Waiting for Toolhead Selection';
+  } else if (hInl === hBod) {
+    btnGenerate.disabled = true;
+    btnGenerate.textContent = 'Pick Two Different Toolheads for Lettering & Cap';
+    statusMsg.className = 'status-msg err';
+    statusMsg.textContent = `Head ${hInl} is selected for both colors. Pick two separate toolheads.`;
+    seqReadout.textContent = 'Same Toolhead Selected Twice';
+  } else {
+    const seq = [hInl, hBod];
+    for (let h = 1; h <= 4; h++) if (!seq.includes(h)) seq.push(h);
+    const setWord = currentSetQty === 1 ? '1 Set' : `${currentSetQty} Sets`;
+    btnGenerate.disabled = false;
+    btnGenerate.textContent = `Download ${setWord} .3MF (${clean || 'BLANK'} • Head ${hInl} Text / Head ${hBod} Body)`;
+    statusMsg.className = 'status-msg ok';
+    statusMsg.textContent = `Ready! Head ${hInl} prints lettering 1st on Layer 1, then Head ${hBod} prints ${setWord.toLowerCase()}.`;
+    seqReadout.textContent = `Plate: ${setWord} • Layer 1 Prints Head ${hInl} (Text) First -> Head ${hBod} (Body)`;
+  }
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0c1117';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = '#1b2530';
+  ctx.lineWidth = 1;
+  for (let gx = 30; gx < canvas.width; gx += 30) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
+  for (let gy = 30; gy < canvas.height; gy += 30) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
+
+  const scale = 3.2;
+  const bHex = colBody.value, iHex = colInlay.value;
+
+  function renderPartFace(x, y, subtitle) {
+    drawScallopedCircle(x, y, scale, bHex, '#64748b');
+    drawArchedGlyphs2D(x, y, scale, clean, iHex);
+    ctx.beginPath();
+    ctx.arc(x, y, C.M3_CLEAR_R * scale, 0, 2 * Math.PI);
+    ctx.fillStyle = '#0c1117'; ctx.fill();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 11px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(subtitle, x, y + 88);
+  }
+
+  const qtyTag = currentSetQty > 1 ? ` (x${currentSetQty})` : '';
+  if (incP && incC) {
+    renderPartFace(130, 118, 'HOSE PLUG' + qtyTag);
+    renderPartFace(330, 118, 'TANK CAP' + qtyTag);
+  } else if (incP) {
+    renderPartFace(230, 118, 'HOSE PLUG' + qtyTag);
+  } else if (incC) {
+    renderPartFace(230, 118, 'TANK CAP' + qtyTag);
+  }
+
+  if (incS) {
+    const sy = (incP || incC) ? 250 : 145;
+    const xs = (incP && incC) ? [190, 270] : [230];
+    xs.forEach(sx => {
+      ctx.beginPath();
+      ctx.arc(sx, sy, C.SLEEVE_FLG_R * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = bHex; ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sx, sy, C.SLEEVE_BRL_R * scale, 0, 2 * Math.PI);
+      ctx.strokeStyle = '#94a3b8'; ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sx, sy, C.SLEEVE_BORE_R * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = '#0c1117'; ctx.fill(); ctx.stroke();
+    });
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 10.5px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`CENTER BUSHINGS INCLUDED: ${totalBushings}x`, 230, sy + 34);
+  }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 11px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Finished Cap Face Preview • Exporting ${currentSetQty} Set${currentSetQty > 1 ? 's' : ''} on Plate`, 12, 19);
+}
+
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    const tgt = document.getElementById(sw.dataset.target);
+    tgt.value = sw.dataset.hex;
+    updateUI();
+  });
+});
+
+[inpLabel, chkPlug, chkCap, chkSleeve, selInlayHead, selBodyHead, colInlay, colBody].forEach(el => {
+  el.addEventListener('input', updateUI);
+  el.addEventListener('change', updateUI);
+});
+
+btnGenerate.addEventListener('click', async () => {
+  const cleanLabel = sanitizeLabel(inpLabel.value);
+  const incPlug = chkPlug.checked, incCap = chkCap.checked, incSleeve = chkSleeve.checked;
+  const inlayHead = parseInt(selInlayHead.value, 10);
+  const bodyHead = parseInt(selBodyHead.value, 10);
+  const isSnorca = document.querySelector('input[name="expMode"]:checked').value === 'snorca';
+
+  btnGenerate.disabled = true;
+  statusMsg.className = 'status-msg';
+  statusMsg.textContent = 'Building your custom 3D cap & plug file...';
+
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const t0 = performance.now();
+    const blob = await generate3MFPackage({
+      cleanLabel, incPlug, incCap, incSleeve, setQty: currentSetQty,
+      inlayHead, bodyHead, colInlay: colInlay.value, colBody: colBody.value, isSnorca
+    });
+    const dt = ((performance.now() - t0) / 1000).toFixed(2);
+    const slug = (cleanLabel || 'blank').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    const modeTag = isSnorca ? 'orca' : 'generic';
+    const fname = `rego7141_asa_${slug}_${currentSetQty}set_H${inlayHead}text_H${bodyHead}body_${modeTag}.3mf`;
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+    statusMsg.className = 'status-msg ok';
+    statusMsg.textContent = `Downloaded ${fname} (${(blob.size / (1024*1024)).toFixed(2)} MB in ${dt}s).`;
+  } catch (err) {
+    statusMsg.className = 'status-msg err';
+    statusMsg.textContent = 'Error building .3MF: ' + err.message;
+  } finally {
+    btnGenerate.disabled = false;
+  }
+});
+
+updateUI();
+</script>
 </body>
 </html>

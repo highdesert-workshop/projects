@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Artifact: highdesert_rego7141_doc_howto_guide_rev1_6_2026_12_28.html -->
+  <title>Easy How-To Guide: Printing Custom Balloon Propane Caps & Straps | High Desert Workshop</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.5in 0.25in;
+    }
+    :root {
+      --bg: #0f1419; --panel: #171f27; --panel-alt: #11171e; --border: #2a3644;
+      --text: #e6edf3; --muted: #94a3b8; --accent: #f59e0b; --blue: #7dd3fc;
+      --warn-bg: #2b1d12; --warn-border: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.5; padding: 1.25rem 1rem 2.5rem; font-size: 0.93rem;
+    }
+    .doc-wrap { max-width: 960px; margin: 0 auto; }
+    .nav-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .btn-print {
+      background: var(--accent); color: #111827; border: none; border-radius: 6px;
+      padding: 0.45rem 0.95rem; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .hdr-block { border-bottom: 2px solid var(--accent); padding-bottom: 0.65rem; margin-bottom: 1rem; }
+    h1 { font-size: 1.48rem; letter-spacing: -0.01em; margin-bottom: 0.22rem; }
+    .doc-meta { font-size: 0.84rem; color: var(--muted); }
+    .callout {
+      background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.88rem; color: #fde68a;
+    }
+    .callout strong { color: #ffffff; }
+    .sec {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1rem 1.15rem; margin-bottom: 0.95rem; page-break-inside: avoid;
+    }
+    h2 {
+      font-size: 1.05rem; color: var(--blue); border-bottom: 1px solid var(--border);
+      padding-bottom: 0.38rem; margin-bottom: 0.65rem;
+    }
+    h3 { font-size: 0.92rem; color: var(--accent); margin: 0.65rem 0 0.3rem; }
+    p { margin-bottom: 0.5rem; }
+    ul, ol { padding-left: 1.25rem; margin-bottom: 0.45rem; }
+    li { margin-bottom: 0.35rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--panel-alt); border: 1px solid var(--border);
+      padding: 0.08rem 0.34rem; border-radius: 4px; font-size: 0.83rem; color: #fbbf24;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 0.85rem; }
+    th, td { border: 1px solid var(--border); padding: 0.44rem 0.58rem; text-align: left; vertical-align: top; }
+    th { background: var(--panel-alt); color: #cbd5e1; font-weight: 700; }
+    .tip {
+      margin-top: 0.5rem; padding: 0.48rem 0.7rem; border-radius: 5px;
+      background: #10241d; border: 1px solid #1f513f; color: #a7f3d0; font-size: 0.84rem;
+    }
+    @media print {
+      body { background: #ffffff; color: #111827; padding: 0; font-size: 9.5pt; line-height: 1.38; }
+      .no-print { display: none !important; }
+      .doc-wrap { max-width: 100%; }
+      .hdr-block { border-bottom: 1.5pt solid #111827; margin-bottom: 8pt; padding-bottom: 4pt; }
+      .doc-meta { color: #4b5563; }
+      .callout { background: #fffbeb; border: 1pt solid #b45309; border-left: 3.5pt solid #b45309; color: #1f2937; }
+      .callout strong { color: #000000; }
+      .sec { background: #ffffff; border: 0.75pt solid #9ca3af; padding: 7pt 9pt; margin-bottom: 7pt; }
+      h2 { color: #111827; border-bottom: 0.75pt solid #d1d5db; font-size: 10.5pt; }
+      h3 { color: #92400e; font-size: 9.5pt; }
+      code { background: #f3f4f6; border: 0.5pt solid #d1d5db; color: #111827; font-size: 8.5pt; }
+      th { background: #f3f4f6; color: #111827; }
+      th, td { border: 0.5pt solid #9ca3af; padding: 3.5pt 5pt; }
+      .tip { background: #f0fdf4; border: 0.75pt solid #15803d; color: #14532d; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-wrap">
+    <div class="nav-bar no-print">
+      <a class="back-link" href="./index.html">&larr; Back to Custom Cap &amp; Plug Maker</a>
+      <button class="btn-print" onclick="window.print()">Print Checklist for Your Workbench</button>
+    </div>
+
+    <div class="hdr-block">
+      <h1>Easy How-To Guide: Printing Custom Balloon Propane Caps &amp; Straps</h1>
+      <div class="doc-meta">Written in plain English for pilots &amp; new 3D printer owners &bull; Fits standard RegO 7141 tank valves &amp; liquid hoses</div>
+    </div>
+
+    <div class="callout">
+      <strong>BEFORE YOU HIT PRINT &mdash; WHY ASA PLASTIC MATTERS (SKIP THE PLA!):</strong>
+      Most new 3D printers come with a sample roll of <strong>PLA</strong>. Save that PLA for indoor projects! PLA gets soft like taffy in a hot truck bed or sunny launch field, cracks in winter cold, and won&rsquo;t thread smoothly onto brass RegO valves because these threads are sized for <strong>ASA</strong> shrinkage. Pick up two contrasting spools of <strong>ASA filament</strong> (for the hard caps) and one roll of soft <strong>90A or 95A TPU</strong> (for the flexible rubber keeper straps).
+    </div>
+
+    <section class="sec">
+      <h2>1. Printing Your Hard Caps &amp; Plugs (ASA Filament)</h2>
+      <p>Big ACME threads have steep overhangs, so ASA likes a warm, draft-free printer and a squeaky-clean build plate:</p>
+      <ol>
+        <li><strong>Wash Your Build Plate:</strong> Give your Textured PEI plate a quick wash at the sink with warm water and plain dish soap (fingerprints make ASA pop loose mid-print). Dry with a clean paper towel.</li>
+        <li><strong>Keep the Heat Inside:</strong> Put your printer&rsquo;s top cover / doors on! If your printer lives in a chilly garage, pre-heat the bed to <code>100&deg;C</code> for <strong>15&ndash;20 minutes</strong> before starting the print so the air inside warms up (tossing a light bath towel over the top cover helps hold warmth in winter).</li>
+        <li><strong>Open Your Downloaded <code>.3mf</code> in OrcaSlicer / Snapmaker Orca:</strong> Pick your calibrated ASA filament profile for the two toolheads you chose on the web page, then click <strong>Slice plate</strong>.</li>
+      </ol>
+      <div class="tip"><strong>10-Second Sanity Check Before Printing:</strong> In the <strong>Preview</strong> tab, drag the vertical slider on the right all the way down to <strong>Layer 1</strong>, then scrub the bottom horizontal slider left-to-right. Make sure your <strong>&ldquo;N&rdquo; number lettering prints first</strong> before the main cap color fills in around it!</div>
+    </section>
+
+    <section class="sec">
+      <h2>2. Using Another Brand of Printer? Match These 5 Easy Settings</h2>
+      <p>If you picked <strong>Snapmaker U1 / OrcaSlicer Ready-to-Slice .3MF</strong>, these are already turned on for you. If you chose <strong>Standard Multi-Color .3MF</strong> for another enclosed printer, set these 5 items:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Setting Name</th>
+            <th>What to Pick</th>
+            <th>Why It Helps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Layer Height</strong></td>
+            <td><code>0.12 mm</code> (First layer <code>0.20 mm</code>)</td>
+            <td>Thin layers make the big RegO ACME threads screw on silky-smooth without rough steps.</td>
+          </tr>
+          <tr>
+            <td><strong>Wall Loops &amp; Wall Order</strong></td>
+            <td><code>4 walls</code> &bull; <code>Inner / Outer</code></td>
+            <td>Builds strong grip knobs and gives each thread turn an inside wall to grab onto.</td>
+          </tr>
+          <tr>
+            <td><strong>Supports</strong></td>
+            <td><strong>Turn OFF (Disabled)</strong></td>
+            <td>Never use supports! Support plastic inside the threads or center nut pocket will jam the threads.</td>
+          </tr>
+          <tr>
+            <td><strong>Overhang Speeds</strong></td>
+            <td>Slow down to <code>15 mm/s</code></td>
+            <td>Gives the steep thread edges time to cool flat instead of curling upward.</td>
+          </tr>
+          <tr>
+            <td><strong>Infill &amp; Brim</strong></td>
+            <td><code>25% Gyroid</code> &bull; <code>No Brim</code></td>
+            <td>Strong grip torque with clean scalloped edges (no brim cleanup needed).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <h2>3. Printing the Flexible Rubber Straps (90A TPU) &mdash; Including 2, 3, or 4 Sets!</h2>
+      <p>The <code>rego7141_tpu_keepers_rev1_2.3mf</code> download gives you <strong>1 Hose Strap + 1 Tank Strap</strong>. Soft 90A TPU feels like a cooked spaghetti noodle, so feeding it cleanly takes two quick tricks:</p>
+      <h3>Part A: Loading Soft 90A TPU Without Jams (Snapmaker U1 &amp; Direct-Drive Printers)</h3>
+      <ol>
+        <li><strong>Dry the TPU Spool First:</strong> TPU acts like a sponge for air moisture. Dry it for <strong>8+ hours</strong> at <code>50&deg;C&ndash;55&deg;C</code> right before printing so it doesn&rsquo;t hiss, bubble, or leave cobweb strings.</li>
+        <li><strong>Loosen the Extruder Tension Screw (Critical!):</strong> Find the tension screw on the side of your TPU print head and back it off <strong><code>1.5 turns counter-clockwise</code></strong> from your normal PLA/ASA setting. Normal gear tension squishes soft rubber flat and tangles it inside the gears!</li>
+        <li><strong>Disconnect the Top Guide Tube &amp; Feed Straight Down:</strong> Soft TPU stretches and drags inside long plastic feeder tubes. Pop the plastic guide tube out of the top of the print head, disable auto-load, heat the nozzle to <code>240&deg;C&ndash;250&deg;C</code>, and feed the TPU straight down into the top of the head by hand while pressing <strong>Extrude</strong> on the screen. <em>(Remember to plug the tube back in and tighten the screw +1.5 turns clockwise when switching back to hard plastic later!)</em></li>
+      </ol>
+      <h3>Part B: Need 2, 3, or 4 Sets of Straps for Your Basket? (Easy Cloning Trick)</h3>
+      <ol>
+        <li>Open <code>rego7141_tpu_keepers_rev1_2.3mf</code> in OrcaSlicer / Snapmaker Orca.</li>
+        <li><strong>Right-click</strong> the Hose Strap &rarr; click <strong>Clone</strong> &rarr; type how many <em>extra</em> copies you want (for example, enter <code>2</code> to get 3 total). Do the exact same thing on the Tank Strap.</li>
+        <li><strong>Pro Anti-Stringing Trick (&ldquo;By Object&rdquo; Mode):</strong> In the left sidebar under <strong>Others &rarr; Special mode &rarr; Print sequence</strong>, change <em>By layer</em> to <strong><code>By object</code></strong>, then click the <strong>Auto-Arrange</strong> button on the top toolbar. Your printer will finish one rubber strap completely before moving to the next one&mdash;leaving zero rubber spiderwebs between parts!</li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2>4. Hardware Store Shopping List &amp; 1-Minute Assembly</h2>
+      <p>For <strong>each</strong> cap or plug you print, grab two tiny stainless-steel parts from your local hardware store&rsquo;s metric drawer:</p>
+      <ul>
+        <li><code>1&times; M3 &times; 12 mm</code> <strong>Stainless Steel Screw</strong> (button-head or socket-head cap screw)</li>
+        <li><code>1&times; M3</code> <strong>Stainless Nylon-Insert Locknut (&ldquo;Nyloc&rdquo; nut)</strong></li>
+        <li><em>No metal washer needed! The printed center bushing already has the exact stand-off height built in.</em></li>
+      </ul>
+      <ol>
+        <li><strong>Seat the Locknut Inside:</strong> Look inside the cap or plug and drop the <code>M3</code> locknut into the center hex pocket (with the nylon ring facing inward, away from the outside lettering face). Thread your <code>M3&times;12</code> screw in from the outside once to pull the nut snug into its pocket, then unscrew it.</li>
+        <li><strong>Pop Bushing Into Rubber Strap:</strong> Push the narrow barrel of the printed ASA center bushing through the small round hole at the tip of your rubber TPU strap.</li>
+        <li><strong>Tighten &amp; Spin:</strong> Run the <code>M3&times;12</code> screw through the bushing and tighten it down until the bushing bottoms solidly against the cap. Because the bushing is slightly taller than the rubber strap, the screw locks tight while your cap <strong>spins 360&deg; freely</strong> without twisting the strap!</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>
