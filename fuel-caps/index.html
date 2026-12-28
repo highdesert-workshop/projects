@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Artifact: highdesert_rego7141_web_index_rev1_1_2026_12_27.html -->
+  <title>RegO 7141 Propane Cap &amp; Plug Suite | High Desert Workshop</title>
+  <style>
+    :root {
+      --bg: #0f1419; --panel: #171f27; --border: #2a3644;
+      --text: #e6edf3; --muted: #8b98a5; --accent: #f59e0b;
+      --accent-hover: #fbbf24; --code-bg: #11161d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.55; padding: 2rem 1.25rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.25rem; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.95rem; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.35rem; margin-bottom: 1.25rem;
+    }
+    h2 { font-size: 1.12rem; margin-bottom: 0.85rem; color: var(--text); }
+    ul { list-style: none; }
+    li.dl-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    li.dl-row:last-child { border-bottom: none; }
+    .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: #7dd3fc; }
+    .fdesc { font-size: 0.85rem; color: var(--muted); max-width: 580px; }
+    .btn {
+      text-decoration: none; font-weight: 600; font-size: 0.82rem;
+      padding: 0.45rem 0.85rem; border-radius: 6px;
+      background: var(--accent); color: #111827; white-space: nowrap;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.9rem; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem; color: #d1d5db; margin-top: 0.6rem;
+    }
+    .specs li { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.45rem; list-style: disc; margin-left: 1.25rem; }
+    .specs strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../index.html">&larr; Back to High Desert Workshop</a>
+    <h1>RegO 7141 Propane Cap &amp; Plug CAD Suite (REV 1.4)</h1>
+    <p class="sub">Parametric Python mesh generator for UV-resistant ASA 7141F male hose plugs and 7141M female tank dust caps with arched multi-color text inlays, free-spinning M3 pivot sleeves, and 90A TPU tether keepers.</p>
+
+    <section class="panel">
+      <h2>Downloads</h2>
+      <ul>
+        <li class="dl-row">
+          <div>
+            <div class="fname">rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</div>
+            <div class="fdesc">Parametric Python mesh generator (edit tail number / custom label text, outputs body + inlay STLs)</div>
+          </div>
+          <a class="btn" href="./rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py" download>Download .PY</a>
+        </li>
+        <li class="dl-row">
+          <div>
+            <div class="fname">rego7141_hardware_stls_rev1_4.zip (9.9 MB)</div>
+            <div class="fdesc">Includes ASA M3 top-hat shoulder sleeve STL, 7141F hose keeper 90A TPU STL, and 7141M tank keeper 90A TPU STL</div>
+          </div>
+          <a class="btn" href="./rego7141_hardware_stls_rev1_4.zip" download>Download .ZIP</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Hardware &amp; Print Specifications</h2>
+      <ul class="specs">
+        <li><strong>Cap &amp; Plug Filament:</strong> Two-color UV-stable ASA (0.4 mm nozzle, heated/enclosed chamber recommended; print face-down on Textured PEI with inlay filament sequenced first on Layer 1).</li>
+        <li><strong>Tether Keepers:</strong> 90A or 95A TPU (dry 8 hours prior to printing).</li>
+        <li><strong>Free-Spinning Center Pivot Hardware (per cap/plug):</strong> 1&times; M3&times;12 mm button- or socket-head screw + 1&times; M3 Nyloc hex nut (5.35 mm across flats, 2.26 mm height) seated inside the internal hex pocket + 1&times; printed ASA top-hat shoulder sleeve so the cap spins freely inside the TPU keeper loop without clamping drag.</li>
+      </ul>
+      <pre>python3 rego7141_fuel_cad_dust_set_rev1_4_2026_12_27.py</pre>
+    </section>
+  </div>
+</body>
+</html>
