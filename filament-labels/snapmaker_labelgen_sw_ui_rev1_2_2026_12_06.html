@@ -1,0 +1,203 @@
+<!-- File: snapmaker_labelgen_sw_ui_rev1_2_2026_12_06.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="label_icon.svg">
+<title>Filament Label Maker — REV 1.2 (snapmaker_labelgen_sw_ui_rev1_2_2026_12_06.html)</title>
+<style>
+  :root {
+    --bg: #1b1e23; --panel: #252932; --border: #383e4a;
+    --text: #e6e9ef; --muted: #9aa2b1; --accent: #3b82f6; --ok: #22c55e;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, "Liberation Sans", Arial, sans-serif; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); font-size: 14px; }
+  .header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  h2 { margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .badge { padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: 600; background: #14532d; color: #86efac; }
+  .grid { display: grid; grid-template-columns: 380px 300px 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 1150px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .field { margin-bottom: 9px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  input[type="text"], select, textarea {
+    width: 100%; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--border);
+    background: #16191f; color: var(--text); font-size: 13px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input[type="color"] { width: 42px; height: 30px; padding: 1px; border: 1px solid var(--border); background: #16191f; border-radius: 4px; cursor: pointer; }
+  button {
+    padding: 7px 12px; border-radius: 5px; border: 1px solid transparent;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary { background: #374151; border-color: #4b5563; }
+  button.success { background: #15803d; }
+  button.danger { background: #991b1b; }
+  .preview-wrap { display: flex; flex-direction: column; align-items: center; }
+  canvas { width: 240px; height: 352px; border-radius: 6px; background: #111318; border: 1px solid var(--border); }
+  .status { margin-top: 10px; min-height: 20px; font-size: 12px; color: #93c5fd; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 6px 5px; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .swatch-dot { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #888; vertical-align: middle; margin-right: 5px; }
+  .small { font-size: 11px; color: var(--muted); }
+  .clip-box { background: #16191f; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="header-row">
+  <h1>Filament Dry-Box Hinged Label &amp; Clip Generator <span style="color:#86efac;font-size:14px;">[REV 1.2]</span></h1>
+  <span id="templateStatus" class="badge">Loading built-in geometry...</span>
+</div>
+
+<div class="grid">
+  <!-- Column 1: 5-Line Label Editor -->
+  <div class="card">
+    <h2>1. Label Text &amp; Colors (5 Lines)</h2>
+
+    <div class="field">
+      <label for="presetSelect">Quick Material / Brand Preset</label>
+      <select id="presetSelect">
+        <option value="sm_pla">Snapmaker — PLA</option>
+        <option value="sm_matte">Snapmaker — Matte PLA</option>
+        <option value="sm_hs_pla">Snapmaker — High Speed PLA</option>
+        <option value="sm_silk">Snapmaker — Silk PLA</option>
+        <option value="sm_petg">Snapmaker — PETG</option>
+        <option value="sm_asa">Snapmaker — ASA</option>
+        <option value="sm_tpu">Snapmaker — TPU 95A</option>
+        <option value="elegoo_pla">Elegoo — PLA</option>
+        <option value="inland_pla">Inland — PLA+</option>
+        <option value="custom">Custom (Keep Current Text)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="line1">Line 1 — Material Type (Large Bold)</label>
+      <input type="text" id="line1" value="PLA">
+    </div>
+    <div class="field">
+      <label for="line2">Line 2 — Color Name (Auto-Fits Width)</label>
+      <input type="text" id="line2" value="Red">
+    </div>
+    <div class="field">
+      <label for="line3">Line 3 — Brand</label>
+      <input type="text" id="line3" value="Snapmaker">
+    </div>
+    <div class="field">
+      <label for="line4">Line 4 — Nozzle Temp</label>
+      <input type="text" id="line4" value="Nozzle: 190 - 220°C">
+    </div>
+    <div class="field">
+      <label for="line5">Line 5 — Bed / Dry Spec</label>
+      <input type="text" id="line5" value="Bed: 55 - 60°C">
+    </div>
+
+    <div class="field">
+      <label>Swatch Body Color &amp; Contrasting Text</label>
+      <div class="row">
+        <input type="color" id="bodyColor" value="#d62828">
+        <input type="text" id="bodyColorHex" value="#D62828" style="width:90px;">
+        <label style="margin:0; display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" id="autoContrastCheck" checked> Auto B/W Text
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="row">
+        <select id="textColorSelect">
+          <option value="#FFFFFF">White Text (#FFFFFF)</option>
+          <option value="#111111">Black Text (#111111)</option>
+          <option value="custom">Custom Text Color...</option>
+        </select>
+        <input type="color" id="textColorCustom" value="#ffffff" style="display:none;">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="row">
+        <div style="flex:1;">
+          <label for="reliefHeight">Raised Text Height (on Z=3.20mm)</label>
+          <select id="reliefHeight">
+            <option value="0.40">0.40 mm (2 layers @ 0.20mm - Fast)</option>
+            <option value="0.48">0.48 mm (3 layers @ 0.16mm)</option>
+            <option value="0.60">0.60 mm (3 layers @ 0.20mm)</option>
+            <option value="0.80" selected>0.80 mm (4 layers @ 0.20mm - Crisp Solid Default)</option>
+          </select>
+        </div>
+        <div style="width:125px;">
+          <label for="fontScale">Text Scale: <span id="fontScaleVal">100%</span></label>
+          <input type="range" id="fontScale" min="80" max="120" value="100" style="width:100%;">
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-box">
+      <label style="margin:0; display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--text); font-weight:600;">
+        <input type="checkbox" id="includeClipCheck" checked>
+        Include Tub Mounting Clip beside label (35 × 16 × 8.6 mm)
+      </label>
+    </div>
+
+    <div class="row" style="margin-top:12px;">
+      <button id="downloadSingleBtn" type="button" style="flex:1;">Download Single .3MF</button>
+      <button id="addToQueueBtn" class="success" type="button">+ Add to Queue</button>
+    </div>
+    <div id="statusMsg" class="status"></div>
+  </div>
+
+  <!-- Column 2: 1:1 Live Preview -->
+  <div class="card preview-wrap">
+    <h2 style="width:100%;">Live 2D Layout (60 × 88 mm)</h2>
+    <canvas id="previewCanvas" width="480" height="704"></canvas>
+    <p class="small" style="margin-top:8px; text-align:center;">
+      <strong>Label_Body</strong> + optional <strong>Tub_Mounting_Clip</strong> (Nozzle 1)<br>
+      <strong>Label_Text</strong> raised on Z = 3.20 mm (Nozzle 2)
+    </p>
+  </div>
+
+  <!-- Column 3: 25-Roll Batch Queue -->
+  <div class="card">
+    <h2>2. Batch Queue (<span id="queueCount">0</span> Rolls)</h2>
+
+    <div class="row" style="margin-bottom:8px; flex-wrap:wrap;">
+      <button id="exportQueueZipBtn" type="button">Generate &amp; Download Queue (.ZIP of .3MFs)</button>
+      <button id="exportCsvBtn" class="secondary" type="button">Export CSV</button>
+      <button id="clearQueueBtn" class="danger" type="button">Clear</button>
+    </div>
+
+    <details style="margin-bottom:8px;">
+      <summary style="cursor:pointer; font-size:12px; color:var(--muted);">Quick Bulk Paste (CSV lines: Material, Color, Brand, Line4, Line5, #HexColor)</summary>
+      <textarea id="quickPasteInput" rows="4" style="margin-top:6px;" placeholder="PLA, Red, Snapmaker, Nozzle: 190 - 220°C, Bed: 55 - 60°C, #D62828&#10;PLA, White, Snapmaker, Nozzle: 190 - 220°C, Bed: 55 - 60°C, #F4F4F4"></textarea>
+      <button id="importQuickPasteBtn" class="secondary" type="button" style="margin-top:4px;">Append Lines to Queue</button>
+    </details>
+
+    <div style="max-height:380px; overflow-y:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Swatch</th>
+            <th>Mat</th>
+            <th>Color</th>
+            <th>Brand</th>
+            <th>Clip</th>
+            <th>Text</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="queueTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="snapmaker_labelgen_cad_templates_rev1_0_2026_12_04.js"></script>
+<script src="snapmaker_labelgen_sw_mesh3mf_rev1_2_2026_12_06.js"></script>
+<script src="snapmaker_labelgen_sw_app_rev1_2_2026_12_06.js"></script>
+</body>
+</html>

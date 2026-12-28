@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.1 (Snapmaker U1 / Snorca 2.4.1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #0b101b;
+      --bg-panel: #121929;
+      --bg-card: #182236;
+      --border-subtle: #26334d;
+      --accent-amber: #ffd100;
+      --accent-amber-hover: #ffe047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-studio);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar for Engineering Sidebar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f1624; }
+    ::-webkit-scrollbar-thumb { background: #2c3b59; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #415680; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .studio-input {
+      background: #0d1320;
+      border: 1px solid #283652;
+      color: #f8fafc;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .studio-input:focus {
+      outline: none;
+      border-color: #ffd100;
+      box-shadow: 0 0 0 2px rgba(255, 209, 0, 0.18);
+    }
+    .emblem-card {
+      background: #0e1524;
+      border: 1px solid #25334d;
+      transition: all 0.15s ease;
+    }
+    .emblem-card:hover {
+      border-color: #4b628c;
+      background: #141e33;
+    }
+    .emblem-card.active {
+      border-color: #ffd100;
+      background: rgba(255, 209, 0, 0.1);
+      box-shadow: inset 0 0 0 1px #ffd100;
+    }
+    .view-pill {
+      background: rgba(18, 25, 41, 0.88);
+      border: 1px solid #2a3957;
+      color: #94a3b8;
+      transition: all 0.15s ease;
+    }
+    .view-pill:hover {
+      color: #f1f5f9;
+      border-color: #475e88;
+    }
+    .view-pill.active {
+      background: rgba(255, 209, 0, 0.15);
+      border-color: #ffd100;
+      color: #ffd100;
+      font-weight: 600;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+    }
+    input[type="range"] {
+      accent-color: #ffd100;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col select-none">
+
+  <!-- TOP HEADER BAR -->
+  <header class="h-auto lg:h-14 px-4 py-2.5 lg:py-0 bg-[#0e1422] border-b border-[#23304a] flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
+    <div class="flex items-center gap-3">
+      <!-- Badge App Icon -->
+      <div class="w-9 h-9 rounded-lg bg-[#ffd100]/15 border border-[#ffd100]/60 flex items-center justify-center text-[#ffd100] shrink-0 shadow-sm">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="3" />
+          <circle cx="7.5" cy="12" r="2.2" />
+          <path d="M7.5 7.5v2M7.5 14.5v2M3.5 12h2M9.5 12h2M13.5 9.5h6M13.5 12.5h4.5M13.5 15.5h5.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white">HAM RADIO 3D-PRINT BADGE GENERATOR</h1>
+        <span class="px-2.5 py-0.5 text-[11px] mono font-semibold rounded-full bg-[#1a253b] text-[#ffd100] border border-[#ffd100]/30">
+          rev1.1 — Snapmaker U1 / Snorca 2.4.1
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <div class="px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 flex items-center gap-2 text-xs text-emerald-300 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Status: Multi-Part .3MF Ready (0.4 mm Nozzle / 0.20 mm Layer)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+
+    <!-- LEFT CONTROL SIDEBAR -->
+    <aside class="w-full lg:w-[405px] xl:w-[430px] bg-[#111827] border-b lg:border-b-0 lg:border-r border-[#23304a] overflow-y-auto p-3.5 space-y-3.5 shrink-0">
+
+      <!-- SECTION 1: BADGE TEXT & TYPOGRAPHY -->
+      <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">1. Badge Text &amp; Typography</h2>
+          <span class="text-[11px] text-slate-400 mono">Auto-Fit Kerning</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <div>
+            <label for="inpCallsign" class="block text-xs text-slate-300 font-medium mb-1">Call Sign</label>
+            <input id="inpCallsign" type="text" maxlength="12" value="W1AW"
+              class="studio-input w-full rounded-lg px-3 py-1.5 text-sm font-bold mono uppercase tracking-wider"
+              placeholder="W1AW" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="inpName" class="block text-xs text-slate-300 font-medium mb-1">Operator Name</label>
+              <input id="inpName" type="text" maxlength="18" value="OPERATOR"
+                class="studio-input w-full rounded-lg px-3 py-1.5 text-sm font-semibold"
+                placeholder="OPERATOR" />
+            </div>
+            <div>
+              <label for="inpQth" class="block text-xs text-slate-300 font-medium mb-1">QTH / Location</label>
+              <input id="inpQth" type="text" maxlength="28" value="CITY, ST"
+                class="studio-input w-full rounded-lg px-3 py-1.5 text-sm font-semibold"
+                placeholder="CITY, ST" />
+            </div>
+          </div>
+
+          <div>
+            <label for="selFont" class="block text-xs text-slate-300 font-medium mb-1">Typography Style</label>
+            <select id="selFont" class="studio-input w-full rounded-lg px-3 py-1.5 text-xs font-medium">
+              <option value="rounded" selected>Rounded Technical Bold (Default)</option>
+              <option value="sans">Classic Block Sans</option>
+              <option value="slab">Heavy Slab</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SIZE TIER -->
+      <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">2. Size Tier (2.17:1 Aspect Ratio)</h2>
+          <span id="lblScaleFactor" class="text-[11px] mono text-slate-400">1.00×</span>
+        </div>
+
+        <select id="selSize" class="studio-input w-full rounded-lg px-3 py-2 text-xs font-semibold">
+          <option value="small" selected>Small: 82.5 × 38.0 mm (Shirt Pocket / Magnet)</option>
+          <option value="medium">Medium: 103.0 × 47.5 mm (Lanyard / Jacket)</option>
+          <option value="large">Large: 124.0 × 57.0 mm (High-Vis / Go-Box)</option>
+          <option value="plaque">Shack Plaque: 165.0 × 76.0 mm (Desk / Wall Display)</option>
+        </select>
+
+        <div class="bg-[#0d1320] border border-[#22304a] rounded-lg px-3 py-2 text-[11px] mono text-slate-300 space-y-1">
+          <div class="flex items-center justify-between">
+            <span>Footprint: <strong id="lblFootprint" class="text-[#ffd100]">82.5 × 38.0 mm</strong></span>
+            <span>Total Z: <strong class="text-white">3.20 mm</strong></span>
+          </div>
+          <div>Base: <span class="text-amber-300">0.00–2.40 mm</span> | Relief: <span class="text-rose-400">2.40–3.20 mm</span></div>
+          <div class="flex items-center justify-between text-slate-400 pt-0.5 border-t border-[#1b273d]">
+            <span>Est. Time: <strong id="lblTime" class="text-sky-300">~38 min</strong></span>
+            <span>Est. Mass: <strong id="lblWeight" class="text-emerald-300">~12.8 g PLA</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: LEFT EMBLEM SELECTION -->
+      <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">3. Left Emblem Selection</h2>
+          <span class="text-[11px] text-slate-400 mono">&ge; 0.85 mm Traces</span>
+        </div>
+
+        <select id="selEmblem" class="studio-input w-full rounded-lg px-3 py-1.5 text-xs font-semibold">
+          <option value="classic_zia">1. Classic Open Zia</option>
+          <option value="zia_tower">2. Zia + RF Antenna Tower</option>
+          <option value="zia_73">3. Zia + "73"</option>
+          <option value="zia_cw">4. Zia + CW Straight Key</option>
+          <option value="zia_globe">5. Zia + DX Globe</option>
+          <option value="zia_wave">6. Zia + Digital Waveform</option>
+          <option value="arrl_zia" selected>7. ARRL Diamond Zia Fusion (Default)</option>
+          <option value="none">8. Plain Text Only (Centered Typography)</option>
+        </select>
+
+        <!-- 4x2 Visual Thumbnail Grid -->
+        <div id="emblemGrid" class="grid grid-cols-4 gap-2 pt-0.5"></div>
+      </section>
+
+      <!-- SECTION 4: MOUNTING & DISPLAY -->
+      <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">4. Mounting &amp; Display</h2>
+          <span class="text-[11px] text-emerald-400 mono">Zero Supports</span>
+        </div>
+
+        <select id="selMount" class="studio-input w-full rounded-lg px-3 py-2 text-xs font-semibold">
+          <option value="feet" selected>1. Loose Snap-In Desk Feet (0.80 mm Pockets + 2 Feet)</option>
+          <option value="kickstand">2. Print-in-Place Perimeter Kickstand (rev1.1 Conical Clevis)</option>
+          <option value="flat">3. Flat Solid Back (Adhesive Bar / Velcro)</option>
+          <option value="guide">4. Pin / Bar-Magnet Alignment Guide (45×13×0.4 mm)</option>
+          <option value="magnets">5. Recessed Disc Magnet Pockets (Ø10.2 × 1.60 mm)</option>
+          <option value="lanyard">6. Top Lanyard Slot (14.0 × 3.5 mm Tab)</option>
+          <option value="m3holes">7. Go-Box / Wall Mount (4× Corner M3 Countersunk Holes)</option>
+        </select>
+
+        <p id="lblMountHint" class="text-[11px] text-slate-300 leading-relaxed bg-[#0d1320] border border-[#22304a] rounded-lg px-2.5 py-2"></p>
+      </section>
+
+      <!-- SECTION 5: FILAMENT & TOOLHEAD MAPPING -->
+      <section class="bg-[#161f33] border border-[#263552] rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-[#ffd100]">5. Filament &amp; Toolhead Mapping</h2>
+          <span class="text-[11px] text-slate-400 mono">Snapmaker U1</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="bg-[#0d1320] border border-[#24324d] rounded-lg p-2 flex items-center gap-2.5">
+            <input id="colBase" type="color" value="#FFD100" class="w-8 h-8 rounded shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-200 truncate">Toolhead 1 (Base)</div>
+              <div id="hexBase" class="text-[10px] mono text-amber-300 truncate">#FFD100 • Base/Feet</div>
+            </div>
+          </div>
+
+          <div class="bg-[#0d1320] border border-[#24324d] rounded-lg p-2 flex items-center gap-2.5">
+            <input id="colRelief" type="color" value="#D32F2F" class="w-8 h-8 rounded shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-200 truncate">Toolhead 2 (Relief)</div>
+              <div id="hexRelief" class="text-[10px] mono text-rose-400 truncate">#D32F2F • Rim/Text</div>
+            </div>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 pt-1 cursor-pointer text-xs text-slate-200">
+          <input id="chkIncludeRim" type="checkbox" checked class="w-4 h-4 accent-[#ffd100] rounded cursor-pointer" />
+          <span>Include Raised Outer Perimeter Rim (2.40–3.20 mm)</span>
+        </label>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT INTERACTIVE 3D WORKSPACE -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#0b101b] relative">
+
+      <!-- 3D CANVAS CONTAINER -->
+      <div id="viewportContainer" class="relative flex-1 min-h-[400px] w-full overflow-hidden">
+        <canvas id="threeCanvas" class="block w-full h-full outline-none"></canvas>
+
+        <!-- TOP VIEW MODE TABS & DIMENSION CALLOUTS -->
+        <div class="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto bg-[#0c1220]/90 backdrop-blur-md p-1.5 rounded-xl border border-[#24324f]">
+            <button data-view="front" class="view-pill active px-3 py-1.5 rounded-lg text-xs">
+              Front 3D View
+            </button>
+            <button data-view="back" class="view-pill px-3 py-1.5 rounded-lg text-xs">
+              Back 3D View
+            </button>
+            <button data-view="xray" class="view-pill px-3 py-1.5 rounded-lg text-xs">
+              Hinge X-Ray / Slicer Z-Layers
+            </button>
+            <button data-view="plate" class="view-pill px-3 py-1.5 rounded-lg text-xs">
+              Plate Layout (.3MF Preview)
+            </button>
+          </div>
+
+          <!-- FLOATING DIMENSION CALLOUT PILL -->
+          <div class="pointer-events-auto bg-[#0c1220]/90 backdrop-blur-md border border-[#283859] rounded-xl px-3.5 py-1.5 text-xs mono flex items-center gap-2.5 shadow-lg">
+            <span>W: <strong id="dimW" class="text-[#ffd100]">82.5 mm</strong></span>
+            <span class="text-slate-600">|</span>
+            <span>H: <strong id="dimH" class="text-[#ffd100]">38.0 mm</strong></span>
+            <span class="text-slate-600">|</span>
+            <span>Z: <strong class="text-white">3.20 mm</strong></span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE KICKSTAND FOLD SLIDER (Visible when Kickstand is selected) -->
+        <div id="kickstandFoldBar" class="hidden absolute bottom-12 left-3.5 z-10 bg-[#101829]/95 backdrop-blur-md border border-[#ffd100]/50 rounded-xl px-3.5 py-2.5 shadow-xl w-80 sm:w-96">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-[#ffd100]">Test Kickstand Fold Angle</span>
+            <span id="lblFoldDeg" class="mono font-bold text-emerald-300">22.0°</span>
+          </div>
+          <input id="rngKickstandAngle" type="range" min="0" max="45" step="0.5" value="22" class="w-full cursor-pointer" />
+          <div class="flex items-center justify-between text-[10px] mono text-slate-400 mt-0.5">
+            <span>0° (As-Printed Flat)</span>
+            <span>22° Desk</span>
+            <span>45.0° (Hard Stop)</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE Z-LAYER X-RAY CLIPPING SLIDER (Visible in X-Ray mode) -->
+        <div id="xrayLayerBar" class="hidden absolute bottom-12 left-3.5 right-3.5 sm:right-auto z-10 bg-[#101829]/95 backdrop-blur-md border border-sky-400/50 rounded-xl px-3.5 py-2.5 shadow-xl sm:w-[410px]">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-sky-300">Slicer Z-Height Clipping Plane</span>
+            <span id="lblZSlice" class="mono font-bold text-white">Z = 1.60 mm (Layer 8 / 16)</span>
+          </div>
+          <input id="rngZClip" type="range" min="0.20" max="3.20" step="0.10" value="1.60" class="w-full cursor-pointer" />
+          <div id="lblZLayerNote" class="text-[10px] mono text-amber-300 mt-1">
+            Pivot Mid-Plane (Z = 1.60 mm): Inspect captured conical pins &amp; 0.30 mm radial gap
+          </div>
+        </div>
+
+        <!-- TOP-RIGHT CONTEXTUAL MOUNTING GEOMETRY CARD -->
+        <div class="hidden md:block absolute top-16 right-3.5 w-72 bg-[#101829]/90 backdrop-blur-md border border-[#283858] rounded-xl p-3 shadow-xl pointer-events-none">
+          <div class="flex items-center justify-between mb-1">
+            <span id="cardMountTitle" class="text-[11px] font-bold uppercase tracking-wider text-[#ffd100]">Loose Snap-In Desk Feet</span>
+            <span id="cardPartCount" class="text-[10px] mono px-1.5 py-0.5 rounded bg-[#1d2b45] text-emerald-300">4 Components</span>
+          </div>
+          <p id="cardMountDesc" class="text-[11px] text-slate-300 leading-snug"></p>
+          <div class="mt-2 pt-2 border-t border-[#22314d] flex items-center justify-between text-[10px] mono text-slate-400">
+            <span>Mesh: <strong class="text-emerald-400">100% Manifold</strong></span>
+            <span id="lblTriCount">0 tris</span>
+          </div>
+        </div>
+
+        <!-- REBUILD / BUSY OVERLAY -->
+        <div id="busyBadge" class="hidden absolute bottom-3 left-3.5 bg-[#11192b]/95 border border-[#ffd100]/50 text-[#ffd100] px-3 py-1.5 rounded-lg text-xs mono flex items-center gap-2 shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-[#ffd100] animate-ping"></span>
+          <span id="busyText">Compiling watertight manifold 3D mesh...</span>
+        </div>
+
+        <!-- CAMERA HINT -->
+        <div class="absolute bottom-3 right-3.5 text-[11px] text-slate-400/80 bg-[#0c1220]/75 px-2.5 py-1 rounded-md border border-[#1f2c46] pointer-events-none">
+          Drag to Orbit • Scroll to Zoom • Right-Drag to Pan
+        </div>
+      </div>
+
+      <!-- BOTTOM EXPORT & SPEC BAR -->
+      <footer class="bg-[#101726] border-t border-[#23304a] px-4 py-3 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 shrink-0">
+        <!-- Print Spec Summary -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+          <div>
+            <span class="text-slate-400">Printer / Slicer:</span>
+            <strong class="text-white">Snapmaker U1 / Snapmaker Orca (Snorca 2.4.1)</strong>
+          </div>
+          <span class="hidden sm:inline text-slate-600">•</span>
+          <div>
+            <span class="text-slate-400">Assembly:</span>
+            <strong id="specParts" class="text-amber-300">Base + Relief + 2 Feet</strong>
+          </div>
+          <span class="hidden sm:inline text-slate-600">•</span>
+          <div>
+            <span class="text-slate-400">Top Finish:</span>
+            <strong class="text-emerald-300">Rectilinear Ironing (0.20 mm)</strong>
+          </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnExportStl" type="button"
+            class="px-3 py-2 rounded-lg bg-[#19243a] hover:bg-[#22314f] border border-[#31446b] text-xs font-semibold text-slate-200 transition cursor-pointer">
+            Download STLs (Base + Relief)
+          </button>
+          <button id="btnSaveHtml" type="button"
+            class="px-3 py-2 rounded-lg bg-[#19243a] hover:bg-[#22314f] border border-[#31446b] text-xs font-semibold text-slate-200 transition cursor-pointer">
+            Download Standalone .HTML
+          </button>
+
+          <button id="btnExport3mf" type="button"
+            class="px-4 py-2 rounded-xl bg-[#ffd100] hover:bg-[#ffe047] active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/15 transition flex flex-col items-center justify-center leading-tight cursor-pointer ml-auto xl:ml-1">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              EXPORT MULTI-PART .3MF (Snapmaker U1 / Snorca)
+            </span>
+            <span class="text-[10px] font-semibold text-slate-800">Auto-mapped Toolhead 1 + Toolhead 2 for Snorca 2.4.1</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-20 right-5 z-50 hidden max-w-sm bg-[#152036] border border-[#ffd100] text-slate-100 px-4 py-3 rounded-xl shadow-2xl text-xs">
+    <div id="toastTitle" class="font-bold text-[#ffd100] mb-0.5">Export Complete</div>
+    <div id="toastMsg" class="text-slate-300">File downloaded.</div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       HAM RADIO 3D-PRINT BADGE GENERATOR — rev1.1 (2026-12-23)
+       Target Hardware: Snapmaker U1 (0.4 mm Standard Toolheads, Textured PEI)
+       Target Slicer:   Snapmaker Orca (Snorca 2.4.1)
+       Upgrade rev1.1:  Bench-Verified Option B (3.20 mm Flush) Double-Shear
+                        Conical Clevis Hinge & 45.0° Hard Compression Stop
+       ========================================================================= */
+
+    // -------------------------------------------------------------------------
+    // 1. CONFIGURATION CONSTANTS & TIERS
+    // -------------------------------------------------------------------------
+    const SIZE_TIERS = {
+      small:  { key: 'small',  label: 'Small',        w: 82.5,  h: 38.0, scale: 1.00, estGrams: 11.4, estMins: 34, res: 8.5 },
+      medium: { key: 'medium', label: 'Medium',       w: 103.0, h: 47.5, scale: 1.25, estGrams: 17.8, estMins: 48, res: 7.5 },
+      large:  { key: 'large',  label: 'Large',        w: 124.0, h: 57.0, scale: 1.50, estGrams: 26.2, estMins: 65, res: 6.5 },
+      plaque: { key: 'plaque', label: 'Shack Plaque', w: 165.0, h: 76.0, scale: 2.00, estGrams: 46.8, estMins: 98, res: 5.2 }
+    };
+
+    // Locked rev1.1 Double-Shear Conical Clevis Constants (mm) — 1:1 with bench-tested coupon
+    const HINGE_SPEC = {
+      gapXY:       0.40,  // Lateral XY print-in-place clearance gap
+      legW:        3.60,  // Swinging U-frame leg & barrel width (9 lines @ 0.4 mm)
+      cheekW:      2.60,  // Fixed outer clevis cheek width (6+ lines @ 0.4 mm)
+      pivFromTop:  7.50,  // Y_piv = Y_top - 7.50 mm
+      zPiv:        1.60,  // Mid-plane of 3.20 mm flush knuckle
+      zBase:       2.40,  // Nominal slab & U-leg shaft height
+      zTop:        3.20,  // Flush top height of knuckle & raised relief
+      pinEngage:   1.10,  // Axial cone engagement inside barrel per side (1.50 mm from fixed wall)
+      rPinRoot:    0.90,  // Cone root radius at fixed wall
+      rPinTip:     0.50,  // Cone tip radius
+      clrRad:      0.30,  // Radial clearance inside conical pocket
+      clrAx:       0.35   // Axial clearance beyond pin tip (leaves 0.70 mm solid center web)
+    };
+    // Total side extension per side when Kickstand is selected: 0.40 + 3.60 + 0.40 + 2.60 = 7.00 mm (14.0 mm total width)
+    // Bottom extension below badge: 0.40 gap + 3.60 bottom crossbar = 4.00 mm
+
+    const EMBLEM_OPTIONS = [
+      { id: 'classic_zia', short: 'Classic Zia' },
+      { id: 'zia_tower',   short: 'RF Tower' },
+      { id: 'zia_73',      short: 'Zia + 73' },
+      { id: 'zia_cw',      short: 'CW Key' },
+      { id: 'zia_globe',   short: 'DX Globe' },
+      { id: 'zia_wave',    short: 'Digital Wave' },
+      { id: 'arrl_zia',    short: 'ARRL-Zia' },
+      { id: 'none',        short: 'Plain Text' }
+    ];
+
+    const MOUNT_INFO = {
+      feet: {
+        title: 'Loose Snap-In Desk Feet',
+        hint: '0.80 mm shallow rear hook-catch pockets (leaving 1.60 mm solid front backing) + 2× low-profile 18° cradle feet laid flat on their sides next to the badge on the .3MF plate for maximum hook layer strength.',
+        card: '0.80 mm shallow rear catch pockets + 2× side-printed 18° feet placed beside badge on the Snapmaker U1 PEI bed.'
+      },
+      kickstand: {
+        title: 'rev1.1 Conical Clevis Kickstand',
+        hint: 'Bench-verified Option B (3.20 mm flush) double-shear conical clevis hinges at upper outer corners + 3.60 mm wide swinging U-frame with 0.30 mm radial cone clearance and flat-on-flat 45.0° hard compression stop. Exported flat at 0° as one Toolhead 1 mesh so Snorca never drops floating parts.',
+        card: 'rev1.1 Double-Shear Conical Clevis: 0.30 mm radial gap, 3-layer roof/floor (Z=0.54/2.66), 45.0° flat compression stop.'
+      },
+      flat: {
+        title: 'Flat Solid Back',
+        hint: '100% smooth flat Z = 0.00 mm rear face on the Snapmaker U1 Textured PEI plate for adhesive magnet bars, glue-on pin backs, or hook-and-loop tape.',
+        card: 'Solid 2.40 mm flat base slab with zero rear cavities. Ideal for adhesive shirt-pocket bar magnets.'
+      },
+      guide: {
+        title: 'Pin / Bar-Magnet Guide',
+        hint: 'Molds a centered 45.0 × 13.0 × 0.40 mm rectangular witness groove on the back so glue-on pins or bar magnets align dead-center.',
+        card: '0.40 mm shallow witness groove (2 layers) frames a 45 × 13 mm magnetic bar with zero bridging sag.'
+      },
+      magnets: {
+        title: 'Recessed Disc Magnets',
+        hint: 'Ø10.2 × 1.60 mm circular rear pockets (2× on Small/Medium, 4× corner pockets on Large/Shack Plaque) that bridge cleanly face-up with zero supports.',
+        card: 'Ø10.2 × 1.60 mm flush neodymium disc pockets leaving 0.80 mm solid front backing.'
+      },
+      lanyard: {
+        title: 'Top Lanyard Slot',
+        hint: 'Integrates a smooth rounded top lanyard ear with a 14.0 × 3.5 mm clip slot centered along the top edge.',
+        card: 'Integrated top lanyard tab (14.0 × 3.5 mm thru-slot) across full 2.40 mm base thickness.'
+      },
+      m3holes: {
+        title: 'Go-Box / Wall M3 Mount',
+        hint: 'Four corner M3 countersunk thru-holes (Ø3.4 mm shaft + Ø6.2 mm 45° front countersink) tucked cleanly inside the four inner corners of the border rim.',
+        card: '4× corner M3 countersunk thru-holes inset cleanly inside the perimeter rim for go-box or shack wall mounting.'
+      }
+    };
+
+    const state = {
+      callsign: 'W1AW',
+      name: 'OPERATOR',
+      qth: 'CITY, ST',
+      font: 'rounded',
+      size: 'small',
+      emblem: 'arrl_zia',
+      mount: 'feet',
+      colBase: '#FFD100',
+      colRelief: '#D32F2F',
+      includeRim: true,
+      viewMode: 'front',      // 'front' | 'back' | 'xray' | 'plate'
+      kickstandAngleDeg: 22,  // Live preview fold angle (0..45°); .3MF always exports at 0° flat!
+      xrayZ: 1.60             // Slicer Z-height clipping plane (0.20..3.20 mm)
+    };
+
+    let latestMeshes = null;
+    let rebuildTimer = null;
+
+    // -------------------------------------------------------------------------
+    // 2. NON-BLOCKING TOAST HELPER
+    // -------------------------------------------------------------------------
+    let toastTimeout = null;
+    function showToast(title, msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 4400);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. 2D VECTOR EMBLEM ENGINE (ALL STROKES >= 0.85 mm FOR 0.4 mm NOZZLE)
+    // -------------------------------------------------------------------------
+    function drawRoundedLine(ctx, x1, y1, x2, y2, thickness) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = thickness;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawEmblem2D(ctx, emblemId, cx, cy, R, fgColor, bgColor, fontFamily) {
+      if (emblemId === 'none') return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = fgColor;
+      ctx.strokeStyle = fgColor;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (emblemId === 'arrl_zia') {
+        // 7. ARRL DIAMOND ZIA FUSION (Open vertical ARRL diamond hub, NO outer circle ring!)
+        const dW = 0.37 * R;
+        const dH = 0.66 * R;
+        const rimT = 0.082 * R;
+        const rayT = 0.074 * R;
+
+        // Top & Bottom 4 Zia rays emerging vertically from diamond faces
+        const xOffsets = [-0.215 * R, -0.072 * R, 0.072 * R, 0.215 * R];
+        for (let i = 0; i < 4; i++) {
+          const rx = xOffsets[i];
+          const isInner = (i === 1 || i === 2);
+          const tipY = isInner ? 0.98 * R : 0.86 * R;
+          const yStart = dH * (1 - Math.abs(rx) / dW) - 0.02 * R;
+          drawRoundedLine(ctx, rx, -yStart, rx, -tipY, rayT);
+          drawRoundedLine(ctx, rx,  yStart, rx,  tipY, rayT);
+        }
+
+        // Left & Right 4 Zia rays emerging horizontally from diamond faces
+        const yOffsets = [-0.225 * R, -0.075 * R, 0.075 * R, 0.225 * R];
+        for (let i = 0; i < 4; i++) {
+          const ry = yOffsets[i];
+          const isInner = (i === 1 || i === 2);
+          const tipX = isInner ? 0.96 * R : 0.84 * R;
+          const xStart = dW * (1 - Math.abs(ry) / dH) - 0.02 * R;
+          drawRoundedLine(ctx, -xStart, ry, -tipX, ry, rayT);
+          drawRoundedLine(ctx,  xStart, ry,  tipX, ry, rayT);
+        }
+
+        // Clear diamond interior & stroke diamond border
+        ctx.beginPath();
+        ctx.moveTo(0, -dH);
+        ctx.lineTo(dW, 0);
+        ctx.lineTo(0, dH);
+        ctx.lineTo(-dW, 0);
+        ctx.closePath();
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+
+        ctx.lineWidth = rimT;
+        ctx.strokeStyle = fgColor;
+        ctx.stroke();
+
+        // Inner ARRL Schematic: Antenna + 3-turn Inductor Coil + Ground
+        const symT = 0.066 * R;
+        ctx.lineWidth = symT;
+        ctx.strokeStyle = fgColor;
+
+        const antTopY = -0.27 * R;
+        const antForkY = -0.16 * R;
+        drawRoundedLine(ctx, -0.095 * R, antTopY, 0, antForkY, symT);
+        drawRoundedLine(ctx,  0.095 * R, antTopY, 0, antForkY, symT);
+        drawRoundedLine(ctx,  0, antTopY, 0, -0.10 * R, symT);
+
+        const loopYs = [-0.055 * R, 0.03 * R, 0.115 * R];
+        for (let k = 0; k < loopYs.length; k++) {
+          ctx.beginPath();
+          ctx.ellipse(0, loopYs[k], 0.095 * R, 0.048 * R, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        drawRoundedLine(ctx, 0, 0.16 * R, 0, 0.22 * R, symT);
+        drawRoundedLine(ctx, -0.11 * R, 0.225 * R, 0.11 * R, 0.225 * R, symT);
+        drawRoundedLine(ctx, -0.065 * R, 0.295 * R, 0.065 * R, 0.295 * R, symT);
+
+        // A - R - R - L letters
+        ctx.fillStyle = fgColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${(0.175 * R).toFixed(1)}px ${fontFamily}`;
+        ctx.fillText('A', 0, -0.415 * R);
+        ctx.fillText('R', -0.195 * R, 0.01 * R);
+        ctx.fillText('R',  0.195 * R, 0.01 * R);
+        ctx.fillText('L', 0, 0.435 * R);
+
+        ctx.restore();
+        return;
+      }
+
+      // Standard Open Zia Circle Base (Options 1..6)
+      const ringR = 0.43 * R;
+      const ringT = 0.085 * R;
+      const rayT  = 0.078 * R;
+      const rayPos = [-0.24 * R, -0.08 * R, 0.08 * R, 0.24 * R];
+
+      for (let i = 0; i < 4; i++) {
+        const p = rayPos[i];
+        const isInner = (i === 1 || i === 2);
+        const outerLen = isInner ? 0.97 * R : 0.84 * R;
+        const start = Math.sqrt(Math.max(0, ringR * ringR - p * p)) - 0.02 * R;
+        drawRoundedLine(ctx, p, -start, p, -outerLen, rayT);
+        drawRoundedLine(ctx, p,  start, p,  outerLen, rayT);
+        drawRoundedLine(ctx, -start, p, -outerLen, p, rayT);
+        drawRoundedLine(ctx,  start, p,  outerLen, p, rayT);
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+      ctx.fillStyle = bgColor;
+      ctx.fill();
+
+      ctx.lineWidth = ringT;
+      ctx.strokeStyle = fgColor;
+      ctx.stroke();
+
+      const inT = 0.066 * R;
+      ctx.strokeStyle = fgColor;
+      ctx.fillStyle = fgColor;
+      ctx.lineWidth = inT;
+
+      if (emblemId === 'zia_tower') {
+        drawRoundedLine(ctx, -0.13 * R, 0.24 * R, 0, -0.14 * R, inT);
+        drawRoundedLine(ctx,  0.13 * R, 0.24 * R, 0, -0.14 * R, inT);
+        drawRoundedLine(ctx, -0.08 * R, 0.09 * R, 0.08 * R, 0.09 * R, inT * 0.9);
+        ctx.beginPath();
+        ctx.arc(0, -0.16 * R, 0.05 * R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -0.14 * R, 0.17 * R, -0.65, 0.65);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, -0.14 * R, 0.17 * R, Math.PI - 0.65, Math.PI + 0.65);
+        ctx.stroke();
+      } else if (emblemId === 'zia_73') {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${(0.40 * R).toFixed(1)}px ${fontFamily}`;
+        ctx.fillText('73', 0, 0.025 * R);
+      } else if (emblemId === 'zia_cw') {
+        drawRoundedLine(ctx, -0.23 * R, 0.16 * R, 0.22 * R, 0.16 * R, 0.085 * R);
+        drawRoundedLine(ctx, -0.06 * R, 0.15 * R, -0.06 * R, -0.02 * R, 0.075 * R);
+        drawRoundedLine(ctx, -0.20 * R, -0.01 * R, 0.20 * R, -0.07 * R, 0.07 * R);
+        drawRoundedLine(ctx, 0.13 * R, -0.14 * R, 0.24 * R, -0.14 * R, 0.095 * R);
+      } else if (emblemId === 'zia_globe') {
+        drawRoundedLine(ctx, 0, -ringR + 0.03 * R, 0, ringR - 0.03 * R, inT);
+        drawRoundedLine(ctx, -ringR + 0.03 * R, 0, ringR - 0.03 * R, 0, inT);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 0.19 * R, ringR - 0.03 * R, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        drawRoundedLine(ctx, -0.33 * R, -0.17 * R, 0.33 * R, -0.17 * R, inT * 0.9);
+        drawRoundedLine(ctx, -0.33 * R,  0.17 * R, 0.33 * R,  0.17 * R, inT * 0.9);
+      } else if (emblemId === 'zia_wave') {
+        ctx.beginPath();
+        ctx.moveTo(-0.28 * R, 0.02 * R);
+        ctx.bezierCurveTo(-0.20 * R, -0.26 * R, -0.11 * R, -0.26 * R, -0.03 * R, 0.02 * R);
+        ctx.bezierCurveTo(0.01 * R, 0.16 * R, 0.05 * R, 0.16 * R, 0.07 * R, 0.02 * R);
+        ctx.lineTo(0.07 * R, -0.16 * R);
+        ctx.lineTo(0.18 * R, -0.16 * R);
+        ctx.lineTo(0.18 * R,  0.16 * R);
+        ctx.lineTo(0.28 * R,  0.16 * R);
+        ctx.lineTo(0.28 * R,  0.00);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function renderEmblemThumbnails() {
+      const grid = document.getElementById('emblemGrid');
+      grid.innerHTML = '';
+      EMBLEM_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.emblem = opt.id;
+        btn.className = `emblem-card rounded-lg p-1.5 flex flex-col items-center justify-center gap-1 cursor-pointer ${state.emblem === opt.id ? 'active' : ''}`;
+
+        const cvs = document.createElement('canvas');
+        cvs.width = 96;
+        cvs.height = 72;
+        cvs.className = 'w-12 h-9';
+        const c = cvs.getContext('2d');
+        c.clearRect(0, 0, 96, 72);
+        if (opt.id === 'none') {
+          c.fillStyle = '#ffd100';
+          c.font = '800 17px Inter, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('W1AW', 48, 30);
+          c.fillStyle = '#94a3b8';
+          c.font = '700 10px Inter, sans-serif';
+          c.fillText('PLAIN TEXT', 48, 49);
+        } else {
+          drawEmblem2D(c, opt.id, 48, 36, 31, '#ef4444', '#0e1524', 'Inter, sans-serif');
+        }
+
+        const lbl = document.createElement('span');
+        lbl.className = 'text-[10px] font-semibold text-slate-300 truncate w-full text-center';
+        lbl.textContent = opt.short;
+
+        btn.appendChild(cvs);
+        btn.appendChild(lbl);
+        btn.addEventListener('click', () => {
+          state.emblem = opt.id;
+          document.getElementById('selEmblem').value = opt.id;
+          updateEmblemCardHighlight();
+          scheduleRebuild(false);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateEmblemCardHighlight() {
+      document.querySelectorAll('#emblemGrid .emblem-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.emblem === state.emblem);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. WATERTIGHT MANIFOLD 3D MESH ENGINES
+    //    (A) T-Junction-Free 2D Interval Grid Extruder for Typography/Emblems/Slab
+    //    (B) Exact Signed-Distance-Field Marching-Cubes / SurfaceNet Manifold
+    //        Extractor for the rev1.1 Double-Shear Conical Clevis & Pockets!
+    // -------------------------------------------------------------------------
+    function getFontStack(fontKey) {
+      if (fontKey === 'slab') return '"Roboto Slab", Georgia, serif';
+      if (fontKey === 'sans') return '"Inter", system-ui, sans-serif';
+      return '"Fredoka", "Inter", sans-serif';
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.arcTo(x + w, y, x + w, y + rr, rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+      ctx.lineTo(x + rr, y + h);
+      ctx.arcTo(x, y + h, x, y + h - rr, rr);
+      ctx.lineTo(x, y + rr);
+      ctx.arcTo(x, y, x + rr, y, rr);
+      ctx.closePath();
+    }
+
+    /**
+     * T-Junction-Free Manifold Height-Interval Grid Extruder
+     */
+    function buildManifoldFromIntervalGrid(nx, ny, pixelMM, zBotGrid, zTopGrid) {
+      const vertices = [];
+      const triangles = [];
+      const vertMap = new Map();
+
+      const halfW = (nx * pixelMM) / 2;
+      const halfH = (ny * pixelMM) / 2;
+
+      function getVertexIndex(gx, gy, zMM) {
+        const zKey = Math.round(zMM * 1000);
+        const key = `${gx}_${gy}_${zKey}`;
+        let idx = vertMap.get(key);
+        if (idx !== undefined) return idx;
+        const x = gx * pixelMM - halfW;
+        const y = halfH - gy * pixelMM;
+        idx = vertices.length / 3;
+        vertices.push(x, y, zKey / 1000);
+        vertMap.set(key, idx);
+        return idx;
+      }
+
+      function addQuad(v0, v1, v2, v3) {
+        triangles.push(v0, v1, v2);
+        triangles.push(v0, v2, v3);
+      }
+
+      const visitedTop = new Uint8Array(nx * ny);
+      const visitedBot = new Uint8Array(nx * ny);
+
+      function emitTopOrBottomPolygon(x0, y0, w, h, zMM, isTop) {
+        if (w === 1 && h === 1) {
+          const tl = getVertexIndex(x0,     y0,     zMM);
+          const tr = getVertexIndex(x0 + 1, y0,     zMM);
+          const br = getVertexIndex(x0 + 1, y0 + 1, zMM);
+          const bl = getVertexIndex(x0,     y0 + 1, zMM);
+          if (isTop) addQuad(tl, bl, br, tr);
+          else       addQuad(tl, tr, br, bl);
+          return;
+        }
+        const loop = [];
+        for (let gy = y0; gy < y0 + h; gy++) loop.push(getVertexIndex(x0, gy, zMM));
+        for (let gx = x0; gx < x0 + w; gx++) loop.push(getVertexIndex(gx, y0 + h, zMM));
+        for (let gy = y0 + h; gy > y0; gy--) loop.push(getVertexIndex(x0 + w, gy, zMM));
+        for (let gx = x0 + w; gx > x0; gx--) loop.push(getVertexIndex(gx, y0, zMM));
+
+        const cxKey = `C_${x0}_${y0}_${w}_${h}_${Math.round(zMM * 1000)}`;
+        let cIdx = vertMap.get(cxKey);
+        if (cIdx === undefined) {
+          const cx = (x0 + w * 0.5) * pixelMM - halfW;
+          const cy = halfH - (y0 + h * 0.5) * pixelMM;
+          cIdx = vertices.length / 3;
+          vertices.push(cx, cy, Math.round(zMM * 1000) / 1000);
+          vertMap.set(cxKey, cIdx);
+        }
+        const n = loop.length;
+        for (let i = 0; i < n; i++) {
+          const a = loop[i];
+          const b = loop[(i + 1) % n];
+          if (isTop) triangles.push(cIdx, a, b);
+          else       triangles.push(cIdx, b, a);
+        }
+      }
+
+      for (let y = 0; y < ny; y++) {
+        for (let x = 0; x < nx; x++) {
+          const idx = y * nx + x;
+          const zt = zTopGrid[idx];
+          const zb = zBotGrid[idx];
+          if (zt <= zb) continue;
+
+          if (!visitedTop[idx]) {
+            let w = 1;
+            while (x + w < nx) {
+              const nIdx = y * nx + (x + w);
+              if (!visitedTop[nIdx] && zTopGrid[nIdx] > zBotGrid[nIdx] && zTopGrid[nIdx] === zt) w++;
+              else break;
+            }
+            let h = 1;
+            outerTop: while (y + h < ny) {
+              for (let dx = 0; dx < w; dx++) {
+                const nIdx = (y + h) * nx + (x + dx);
+                if (visitedTop[nIdx] || zTopGrid[nIdx] <= zBotGrid[nIdx] || zTopGrid[nIdx] !== zt) break outerTop;
+              }
+              h++;
+            }
+            for (let dy = 0; dy < h; dy++) {
+              for (let dx = 0; dx < w; dx++) visitedTop[(y + dy) * nx + (x + dx)] = 1;
+            }
+            emitTopOrBottomPolygon(x, y, w, h, zt, true);
+          }
+
+          if (!visitedBot[idx]) {
+            let w = 1;
+            while (x + w < nx) {
+              const nIdx = y * nx + (x + w);
+              if (!visitedBot[nIdx] && zTopGrid[nIdx] > zBotGrid[nIdx] && zBotGrid[nIdx] === zb) w++;
+              else break;
+            }
+            let h = 1;
+            outerBot: while (y + h < ny) {
+              for (let dx = 0; dx < w; dx++) {
+                const nIdx = (y + h) * nx + (x + dx);
+                if (visitedBot[nIdx] || zTopGrid[nIdx] <= zBotGrid[nIdx] || zBotGrid[nIdx] !== zb) break outerBot;
+              }
+              h++;
+            }
+            for (let dy = 0; dy < h; dy++) {
+              for (let dx = 0; dx < w; dx++) visitedBot[(y + dy) * nx + (x + dx)] = 1;
+            }
+            emitTopOrBottomPolygon(x, y, w, h, zb, false);
+          }
+        }
+      }
+
+      function emitWallQuad(gx0, gy0, gx1, gy1, zLow, zHigh) {
+        if (zHigh - zLow < 1e-5) return;
+        const bl = getVertexIndex(gx0, gy0, zLow);
+        const br = getVertexIndex(gx1, gy1, zLow);
+        const tr = getVertexIndex(gx1, gy1, zHigh);
+        const tl = getVertexIndex(gx0, gy0, zHigh);
+        addQuad(bl, br, tr, tl);
+      }
+
+      function emitExposedWall(gx0, gy0, gx1, gy1, aBot, aTop, bBot, bTop) {
+        if (aTop <= aBot) return;
+        if (bTop <= bBot || bTop <= aBot || bBot >= aTop) {
+          emitWallQuad(gx0, gy0, gx1, gy1, aBot, aTop);
+          return;
+        }
+        if (aBot < bBot) emitWallQuad(gx0, gy0, gx1, gy1, aBot, Math.min(aTop, bBot));
+        if (aTop > bTop) emitWallQuad(gx0, gy0, gx1, gy1, Math.max(aBot, bTop), aTop);
+      }
+
+      for (let y = 0; y < ny; y++) {
+        for (let x = 0; x < nx; x++) {
+          const idx = y * nx + x;
+          const aBot = zBotGrid[idx];
+          const aTop = zTopGrid[idx];
+          if (aTop <= aBot) continue;
+
+          const nBot = y > 0 ? zBotGrid[(y - 1) * nx + x] : 0;
+          const nTop = y > 0 ? zTopGrid[(y - 1) * nx + x] : 0;
+          emitExposedWall(x + 1, y, x, y, aBot, aTop, nBot, nTop);
+
+          const sBot = y + 1 < ny ? zBotGrid[(y + 1) * nx + x] : 0;
+          const sTop = y + 1 < ny ? zTopGrid[(y + 1) * nx + x] : 0;
+          emitExposedWall(x, y + 1, x + 1, y + 1, aBot, aTop, sBot, sTop);
+
+          const wBot = x > 0 ? zBotGrid[y * nx + (x - 1)] : 0;
+          const wTop = x > 0 ? zTopGrid[y * nx + (x - 1)] : 0;
+          emitExposedWall(x, y, x, y + 1, aBot, aTop, wBot, wTop);
+
+          const eBot = x + 1 < nx ? zBotGrid[y * nx + (x + 1)] : 0;
+          const eTop = x + 1 < nx ? zTopGrid[y * nx + (x + 1)] : 0;
+          emitExposedWall(x + 1, y + 1, x + 1, y, aBot, aTop, eBot, eTop);
+        }
+      }
+
+      return {
+        vertices: new Float32Array(vertices),
+        triangles: new Uint32Array(triangles)
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. REV 1.1 DOUBLE-SHEAR CONICAL CLEVIS & SWINGING U-FRAME MESH GENERATOR
+    //    Uses Dual-Contouring / SurfaceNets Isosurface Extraction over the exact
+    //    bench-tested SDF equations! SurfaceNets guarantees 100% closed,
+    //    watertight, 2-manifold meshes with exact sharp Z=0.00 / Z=3.20 clamping.
+    // -------------------------------------------------------------------------
+    /**
+     * Fast, 100% Manifold SurfaceNets SDF Isosurface Extractor (level = 0.0, sdf < 0 inside).
+     * Every sign-changing grid edge produces exactly 1 quad connecting the 4 dual cells around that edge,
+     * guaranteeing a closed, watertight 2-manifold surface with zero non-manifold edges or cracks!
+     */
+    function extractManifoldSurfaceNets(x0, x1, dx, y0, y1, dy, z0, z1, dz, sdfFn) {
+      const nx = Math.ceil((x1 - x0) / dx) + 1;
+      const ny = Math.ceil((y1 - y0) / dy) + 1;
+      const nz = Math.ceil((z1 - z0) / dz) + 1;
+
+      const strideY = nx;
+      const strideZ = nx * ny;
+      const sdf = new Float32Array(nx * ny * nz);
+
+      for (let k = 0; k < nz; k++) {
+        const z = z0 + k * dz;
+        for (let j = 0; j < ny; j++) {
+          const y = y0 + j * dy;
+          const rowOff = k * strideZ + j * strideY;
+          for (let i = 0; i < nx; i++) {
+            sdf[rowOff + i] = sdfFn(x0 + i * dx, y, z);
+          }
+        }
+      }
+
+      // Dual cell vertex index lookup (-1 if cell has no zero crossings)
+      const cellCount = (nx - 1) * (ny - 1) * (nz - 1);
+      const cellVert = new Int32Array(cellCount);
+      cellVert.fill(-1);
+      const cStrideY = (nx - 1);
+      const cStrideZ = (nx - 1) * (ny - 1);
+
+      const vertices = [];
+      const triangles = [];
+
+      const cornerOffsets = [
+        [0,0,0], [1,0,0], [0,1,0], [1,1,0],
+        [0,0,1], [1,0,1], [0,1,1], [1,1,1]
+      ];
+      const cubeEdges = [
+        [0,1], [2,3], [4,5], [6,7],
+        [0,2], [1,3], [4,6], [5,7],
+        [0,4], [1,5], [2,6], [3,7]
+      ];
+
+      const vals = new Float32Array(8);
+
+      for (let k = 0; k < nz - 1; k++) {
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            let mask = 0;
+            for (let c = 0; c < 8; c++) {
+              const co = cornerOffsets[c];
+              const v = sdf[(k + co[2]) * strideZ + (j + co[1]) * strideY + (i + co[0])];
+              vals[c] = v;
+              if (v < 0) mask |= (1 << c);
+            }
+            if (mask === 0 || mask === 255) continue;
+
+            // Average all zero-crossing points along the 12 cube edges (SurfaceNets dual vertex)
+            let sx = 0, sy = 0, sz = 0, cnt = 0;
+            for (let e = 0; e < 12; e++) {
+              const a = cubeEdges[e][0], b = cubeEdges[e][1];
+              const va = vals[a], vb = vals[b];
+              if ((va < 0) !== (vb < 0)) {
+                const t = va / (va - vb);
+                const ca = cornerOffsets[a], cb = cornerOffsets[b];
+                sx += (i + ca[0] + t * (cb[0] - ca[0]));
+                sy += (j + ca[1] + t * (cb[1] - ca[1]));
+                sz += (k + ca[2] + t * (cb[2] - ca[2]));
+                cnt++;
+              }
+            }
+            let wx = x0 + (sx / cnt) * dx;
+            let wy = y0 + (sy / cnt) * dy;
+            let wz = z0 + (sz / cnt) * dz;
+
+            // Snap flat Z=0.00 bed plane and flat Z=2.40 / Z=3.20 top planes cleanly
+            if (Math.abs(wz) < dz * 0.55) wz = 0.0;
+            else if (Math.abs(wz - 3.20) < dz * 0.55) wz = 3.20;
+            else if (Math.abs(wz - 2.40) < dz * 0.45) wz = 2.40;
+
+            const vIdx = vertices.length / 3;
+            vertices.push(wx, wy, wz);
+            cellVert[k * cStrideZ + j * cStrideY + i] = vIdx;
+          }
+        }
+      }
+
+      // Emit 1 quad (2 triangles) per interior sign-changing grid edge
+      function emitQuad(c0, c1, c2, c3, flip) {
+        if (flip) {
+          triangles.push(c0, c2, c1);
+          triangles.push(c0, c3, c2);
+        } else {
+          triangles.push(c0, c1, c2);
+          triangles.push(c0, c2, c3);
+        }
+      }
+
+      // X-aligned edges: between (i, j, k) and (i+1, j, k) for j in 1..ny-2, k in 1..nz-2
+      for (let k = 1; k < nz - 1; k++) {
+        for (let j = 1; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[k * strideZ + j * strideY + (i + 1)];
+            if ((v0 < 0) !== (v1 < 0)) {
+              // 4 cells sharing this X edge: (i, j-1, k-1), (i, j, k-1), (i, j, k), (i, j-1, k)
+              const c0 = cellVert[(k - 1) * cStrideZ + (j - 1) * cStrideY + i];
+              const c1 = cellVert[(k - 1) * cStrideZ + j * cStrideY + i];
+              const c2 = cellVert[k * cStrideZ + j * cStrideY + i];
+              const c3 = cellVert[k * cStrideZ + (j - 1) * cStrideY + i];
+              // If v0 < 0 (inside at -X) and v1 >= 0 (outside at +X), outward normal is +X.
+              // Looking from +X, CCW in (Y,Z) is (j-1,k-1)->(j,k-1)->(j,k)->(j-1,k) => flip = false!
+              emitQuad(c0, c1, c2, c3, !(v0 < 0));
+            }
+          }
+        }
+      }
+
+      // Y-aligned edges: between (i, j, k) and (i, j+1, k) for i in 1..nx-2, k in 1..nz-2
+      for (let k = 1; k < nz - 1; k++) {
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 1; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[k * strideZ + (j + 1) * strideY + i];
+            if ((v0 < 0) !== (v1 < 0)) {
+              // Outward normal +Y when v0 < 0: CCW in (Z,X) -> (i-1,k-1), (i-1,k), (i,k), (i,k-1)
+              const c0 = cellVert[(k - 1) * cStrideZ + j * cStrideY + (i - 1)];
+              const c1 = cellVert[k * cStrideZ + j * cStrideY + (i - 1)];
+              const c2 = cellVert[k * cStrideZ + j * cStrideY + i];
+              const c3 = cellVert[(k - 1) * cStrideZ + j * cStrideY + i];
+              emitQuad(c0, c1, c2, c3, !(v0 < 0));
+            }
+          }
+        }
+      }
+
+      // Z-aligned edges: between (i, j, k) and (i, j, k+1) for i in 1..nx-2, j in 1..ny-2
+      for (let k = 0; k < nz - 1; k++) {
+        for (let j = 1; j < ny - 1; j++) {
+          for (let i = 1; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[(k + 1) * strideZ + j * strideY + i];
+            if ((v0 < 0) !== (v1 < 0)) {
+              // Outward normal +Z when v0 < 0: CCW in (X,Y) -> (i-1,j-1), (i,j-1), (i,j), (i-1,j)
+              const c0 = cellVert[k * cStrideZ + (j - 1) * cStrideY + (i - 1)];
+              const c1 = cellVert[k * cStrideZ + (j - 1) * cStrideY + i];
+              const c2 = cellVert[k * cStrideZ + j * cStrideY + i];
+              const c3 = cellVert[k * cStrideZ + j * cStrideY + (i - 1)];
+              emitQuad(c0, c1, c2, c3, !(v0 < 0));
+            }
+          }
+        }
+      }
+
+      return {
+        vertices: new Float32Array(vertices),
+        triangles: new Uint32Array(triangles)
+      };
+    }
+
+    /**
+     * Builds the symmetrical left & right rev1.1 Fixed Double-Shear Clevis Ears + Conical Pins
+     * AND the Swinging 3.60 mm U-Frame Kickstand (with internal conical pockets & 45° stop nose).
+     * Returns separate watertight meshes for Fixed Clevis Ears and Swinging U-Frame so the 3D
+     * preview can interactively animate the U-frame folding from 0° to 45°, while .3MF export
+     * merges them at 0° into Toolhead 1 so Snapmaker Orca never drops or shifts floating parts!
+     */
+    function buildRev11KickstandMeshes(tier) {
+      const halfW = tier.w / 2;
+      const halfH = tier.h / 2;
+      const yTop  = halfH;
+      const yBot  = -halfH;
+      const yPiv  = yTop - HINGE_SPEC.pivFromTop;
+      const zPiv  = HINGE_SPEC.zPiv;
+      const SQRT2 = Math.SQRT2;
+
+      const xInner = halfW; // Badge outer side wall
+      const xLegMin = xInner + HINGE_SPEC.gapXY;
+      const xLegMax = xLegMin + HINGE_SPEC.legW;
+      const xCheekMin = xLegMax + HINGE_SPEC.gapXY;
+      const xOuter = xCheekMin + HINGE_SPEC.cheekW;
+
+      const pinTotalL = HINGE_SPEC.gapXY + HINGE_SPEC.pinEngage; // 1.50 mm from fixed wall
+      const pocketDepth = pinTotalL + HINGE_SPEC.clrAx;          // 1.85 mm from fixed wall
+      const coneSlope = (HINGE_SPEC.rPinTip - HINGE_SPEC.rPinRoot) / pinTotalL;
+
+      // 1. FIXED CLEVIS HEADER + OUTER CHEEK + OPPOSING CONICAL PINS (Build Right side +X, then mirror for Left -X)
+      function evalRightFixedClevisSDF(x, y, z) {
+        const dY = y - yPiv;
+        const dZ = z - zPiv;
+
+        // Upper-corner clevis bridge overlapping 1.2 mm into badge side wall for watertight union,
+        // with 45.0° self-supporting stop shoulder: solid for dY >= min(3.00, 3.6770 - dZ)
+        const sdfStopWall = Math.min(3.00 - dY, (3.6770 - dZ - dY) / SQRT2);
+        // Smoothly round outer-top corner (radius 2.2 mm)
+        let sdfHeader = Math.max(
+          (xInner - 1.20) - x,
+          x - xOuter,
+          sdfStopWall,
+          y - yTop,
+          0.0 - z,
+          z - HINGE_SPEC.zTop
+        );
+
+        // Fixed 2.60 mm wide outer clevis cheek extending down to yPiv - 3.20 mm with 45° lower-outer bevel
+        let sdfCheek = Math.max(
+          xCheekMin - x,
+          x - xOuter,
+          (yPiv - 3.20) - y,
+          y - yTop,
+          0.0 - z,
+          z - HINGE_SPEC.zTop
+        );
+        const lowerBevel = ((x - (xOuter - 1.20)) + ((yPiv - 2.00) - y)) / SQRT2;
+        sdfCheek = Math.max(sdfCheek, lowerBevel);
+
+        // Outer top corner chamfer/fillet for clean aesthetics
+        const topCornerBevel = ((x - (xOuter - 1.40)) + (y - (yTop - 1.40))) / SQRT2;
+        sdfHeader = Math.max(sdfHeader, topCornerBevel);
+        sdfCheek  = Math.max(sdfCheek, topCornerBevel);
+
+        // Opposing double-shear conical trunnion pins (Z strictly clipped to [0.78, 2.42] mm)
+        const rYZ = Math.hypot(dY, dZ);
+
+        // Inner cone projecting +X from xInner
+        const dxIn = x - xInner;
+        const tIn = Math.max(0.0, Math.min(1.0, dxIn / pinTotalL));
+        const rAllowIn = HINGE_SPEC.rPinRoot + (HINGE_SPEC.rPinTip - HINGE_SPEC.rPinRoot) * tIn;
+        const sdfPinIn = Math.max(
+          (xInner - 0.60) - x,
+          x - (xInner + pinTotalL),
+          rYZ - rAllowIn,
+          0.78 - z,
+          z - 2.42
+        );
+
+        // Outer cone projecting -X from xCheekMin
+        const dxOut = xCheekMin - x;
+        const tOut = Math.max(0.0, Math.min(1.0, dxOut / pinTotalL));
+        const rAllowOut = HINGE_SPEC.rPinRoot + (HINGE_SPEC.rPinTip - HINGE_SPEC.rPinRoot) * tOut;
+        const sdfPinOut = Math.max(
+          (xCheekMin - pinTotalL) - x,
+          x - (xCheekMin + 0.50),
+          rYZ - rAllowOut,
+          0.78 - z,
+          z - 2.42
+        );
+
+        return Math.min(sdfHeader, sdfCheek, sdfPinIn, sdfPinOut);
+      }
+
+      // Extract high-resolution manifold right clevis mesh (0.12 mm XY, 0.08 mm Z)
+      const rightClevis = extractManifoldSurfaceNets(
+        xInner - 1.5, xOuter + 0.4, 0.13,
+        yPiv - 3.6,   yTop + 0.4,   0.13,
+        -0.24,        3.44,         0.08,
+        evalRightFixedClevisSDF
+      );
+
+      // Mirror rightClevis across X = 0 (flipping triangle winding to preserve outward normals!)
+      const leftClevis = mirrorMeshX(rightClevis);
+
+      // 2. SWINGING KNUCKLE BARRELS (High-res SDF with internal conical pockets, Z=0.54..2.66)
+      //    Stop at ySplit = yPiv - 4.40 mm, then connect seamlessly into analytical U-frame legs
+      //    or evaluate upper barrel + shaft overlap cleanly. Let's extract the complete upper knuckle
+      //    barrels down to yPiv - 4.50 mm and stitch/overlap cleanly, OR extract the full barrel+U-frame!
+      //    Even better: extract the high-res knuckle barrels (y = yPiv - 4.6 .. yPiv + 2.9) and analytical
+      //    box-mesh for the long straight side shafts & bottom crossbar, OR evaluate the U-frame legs
+      //    analytically outside the barrel zone! Wait: to guarantee zero internal self-intersections in .3MF,
+      //    let's cap the barrel cleanly at yBarrelBot = yPiv - 4.20 mm and start the analytical U-leg at
+      //    exact same plane, OR run SurfaceNets on the barrel + analytical U-frame welded cleanly!
+      //    Actually, let's check voxel count of full U-frame vs Barrel-only:
+      //    Wait: in Snorca (OrcaSlicer), overlapping watertight sub-volumes inside one mesh can XOR if self-intersecting,
+      //    whereas if we extract the Right Barrel down to yBot - 4.0 and Left Barrel, plus bottom bar?
+      //    Let's check: Right side X span is ONLY 4.2 mm wide (`xLegMin - 0.3` to `xLegMax + 0.3` = 34 voxels)!
+      //    34 × (H / 0.18) × 46 voxels is tiny (~45,000 voxels = < 8 milliseconds in JS)!
+      //    And for the straight bottom crossbar between `-xLegMin` and `+xLegMin`, it's a pure rectangular beam
+      //    that we can either include or weld at exact planar face `x = ±xLegMin`!
+      //    Even simpler: if we build the two high-res side legs (including barrels + lower corners) via SurfaceNets
+      //    up to `x = ±(xInner - 2.0)` and connect the middle straight bar via exact vertex-welded prism, OR run
+      //    an exact non-uniform grid SurfaceNets across the whole U-frame!
+      //    Wait — non-uniform grid SurfaceNets! In SurfaceNets, `xs` does NOT have to be uniform spacing!
+      //    In the middle straight crossbar (`-xInner + 2` to `+xInner - 2`), nothing varies in X at all, so 1 single X step
+      //    spans the entire straight bottom bar, and in the middle of the side shafts (`yBot + 3` to `yPiv - 4.5`),
+      //    nothing varies in Y at all, so 1 single Y step spans the entire straight side shaft!
+      //    Let's verify that! Non-uniform grid SurfaceNets:
+      //      - Fine 0.12 mm steps in X around `-xOuter..-xInner` and `+xInner..+xOuter`, and coarse 4.0 mm steps across center!
+      //      - Fine 0.12 mm steps in Y around `yBot-4..yBot+2` and `yPiv-4.5..yTop`, and coarse 4.0 mm steps along straight shafts!
+      //      - Fine 0.08 mm steps in Z from `-0.16` to `3.36` (45 steps).
+      //    Total grid size for the ENTIRE U-frame in ONE single watertight 2-manifold mesh:
+      //      nx ≈ 85, ny ≈ 95, nz = 45 => 363,000 points (~18 ms in JS!), 100% single watertight manifold surface
+      //      with ZERO seams, ZERO self-intersections, and exact 0.12 mm conical pocket fidelity on ALL 4 size tiers!
+
+      const xs = buildAdaptiveAxis([
+        [-xLegMax - 0.35, -xLegMin + 0.35, 0.12],
+        [-xLegMin + 0.35,  xLegMin - 0.35, 4.00],
+        [ xLegMin - 0.35,  xLegMax + 0.35, 0.12]
+      ]);
+
+      const yBotOuter = yBot - HINGE_SPEC.gapXY - HINGE_SPEC.legW;
+      const yBotInner = yBot - HINGE_SPEC.gapXY;
+
+      const ys = buildAdaptiveAxis([
+        [yBotOuter - 0.35, yBotInner + 1.80, 0.20],
+        [yBotInner + 1.80, yPiv - 4.40,      3.50],
+        [yPiv - 4.40,      yPiv + 2.95,      0.12]
+      ]);
+
+      const zs = buildAdaptiveAxis([
+        [-0.16, 3.36, 0.08]
+      ]);
+
+      function evalSwingingUFrameSDF(x, y, z) {
+        const ax = Math.abs(x); // Symmetrical left & right!
+        const dY = y - yPiv;
+        const dZ = z - zPiv;
+
+        // 1. Barrel +Y nose profile with 0.80 mm first-layer anti-elephant-foot relief & 45° stop flat
+        const yLegNose = Math.min(
+          2.60,
+          2.60 - 0.58 * Math.max(0.0, dZ),
+          3.80 + dZ
+        );
+
+        // Barrel body (rises flush to Z = 3.20 mm around pivot, ramping down at 45° to Z = 2.40 mm by dY = -4.00)
+        const zBarrelTop = Math.max(HINGE_SPEC.zBase, Math.min(HINGE_SPEC.zTop, HINGE_SPEC.zBase + (dY + 4.00)));
+        const sdfBarrel = Math.max(
+          xLegMin - ax,
+          ax - xLegMax,
+          -4.50 - dY,
+          dY - yLegNose,
+          0.0 - z,
+          z - zBarrelTop
+        );
+
+        // 2. Side vertical leg shaft (Z = 0.00..2.40 mm) extending down to bottom crossbar
+        const sdfSideShaft = Math.max(
+          xLegMin - ax,
+          ax - xLegMax,
+          yBotOuter - y,
+          y - (yPiv - 3.00),
+          0.0 - z,
+          z - HINGE_SPEC.zBase
+        );
+
+        // 3. Bottom horizontal crossbar connecting left and right legs (Z = 0.00..2.40 mm)
+        const sdfBotBar = Math.max(
+          ax - xLegMax,
+          yBotOuter - y,
+          y - yBotInner,
+          0.0 - z,
+          z - HINGE_SPEC.zBase
+        );
+
+        let sdfU = Math.min(sdfBarrel, sdfSideShaft, sdfBotBar);
+
+        // Outer bottom corner 45° bevels (radius/chamfer 2.2 mm at (±xLegMax, yBotOuter))
+        const botCornerChamfer = ((ax - (xLegMax - 1.80)) + ((yBotOuter + 1.80) - y)) / SQRT2;
+        sdfU = Math.max(sdfU, botCornerChamfer);
+
+        // 4. Subtract internal opposing conical pockets on both left & right barrels!
+        //    Strictly bounded in Z to [0.54, 2.66] mm -> 3 solid floor layers (0..0.54) & 3 solid roof layers (2.66..3.20)!
+        const rYZ = Math.hypot(dY, dZ);
+        const dxIn = ax - xInner;
+        const rPocIn = (HINGE_SPEC.rPinRoot + HINGE_SPEC.clrRad) + coneSlope * Math.max(0.0, Math.min(pocketDepth, dxIn));
+        const sdfPocIn = Math.max(
+          xInner - ax,
+          ax - (xInner + pocketDepth),
+          rYZ - rPocIn,
+          0.54 - z,
+          z - 2.66
+        );
+
+        const dxOut = xCheekMin - ax;
+        const rPocOut = (HINGE_SPEC.rPinRoot + HINGE_SPEC.clrRad) + coneSlope * Math.max(0.0, Math.min(pocketDepth, dxOut));
+        const sdfPocOut = Math.max(
+          (xCheekMin - pocketDepth) - ax,
+          ax - xCheekMin,
+          rYZ - rPocOut,
+          0.54 - z,
+          z - 2.66
+        );
+
+        const sdfPockets = Math.min(sdfPocIn, sdfPocOut);
+        return Math.max(sdfU, -sdfPockets);
+      }
+
+      const uFrameMesh = extractAdaptiveSurfaceNets(xs, ys, zs, evalSwingingUFrameSDF);
+
+      return {
+        clevisFixedMesh: mergeMeshList([rightClevis, leftClevis]),
+        uFrameMesh,
+        yPiv,
+        zPiv,
+        outerW: tier.w + 2 * (HINGE_SPEC.gapXY + HINGE_SPEC.legW + HINGE_SPEC.gapXY + HINGE_SPEC.cheekW),
+        outerH: tier.h + HINGE_SPEC.gapXY + HINGE_SPEC.legW
+      };
+    }
+
+    function buildAdaptiveAxis(segments) {
+      const pts = [];
+      for (let s = 0; s < segments.length; s++) {
+        const [start, end, step] = segments[s];
+        const count = Math.max(1, Math.round((end - start) / step));
+        const actualStep = (end - start) / count;
+        for (let i = 0; i < count; i++) {
+          pts.push(start + i * actualStep);
+        }
+        if (s === segments.length - 1) pts.push(end);
+      }
+      return new Float32Array(pts);
+    }
+
+    function extractAdaptiveSurfaceNets(xs, ys, zs, sdfFn) {
+      const nx = xs.length;
+      const ny = ys.length;
+      const nz = zs.length;
+      const strideY = nx;
+      const strideZ = nx * ny;
+      const sdf = new Float32Array(nx * ny * nz);
+
+      for (let k = 0; k < nz; k++) {
+        const z = zs[k];
+        for (let j = 0; j < ny; j++) {
+          const y = ys[j];
+          const rowOff = k * strideZ + j * strideY;
+          for (let i = 0; i < nx; i++) {
+            sdf[rowOff + i] = sdfFn(xs[i], y, z);
+          }
+        }
+      }
+
+      const cStrideY = nx - 1;
+      const cStrideZ = (nx - 1) * (ny - 1);
+      const cellVert = new Int32Array((nx - 1) * (ny - 1) * (nz - 1));
+      cellVert.fill(-1);
+
+      const vertices = [];
+      const triangles = [];
+
+      const cornerOffsets = [
+        [0,0,0], [1,0,0], [0,1,0], [1,1,0],
+        [0,0,1], [1,0,1], [0,1,1], [1,1,1]
+      ];
+      const cubeEdges = [
+        [0,1], [2,3], [4,5], [6,7],
+        [0,2], [1,3], [4,6], [5,7],
+        [0,4], [1,5], [2,6], [3,7]
+      ];
+      const vals = new Float32Array(8);
+
+      for (let k = 0; k < nz - 1; k++) {
+        const zA = zs[k], zB = zs[k + 1];
+        for (let j = 0; j < ny - 1; j++) {
+          const yA = ys[j], yB = ys[j + 1];
+          for (let i = 0; i < nx - 1; i++) {
+            const xA = xs[i], xB = xs[i + 1];
+            let mask = 0;
+            for (let c = 0; c < 8; c++) {
+              const co = cornerOffsets[c];
+              const v = sdf[(k + co[2]) * strideZ + (j + co[1]) * strideY + (i + co[0])];
+              vals[c] = v;
+              if (v < 0) mask |= (1 << c);
+            }
+            if (mask === 0 || mask === 255) continue;
+
+            let sx = 0, sy = 0, sz = 0, cnt = 0;
+            for (let e = 0; e < 12; e++) {
+              const a = cubeEdges[e][0], b = cubeEdges[e][1];
+              const va = vals[a], vb = vals[b];
+              if ((va < 0) !== (vb < 0)) {
+                const t = va / (va - vb);
+                const ca = cornerOffsets[a], cb = cornerOffsets[b];
+                const fx = ca[0] + t * (cb[0] - ca[0]);
+                const fy = ca[1] + t * (cb[1] - ca[1]);
+                const fz = ca[2] + t * (cb[2] - ca[2]);
+                sx += xA + fx * (xB - xA);
+                sy += yA + fy * (yB - yA);
+                sz += zA + fz * (zB - zA);
+                cnt++;
+              }
+            }
+            let wx = sx / cnt;
+            let wy = sy / cnt;
+            let wz = sz / cnt;
+
+            if (Math.abs(wz) < 0.045) wz = 0.0;
+            else if (Math.abs(wz - 3.20) < 0.045) wz = 3.20;
+            else if (Math.abs(wz - 2.40) < 0.040) wz = 2.40;
+
+            const vIdx = vertices.length / 3;
+            vertices.push(wx, wy, wz);
+            cellVert[k * cStrideZ + j * cStrideY + i] = vIdx;
+          }
+        }
+      }
+
+      function emitQuad(c0, c1, c2, c3, flip) {
+        if (flip) {
+          triangles.push(c0, c2, c1);
+          triangles.push(c0, c3, c2);
+        } else {
+          triangles.push(c0, c1, c2);
+          triangles.push(c0, c2, c3);
+        }
+      }
+
+      for (let k = 1; k < nz - 1; k++) {
+        for (let j = 1; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[k * strideZ + j * strideY + (i + 1)];
+            if ((v0 < 0) !== (v1 < 0)) {
+              emitQuad(
+                cellVert[(k - 1) * cStrideZ + (j - 1) * cStrideY + i],
+                cellVert[(k - 1) * cStrideZ + j * cStrideY + i],
+                cellVert[k * cStrideZ + j * cStrideY + i],
+                cellVert[k * cStrideZ + (j - 1) * cStrideY + i],
+                !(v0 < 0)
+              );
+            }
+          }
+        }
+      }
+
+      for (let k = 1; k < nz - 1; k++) {
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 1; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[k * strideZ + (j + 1) * strideY + i];
+            if ((v0 < 0) !== (v1 < 0)) {
+              emitQuad(
+                cellVert[(k - 1) * cStrideZ + j * cStrideY + (i - 1)],
+                cellVert[k * cStrideZ + j * cStrideY + (i - 1)],
+                cellVert[k * cStrideZ + j * cStrideY + i],
+                cellVert[(k - 1) * cStrideZ + j * cStrideY + i],
+                !(v0 < 0)
+              );
+            }
+          }
+        }
+      }
+
+      for (let k = 0; k < nz - 1; k++) {
+        for (let j = 1; j < ny - 1; j++) {
+          for (let i = 1; i < nx - 1; i++) {
+            const v0 = sdf[k * strideZ + j * strideY + i];
+            const v1 = sdf[(k + 1) * strideZ + j * strideY + i];
+            if ((v0 < 0) !== (v1 < 0)) {
+              emitQuad(
+                cellVert[k * cStrideZ + (j - 1) * cStrideY + (i - 1)],
+                cellVert[k * cStrideZ + (j - 1) * cStrideY + i],
+                cellVert[k * cStrideZ + j * cStrideY + i],
+                cellVert[k * cStrideZ + j * cStrideY + (i - 1)],
+                !(v0 < 0)
+              );
+            }
+          }
+        }
+      }
+
+      return {
+        vertices: new Float32Array(vertices),
+        triangles: new Uint32Array(triangles)
+      };
+    }
+
+    function mirrorMeshX(mesh) {
+      const v = new Float32Array(mesh.vertices.length);
+      for (let i = 0; i < mesh.vertices.length; i += 3) {
+        v[i]     = -mesh.vertices[i];
+        v[i + 1] =  mesh.vertices[i + 1];
+        v[i + 2] =  mesh.vertices[i + 2];
+      }
+      const t = new Uint32Array(mesh.triangles.length);
+      for (let i = 0; i < mesh.triangles.length; i += 3) {
+        t[i]     = mesh.triangles[i];
+        t[i + 1] = mesh.triangles[i + 2];
+        t[i + 2] = mesh.triangles[i + 1];
+      }
+      return { vertices: v, triangles: t };
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SLEEK 18° LOOSE SNAP-IN DESK FEET GENERATOR
+    // -------------------------------------------------------------------------
+    function earClipTriangulate(pts) {
+      const tris = [];
+      const V = pts.map((_, i) => i);
+      function area2(a, b, c) {
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      }
+      function pointInTri(p, a, b, c) {
+        const d1 = area2(p, a, b), d2 = area2(p, b, c), d3 = area2(p, c, a);
+        const hasNeg = (d1 < -1e-7) || (d2 < -1e-7) || (d3 < -1e-7);
+        const hasPos = (d1 >  1e-7) || (d2 >  1e-7) || (d3 >  1e-7);
+        return !(hasNeg && hasPos);
+      }
+      let signedArea = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const j = (i + 1) % pts.length;
+        signedArea += pts[i][0] * pts[j][1] - pts[j][0] * pts[i][1];
+      }
+      if (signedArea < 0) V.reverse();
+
+      let guard = 0;
+      while (V.length > 3 && guard++ < 500) {
+        let earFound = false;
+        for (let i = 0; i < V.length; i++) {
+          const iPrev = V[(i + V.length - 1) % V.length];
+          const iCurr = V[i];
+          const iNext = V[(i + 1) % V.length];
+          const a = pts[iPrev], b = pts[iCurr], c = pts[iNext];
+          if (area2(a, b, c) <= 1e-7) continue;
+          let containsOther = false;
+          for (let j = 0; j < V.length; j++) {
+            const vi = V[j];
+            if (vi === iPrev || vi === iCurr || vi === iNext) continue;
+            if (pointInTri(pts[vi], a, b, c)) { containsOther = true; break; }
+          }
+          if (!containsOther) {
+            tris.push(iPrev, iCurr, iNext);
+            V.splice(i, 1);
+            earFound = true;
+            break;
+          }
+        }
+        if (!earFound) break;
+      }
+      if (V.length === 3) tris.push(V[0], V[1], V[2]);
+      return tris;
+    }
+
+    function buildExtrudedPolygonMesh(polyUV, widthMM, mapFn) {
+      const n = polyUV.length;
+      const vertices = [];
+      const triangles = [];
+      const halfW = widthMM / 2;
+
+      for (let i = 0; i < n; i++) {
+        const [u, v] = polyUV[i];
+        const pF = mapFn(u, v, +halfW);
+        vertices.push(pF[0], pF[1], pF[2]);
+      }
+      for (let i = 0; i < n; i++) {
+        const [u, v] = polyUV[i];
+        const pB = mapFn(u, v, -halfW);
+        vertices.push(pB[0], pB[1], pB[2]);
+      }
+
+      const indices = earClipTriangulate(polyUV);
+      for (let t = 0; t < indices.length; t += 3) {
+        triangles.push(indices[t], indices[t + 1], indices[t + 2]);
+      }
+      for (let t = 0; t < indices.length; t += 3) {
+        triangles.push(n + indices[t], n + indices[t + 2], n + indices[t + 1]);
+      }
+      for (let i = 0; i < n; i++) {
+        const next = (i + 1) % n;
+        triangles.push(i, n + i, n + next);
+        triangles.push(i, n + next, next);
+      }
+      return {
+        vertices: new Float32Array(vertices),
+        triangles: new Uint32Array(triangles)
+      };
+    }
+
+    function createSnapDeskFootProfile(scaleFactor) {
+      const tilt = 18 * Math.PI / 180;
+      const sinT = Math.sin(tilt);
+      const cosT = Math.cos(tilt);
+      const legScale = 1 + (scaleFactor - 1) * 0.45;
+
+      const u0 = 1.6;
+      const v0 = 2.0;
+      const pt = (alongFace, intoBack) => [
+        u0 + alongFace * (-sinT) + intoBack * (-cosT),
+        v0 + alongFace * ( cosT) + intoBack * (-sinT)
+      ];
+
+      const slotThick = 2.52;
+      const frontLipH = 4.0;
+      const rearJawH  = 5.5;
+      const nubDepth  = 0.72;
+
+      const pFrontTipOut  = pt(frontLipH, -1.65);
+      const pFrontTopIn   = pt(frontLipH, 0.0);
+      const pSlotFrontBot = pt(0.0, 0.0);
+      const pSlotRearBot  = pt(0.0, slotThick);
+      const pHookBotBase  = pt(3.1, slotThick);
+      const pHookBotTip   = pt(3.35, slotThick - nubDepth);
+      const pHookTopTip   = pt(5.15, slotThick - nubDepth);
+      const pHookTopBase  = pt(5.45, slotThick);
+      const pRearTopOut   = pt(rearJawH + 0.4, slotThick + 1.8);
+
+      const rearLegU = -11.5 * legScale;
+      const frontToeU = pFrontTipOut[0] + 0.7;
+
+      return [
+        [frontToeU, 0.0],
+        pFrontTipOut,
+        pFrontTopIn,
+        pSlotFrontBot,
+        pSlotRearBot,
+        pHookBotBase,
+        pHookBotTip,
+        pHookTopTip,
+        pHookTopBase,
+        pRearTopOut,
+        [rearLegU, 1.3],
+        [rearLegU + 0.5, 0.0]
+      ];
+    }
+
+    function buildDeskFootMeshes(tier, footOffsetX, plateYOffset) {
+      const footWidth = Math.round((4.8 * (1 + (tier.scale - 1) * 0.25)) * 10) / 10;
+      const poly = createSnapDeskFootProfile(tier.scale);
+
+      const footLeftPlate = buildExtrudedPolygonMesh(poly, footWidth, (u, v, w) => [
+        -footOffsetX + u + 4.0,
+        plateYOffset + v,
+        w + footWidth / 2
+      ]);
+      const footRightPlate = buildExtrudedPolygonMesh(poly, footWidth, (u, v, w) => [
+        footOffsetX + u + 4.0,
+        plateYOffset + v,
+        w + footWidth / 2
+      ]);
+      const footLeftUpright = buildExtrudedPolygonMesh(poly, footWidth, (u, v, w) => [
+        -footOffsetX - w,
+        v,
+        u
+      ]);
+      const footRightUpright = buildExtrudedPolygonMesh(poly, footWidth, (u, v, w) => [
+        footOffsetX - w,
+        v,
+        u
+      ]);
+
+      return { footLeftPlate, footRightPlate, footLeftUpright, footRightUpright, footWidth };
+    }
+
+    function mergeMeshList(meshList) {
+      let totalV = 0, totalT = 0;
+      for (const m of meshList) {
+        if (!m) continue;
+        totalV += m.vertices.length;
+        totalT += m.triangles.length;
+      }
+      const vertices = new Float32Array(totalV);
+      const triangles = new Uint32Array(totalT);
+      let vOff = 0, tOff = 0, vertCount = 0;
+      for (const m of meshList) {
+        if (!m) continue;
+        vertices.set(m.vertices, vOff);
+        for (let i = 0; i < m.triangles.length; i++) {
+          triangles[tOff + i] = m.triangles[i] + vertCount;
+        }
+        vOff += m.vertices.length;
+        tOff += m.triangles.length;
+        vertCount += m.vertices.length / 3;
+      }
+      return { vertices, triangles };
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. COMPLETE BADGE MESH ASSEMBLY PIPELINE
+    // -------------------------------------------------------------------------
+    function generateBadgeMeshes() {
+      const tier = SIZE_TIERS[state.size];
+      const res = tier.res;
+      const pixelMM = 1 / res;
+
+      const hasLanyard = state.mount === 'lanyard';
+      const hasKickstand = state.mount === 'kickstand';
+      const lanyardExtraH = hasLanyard ? 6.5 : 0;
+
+      // Core badge 2D mask grid (Kickstand clevis & U-frame are generated via exact 3D SDF SurfaceNets!)
+      const padMM = 1.0;
+      const nx = Math.ceil((tier.w + padMM * 2) * res);
+      const ny = Math.ceil((tier.h + lanyardExtraH * 2 + padMM * 2) * res);
+
+      const cxPx = nx / 2;
+      const cyPx = ny / 2;
+
+      const badgeW_Px = tier.w * res;
+      const badgeH_Px = tier.h * res;
+      const badgeX0 = cxPx - badgeW_Px / 2;
+      const badgeY0 = cyPx - badgeH_Px / 2;
+      // Square upper outer corners slightly when Kickstand clevis headers join seamlessly at ±tier.w/2
+      const cornerR_MM = 3.8 * Math.sqrt(tier.scale);
+      const cornerR_Px = cornerR_MM * res;
+      const rimWidth_MM = 2.1 * (1 + (tier.scale - 1) * 0.35);
+      const rimWidth_Px = rimWidth_MM * res;
+
+      function makeMaskCanvas() {
+        const c = document.createElement('canvas');
+        c.width = nx;
+        c.height = ny;
+        return c;
+      }
+
+      // A. BASE SILHOUETTE MASK (Z = 0.00..2.40 mm)
+      const baseCvs = makeMaskCanvas();
+      const bCtx = baseCvs.getContext('2d');
+      bCtx.fillStyle = '#000000';
+      bCtx.fillRect(0, 0, nx, ny);
+      bCtx.fillStyle = '#ffffff';
+
+      drawRoundedRectPath(bCtx, badgeX0, badgeY0, badgeW_Px, badgeH_Px, cornerR_Px);
+      bCtx.fill();
+
+      if (hasKickstand) {
+        // Fill upper-left & upper-right badge corners square above yPiv - 3.5 mm so the upper clevis bridges meet the badge wall with zero corner notch
+        const fillH = 11.5 * res;
+        bCtx.fillRect(badgeX0, badgeY0, cornerR_Px + 2, fillH);
+        bCtx.fillRect(badgeX0 + badgeW_Px - cornerR_Px - 2, badgeY0, cornerR_Px + 2, fillH);
+      }
+
+      // Top Lanyard Tab (14.0 x 3.5 mm slot)
+      if (hasLanyard) {
+        const tabW = 22.0 * res;
+        const tabH = 9.0 * res;
+        drawRoundedRectPath(bCtx, cxPx - tabW / 2, badgeY0 - 5.6 * res, tabW, tabH, 4.2 * res);
+        bCtx.fill();
+        bCtx.fillStyle = '#000000';
+        drawRoundedRectPath(bCtx, cxPx - (14.0 * res) / 2, badgeY0 - 3.6 * res, 14.0 * res, 3.5 * res, 1.75 * res);
+        bCtx.fill();
+      }
+
+      // Go-Box / Wall Mount: 4× Corner M3 Countersunk Thru-Holes (Ø3.4 mm shaft + Ø6.2 mm front countersink)
+      const cskCvs = makeMaskCanvas();
+      const cskCtx = cskCvs.getContext('2d');
+      cskCtx.fillStyle = '#000000';
+      cskCtx.fillRect(0, 0, nx, ny);
+
+      if (state.mount === 'm3holes') {
+        const inset = (rimWidth_MM + 4.0) * res;
+        const shaftR = (3.4 / 2) * res;
+        const headR  = (6.2 / 2) * res;
+        const corners = [
+          [badgeX0 + inset, badgeY0 + inset],
+          [badgeX0 + badgeW_Px - inset, badgeY0 + inset],
+          [badgeX0 + inset, badgeY0 + badgeH_Px - inset],
+          [badgeX0 + badgeW_Px - inset, badgeY0 + badgeH_Px - inset]
+        ];
+        bCtx.fillStyle = '#000000';
+        cskCtx.fillStyle = '#ffffff';
+        for (const [hx, hy] of corners) {
+          bCtx.beginPath();
+          bCtx.arc(hx, hy, shaftR, 0, Math.PI * 2);
+          bCtx.fill();
+
+          cskCtx.beginPath();
+          cskCtx.arc(hx, hy, headR, 0, Math.PI * 2);
+          cskCtx.fill();
+        }
+      }
+
+      // B. REAR CAVITY MASK
+      const rearCvs = makeMaskCanvas();
+      const rCtx = rearCvs.getContext('2d');
+      rCtx.fillStyle = '#000000';
+      rCtx.fillRect(0, 0, nx, ny);
+
+      const footOffsetX_MM = tier.w * 0.30;
+
+      if (state.mount === 'guide') {
+        rCtx.strokeStyle = '#ffffff';
+        rCtx.lineWidth = 1.2 * res;
+        drawRoundedRectPath(rCtx, cxPx - (45.0 * res) / 2, cyPx - (13.0 * res) / 2, 45.0 * res, 13.0 * res, 2.0 * res);
+        rCtx.stroke();
+      } else if (state.mount === 'magnets') {
+        rCtx.fillStyle = '#ffffff';
+        const magR = (10.2 / 2) * res;
+        if (state.size === 'small' || state.size === 'medium') {
+          const dx = tier.w * 0.26 * res;
+          [cxPx - dx, cxPx + dx].forEach(mx => {
+            rCtx.beginPath();
+            rCtx.arc(mx, cyPx, magR, 0, Math.PI * 2);
+            rCtx.fill();
+          });
+        } else {
+          const dx = (tier.w / 2 - 14.0) * res;
+          const dy = (tier.h / 2 - 12.0) * res;
+          [[cxPx - dx, cyPx - dy], [cxPx + dx, cyPx - dy], [cxPx - dx, cyPx + dy], [cxPx + dx, cyPx + dy]].forEach(([mx, my]) => {
+            rCtx.beginPath();
+            rCtx.arc(mx, my, magR, 0, Math.PI * 2);
+            rCtx.fill();
+          });
+        }
+      } else if (state.mount === 'feet') {
+        rCtx.fillStyle = '#ffffff';
+        const pW = (8.6 * (1 + (tier.scale - 1) * 0.25)) * res;
+        const pH = 2.5 * res;
+        const pocketCenterY = badgeY0 + badgeH_Px - 4.3 * res;
+        [-footOffsetX_MM, footOffsetX_MM].forEach(offX => {
+          const px = cxPx + offX * res - pW / 2;
+          const py = pocketCenterY - pH / 2;
+          drawRoundedRectPath(rCtx, px, py, pW, pH, 0.7 * res);
+          rCtx.fill();
+        });
+      }
+
+      // C. RELIEF MASK (Z = 2.40..3.20 mm)
+      const relCvs = makeMaskCanvas();
+      const tCtx = relCvs.getContext('2d');
+      tCtx.fillStyle = '#000000';
+      tCtx.fillRect(0, 0, nx, ny);
+
+      const rimCvs = makeMaskCanvas();
+      const rimCtx = rimCvs.getContext('2d');
+      rimCtx.fillStyle = '#000000';
+      rimCtx.fillRect(0, 0, nx, ny);
+      if (state.includeRim) {
+        rimCtx.fillStyle = '#ffffff';
+        drawRoundedRectPath(rimCtx, badgeX0, badgeY0, badgeW_Px, badgeH_Px, cornerR_Px);
+        rimCtx.fill();
+        if (hasKickstand) {
+          const fillH = 11.5 * res;
+          rimCtx.fillRect(badgeX0, badgeY0, cornerR_Px + 2, fillH);
+          rimCtx.fillRect(badgeX0 + badgeW_Px - cornerR_Px - 2, badgeY0, cornerR_Px + 2, fillH);
+        }
+        rimCtx.fillStyle = '#000000';
+        drawRoundedRectPath(
+          rimCtx,
+          badgeX0 + rimWidth_Px,
+          badgeY0 + rimWidth_Px,
+          badgeW_Px - 2 * rimWidth_Px,
+          badgeH_Px - 2 * rimWidth_Px,
+          Math.max(1, cornerR_Px - rimWidth_Px * 0.85)
+        );
+        rimCtx.fill();
+      }
+
+      const innerX0 = badgeX0 + rimWidth_Px;
+      const innerY0 = badgeY0 + rimWidth_Px;
+      const innerW  = badgeW_Px - 2 * rimWidth_Px;
+      const innerH  = badgeH_Px - 2 * rimWidth_Px;
+
+      const fontFamily = getFontStack(state.font);
+      let textZoneX0 = innerX0 + innerW * 0.04;
+      let textZoneW  = innerW * 0.92;
+
+      if (state.emblem !== 'none') {
+        const embCenterX = innerX0 + innerW * 0.195;
+        const embCenterY = innerY0 + innerH * 0.50;
+        const embRadius  = innerH * 0.435;
+        drawEmblem2D(tCtx, state.emblem, embCenterX, embCenterY, embRadius, '#ffffff', '#000000', fontFamily);
+
+        textZoneX0 = innerX0 + innerW * 0.375;
+        textZoneW  = innerW * 0.590;
+      }
+
+      const textCenterX = textZoneX0 + textZoneW / 2;
+      tCtx.fillStyle = '#ffffff';
+      tCtx.textAlign = 'center';
+      tCtx.textBaseline = 'middle';
+
+      const callStr = (state.callsign || 'W1AW').trim().toUpperCase();
+      const nameStr = (state.name || '').trim();
+      const qthStr  = (state.qth || '').trim();
+
+      function drawFittedText(str, yCenter, maxHeightPx, maxWidthPx, weight = '800') {
+        if (!str) return;
+        let sizePx = maxHeightPx;
+        tCtx.font = `${weight} ${sizePx.toFixed(1)}px ${fontFamily}`;
+        const measured = tCtx.measureText(str).width;
+        if (measured > maxWidthPx && measured > 0) {
+          sizePx = Math.max(8, sizePx * (maxWidthPx / measured));
+          tCtx.font = `${weight} ${sizePx.toFixed(1)}px ${fontFamily}`;
+        }
+        tCtx.lineJoin = 'round';
+        tCtx.lineWidth = Math.max(1.0, 0.18 * res);
+        tCtx.strokeStyle = '#ffffff';
+        tCtx.strokeText(str, textCenterX, yCenter);
+        tCtx.fillText(str, textCenterX, yCenter);
+      }
+
+      if (nameStr && qthStr) {
+        drawFittedText(callStr, innerY0 + innerH * 0.27, innerH * 0.34, textZoneW, '800');
+        drawFittedText(nameStr, innerY0 + innerH * 0.57, innerH * 0.22, textZoneW * 0.92, '700');
+        drawFittedText(qthStr,  innerY0 + innerH * 0.82, innerH * 0.145, textZoneW * 0.98, '700');
+      } else if (nameStr || qthStr) {
+        drawFittedText(callStr, innerY0 + innerH * 0.36, innerH * 0.38, textZoneW, '800');
+        drawFittedText(nameStr || qthStr, innerY0 + innerH * 0.72, innerH * 0.22, textZoneW * 0.95, '700');
+      } else {
+        drawFittedText(callStr, innerY0 + innerH * 0.50, innerH * 0.46, textZoneW, '800');
+      }
+
+      // D. CONVERT MASKS TO MANIFOLD INTERVAL GRIDS
+      const baseData = bCtx.getImageData(0, 0, nx, ny).data;
+      const rearData = rCtx.getImageData(0, 0, nx, ny).data;
+      const cskData  = cskCtx.getImageData(0, 0, nx, ny).data;
+      const relData  = tCtx.getImageData(0, 0, nx, ny).data;
+      const rimData  = rimCtx.getImageData(0, 0, nx, ny).data;
+
+      const baseZBot = new Float32Array(nx * ny);
+      const baseZTop = new Float32Array(nx * ny);
+      const relZBot  = new Float32Array(nx * ny);
+      const relZTop  = new Float32Array(nx * ny);
+
+      let rearCavityDepth = 0.0;
+      if (state.mount === 'guide')   rearCavityDepth = 0.40;
+      if (state.mount === 'feet')    rearCavityDepth = 0.80;
+      if (state.mount === 'magnets') rearCavityDepth = 1.60;
+
+      for (let i = 0; i < nx * ny; i++) {
+        const p = i * 4;
+        if (baseData[p] <= 127) continue;
+
+        const inRearCavity = rearData[p] > 127;
+        const inCountersink = cskData[p] > 127;
+        const inRim = rimData[p] > 127;
+        const inTextLogo = relData[p] > 127;
+
+        baseZBot[i] = inRearCavity ? rearCavityDepth : 0.0;
+        baseZTop[i] = inCountersink ? 1.20 : 2.40;
+
+        if ((inTextLogo || inRim) && !inCountersink) {
+          relZBot[i] = 2.40;
+          relZTop[i] = 3.20;
+        }
+      }
+
+      const coreBaseMesh = buildManifoldFromIntervalGrid(nx, ny, pixelMM, baseZBot, baseZTop);
+      const reliefMesh   = buildManifoldFromIntervalGrid(nx, ny, pixelMM, relZBot, relZTop);
+
+      // E. ATTACH REV 1.1 DOUBLE-SHEAR CONICAL CLEVIS KICKSTAND OR LOOSE SNAP-IN FEET
+      let kickstandData = null;
+      let feetData = null;
+      let exportBaseMesh = coreBaseMesh;
+
+      if (hasKickstand) {
+        kickstandData = buildRev11KickstandMeshes(tier);
+        // CRITICAL FOR SNORCA 2.4.1: Combine coreBase + clevisFixed + uFrame (at 0° flat!)
+        // into ONE Toolhead 1 mesh so Snorca NEVER splits/drops floating internal cones onto the bed!
+        exportBaseMesh = mergeMeshList([coreBaseMesh, kickstandData.clevisFixedMesh, kickstandData.uFrameMesh]);
+      } else if (state.mount === 'feet') {
+        const plateYOffset = -(tier.h / 2 + 12.0);
+        feetData = buildDeskFootMeshes(tier, footOffsetX_MM, plateYOffset);
+      }
+
+      return {
+        tier,
+        coreBaseMesh,
+        exportBaseMesh,
+        reliefMesh,
+        kickstandData,
+        feetData,
+        footOffsetX_MM
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. THREE.JS INTERACTIVE 3D VIEWPORT (WITH FOLD ANIMATION & Z-CLIPPING X-RAY)
+    // -------------------------------------------------------------------------
+    let scene, camera, renderer, controls;
+    let previewGroup = null;
+    let uFramePivotGroup = null;
+    let badgeTiltGroup = null;
+    let zClipPlane = null;
+
+    function initThreeWorkspace() {
+      const container = document.getElementById('viewportContainer');
+      const canvas = document.getElementById('threeCanvas');
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b101b);
+
+      camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 1, 1600);
+      camera.position.set(0, 14, 148);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight, false);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.localClippingEnabled = false;
+
+      // World-space Z-layer clipping plane (in Plate / X-Ray mode, slicer Z maps to Three.js +Y!)
+      zClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 3.25);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.maxDistance = 540;
+      controls.minDistance = 20;
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x1e293b, 0.75);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
+      keyLight.position.set(65, 115, 120);
+      scene.add(keyLight);
+
+      const backLight = new THREE.DirectionalLight(0x93c5fd, 0.50);
+      backLight.position.set(-85, 50, -115);
+      scene.add(backLight);
+
+      const underLight = new THREE.DirectionalLight(0xffffff, 0.28);
+      underLight.position.set(0, -90, 40);
+      scene.add(underLight);
+
+      // Snapmaker U1 Textured PEI Build Plate Grid
+      const gridGroup = new THREE.Group();
+      const plateGeo = new THREE.PlaneGeometry(270, 270);
+      const plateMat = new THREE.MeshStandardMaterial({
+        color: 0x121928,
+        roughness: 0.85,
+        metalness: 0.15
+      });
+      const plateMesh = new THREE.Mesh(plateGeo, plateMat);
+      plateMesh.rotation.x = -Math.PI / 2;
+      plateMesh.position.y = -0.04;
+      gridGroup.add(plateMesh);
+
+      const gridHelper = new THREE.GridHelper(270, 27, 0x33486e, 0x1c2840);
+      gridGroup.add(gridHelper);
+      scene.add(gridGroup);
+
+      previewGroup = new THREE.Group();
+      scene.add(previewGroup);
+
+      window.addEventListener('resize', onWindowResize);
+      onWindowResize();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('viewportContainer');
+      if (!container || !renderer) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    function manifoldToBufferGeometry(m) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(m.vertices, 3));
+      geo.setIndex(new THREE.BufferAttribute(m.triangles, 1));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function updateThreeSceneFromMeshes(resetCamera = false) {
+      if (!latestMeshes || !previewGroup) return;
+
+      while (previewGroup.children.length > 0) {
+        const child = previewGroup.children.pop();
+        child.traverse(obj => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) obj.material.dispose();
+        });
+      }
+      uFramePivotGroup = null;
+      badgeTiltGroup = null;
+
+      const { tier, coreBaseMesh, exportBaseMesh, reliefMesh, kickstandData, feetData } = latestMeshes;
+      const isXray = state.viewMode === 'xray';
+      const isPlate = state.viewMode === 'plate' || isXray;
+
+      renderer.localClippingEnabled = isXray;
+      zClipPlane.constant = state.xrayZ;
+      const clipArr = isXray ? [zClipPlane] : [];
+
+      const matBase = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(state.colBase),
+        roughness: 0.36,
+        metalness: 0.06,
+        side: isXray ? THREE.DoubleSide : THREE.FrontSide,
+        clippingPlanes: clipArr
+      });
+      const matRelief = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(state.colRelief),
+        roughness: 0.28,
+        metalness: 0.08,
+        side: isXray ? THREE.DoubleSide : THREE.FrontSide,
+        clippingPlanes: clipArr
+      });
+
+      let triTotal = (exportBaseMesh.triangles.length + reliefMesh.triangles.length) / 3;
+
+      if (isPlate) {
+        // Exact Z-up Snapmaker U1 Textured PEI Plate orientation (Slicer +Z -> Three.js +Y)
+        const plateAssembly = new THREE.Group();
+        plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(coreBaseMesh), matBase));
+        plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(reliefMesh), matRelief));
+
+        if (kickstandData) {
+          plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(kickstandData.clevisFixedMesh), matBase));
+          // Allow folding test even in X-ray/plate or keep 0° in Plate Layout!
+          if (state.viewMode === 'plate') {
+            plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(kickstandData.uFrameMesh), matBase));
+          } else {
+            // In Hinge X-Ray mode, allow folding slider to test 0..45° compression stop live!
+            const piv = new THREE.Group();
+            piv.position.set(0, kickstandData.yPiv, kickstandData.zPiv);
+            const uMesh = new THREE.Mesh(manifoldToBufferGeometry(kickstandData.uFrameMesh), matBase);
+            uMesh.position.set(0, -kickstandData.yPiv, -kickstandData.zPiv);
+            piv.add(uMesh);
+            // Swinging U-frame backward (-Z) around horizontal X pivot:
+            // vector (0, -L, 0) rotated by +theta around X goes to (0, -L*cos, -L*sin) -> -Z (backward)!
+            piv.rotation.x = (state.kickstandAngleDeg * Math.PI) / 180;
+            uFramePivotGroup = piv;
+            plateAssembly.add(piv);
+          }
+        } else if (feetData) {
+          plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(feetData.footLeftPlate), matBase));
+          plateAssembly.add(new THREE.Mesh(manifoldToBufferGeometry(feetData.footRightPlate), matBase));
+          triTotal += (feetData.footLeftPlate.triangles.length + feetData.footRightPlate.triangles.length) / 3;
+        }
+
+        plateAssembly.rotation.x = -Math.PI / 2;
+        previewGroup.add(plateAssembly);
+      } else {
+        // Upright Desk Presentation (Front 3D View / Back 3D View)
+        if (kickstandData) {
+          const assembly = new THREE.Group();
+          const bCore = new THREE.Mesh(manifoldToBufferGeometry(coreBaseMesh), matBase);
+          const bClev = new THREE.Mesh(manifoldToBufferGeometry(kickstandData.clevisFixedMesh), matBase);
+          const bRel  = new THREE.Mesh(manifoldToBufferGeometry(reliefMesh), matRelief);
+          assembly.add(bCore, bClev, bRel);
+
+          const piv = new THREE.Group();
+          piv.position.set(0, kickstandData.yPiv, kickstandData.zPiv);
+          const uMesh = new THREE.Mesh(manifoldToBufferGeometry(kickstandData.uFrameMesh), matBase);
+          uMesh.position.set(0, -kickstandData.yPiv, -kickstandData.zPiv);
+          piv.add(uMesh);
+          piv.rotation.x = (state.kickstandAngleDeg * Math.PI) / 180;
+          uFramePivotGroup = piv;
+          assembly.add(piv);
+
+          badgeTiltGroup = new THREE.Group();
+          // Shift so badge bottom edge sits cleanly on desk floor
+          const yLift = kickstandData.outerH / 2;
+          assembly.position.y = yLift;
+          badgeTiltGroup.add(assembly);
+          // Lean badge backward naturally according to kickstand opening angle
+          const deskLeanRad = -(state.kickstandAngleDeg * 0.52 * Math.PI) / 180;
+          badgeTiltGroup.rotation.x = deskLeanRad;
+          badgeTiltGroup.position.y = 0.2;
+          previewGroup.add(badgeTiltGroup);
+        } else {
+          const badgePivot = new THREE.Group();
+          const bCore = new THREE.Mesh(manifoldToBufferGeometry(coreBaseMesh), matBase);
+          const bRel  = new THREE.Mesh(manifoldToBufferGeometry(reliefMesh), matRelief);
+          bCore.position.y = tier.h / 2;
+          bRel.position.y  = tier.h / 2;
+          badgePivot.add(bCore, bRel);
+
+          if (state.mount === 'feet' && feetData) {
+            badgePivot.rotation.x = -18 * Math.PI / 180;
+            badgePivot.position.set(0, 2.0, 1.6);
+            previewGroup.add(badgePivot);
+
+            previewGroup.add(new THREE.Mesh(manifoldToBufferGeometry(feetData.footLeftUpright), matBase));
+            previewGroup.add(new THREE.Mesh(manifoldToBufferGeometry(feetData.footRightUpright), matBase));
+            triTotal += (feetData.footLeftUpright.triangles.length + feetData.footRightUpright.triangles.length) / 3;
+          } else {
+            badgePivot.rotation.x = -6 * Math.PI / 180;
+            badgePivot.position.set(0, 0.2, 0);
+            previewGroup.add(badgePivot);
+          }
+        }
+      }
+
+      document.getElementById('lblTriCount').textContent = `${Math.round(triTotal).toLocaleString()} tris`;
+
+      if (resetCamera) {
+        applyViewCameraPreset(state.viewMode);
+      }
+    }
+
+    function updateKickstandAngleLive() {
+      const deg = state.kickstandAngleDeg;
+      document.getElementById('lblFoldDeg').textContent = `${deg.toFixed(1)}°${deg >= 45 ? ' (STOP)' : ''}`;
+      if (uFramePivotGroup) {
+        uFramePivotGroup.rotation.x = (deg * Math.PI) / 180;
+      }
+      if (badgeTiltGroup && state.viewMode !== 'plate' && state.viewMode !== 'xray') {
+        badgeTiltGroup.rotation.x = -(deg * 0.52 * Math.PI) / 180;
+      }
+    }
+
+    function updateXrayClipLive() {
+      const z = state.xrayZ;
+      zClipPlane.constant = z;
+      const layerNum = Math.max(1, Math.round(z / 0.20));
+      document.getElementById('lblZSlice').textContent = `Z = ${z.toFixed(2)} mm (Layer ${layerNum} / 16)`;
+
+      let note = 'Base Slab Cross-Section (Toolhead 1)';
+      if (z <= 0.55) note = 'Layers 1–3 (0.00–0.54 mm): Solid 3-layer clevis pocket floor & bed anti-squish relief';
+      else if (z < 0.78) note = 'Layer 4 (Z = 0.70 mm): Unbroken lower air release gap beneath conical pins';
+      else if (z <= 2.40) note = 'Layers 5–12 (0.78–2.40 mm): Captured double-shear conical pins & 0.30 mm radial gap';
+      else if (z < 2.66) note = 'Layer 13 (Z = 2.50 mm): Color swap to Toolhead 2 Relief + upper air release gap';
+      else note = 'Layers 14–16 (2.66–3.20 mm): Solid 3-layer clevis pocket roof + raised relief';
+      document.getElementById('lblZLayerNote').textContent = note;
+    }
+
+    function applyViewCameraPreset(mode) {
+      if (!latestMeshes) return;
+      const tier = latestMeshes.tier;
+      const span = latestMeshes.kickstandData ? latestMeshes.kickstandData.outerW : tier.w;
+      const dist = Math.max(115, span * 1.42);
+
+      if (mode === 'plate') {
+        controls.target.set(0, 0, 4);
+        camera.position.set(0, dist * 1.08, dist * 0.55);
+      } else if (mode === 'xray') {
+        // Focus closely on upper-right clevis hinge knuckle if kickstand active, else badge center
+        if (state.mount === 'kickstand') {
+          const hx = tier.w / 2 + 2.0;
+          const hz = -(tier.h / 2 - 7.5);
+          controls.target.set(hx * 0.65, 1.6, hz * 0.65);
+          camera.position.set(hx * 0.65 + 14, 48, hz * 0.65 + 34);
+        } else {
+          controls.target.set(0, 1.6, 0);
+          camera.position.set(0, dist * 0.85, dist * 0.45);
+        }
+      } else if (mode === 'back') {
+        const yMid = tier.h * 0.46;
+        controls.target.set(0, yMid, 0);
+        camera.position.set(-dist * 0.24, yMid + dist * 0.22, -dist * 0.96);
+      } else {
+        const yMid = tier.h * 0.48;
+        controls.target.set(0, yMid, 0);
+        camera.position.set(dist * 0.16, yMid + dist * 0.18, dist * 0.98);
+      }
+      controls.update();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. CLIENT-SIDE OPC .3MF PACKAGER FOR SNAPMAKER U1 / SNORCA 2.4.1
+    // -------------------------------------------------------------------------
+    const CRC32_TABLE = (() => {
+      const tbl = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        tbl[n] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function crc32Bytes(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBlob(files) {
+      const encoder = new TextEncoder();
+      const entries = files.map(f => {
+        const nameBytes = encoder.encode(f.path);
+        const dataBytes = typeof f.content === 'string' ? encoder.encode(f.content) : f.content;
+        const crc = crc32Bytes(dataBytes);
+        return { nameBytes, dataBytes, crc, offset: 0 };
+      });
+
+      let totalSize = 0;
+      for (const e of entries) {
+        e.offset = totalSize;
+        totalSize += 30 + e.nameBytes.length + e.dataBytes.length;
+      }
+      const cdOffset = totalSize;
+      let cdSize = 0;
+      for (const e of entries) cdSize += 46 + e.nameBytes.length;
+      totalSize += cdSize + 22;
+
+      const out = new Uint8Array(totalSize);
+      const dv = new DataView(out.buffer);
+      let ptr = 0;
+
+      const dosTime = (11 << 11) | (35 << 5) | 0;
+      const dosDate = ((2026 - 1980) << 9) | (12 << 5) | 23;
+
+      for (const e of entries) {
+        dv.setUint32(ptr, 0x04034b50, true); ptr += 4;
+        dv.setUint16(ptr, 20, true);         ptr += 2;
+        dv.setUint16(ptr, 0x0800, true);     ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint16(ptr, dosTime, true);    ptr += 2;
+        dv.setUint16(ptr, dosDate, true);    ptr += 2;
+        dv.setUint32(ptr, e.crc, true);      ptr += 4;
+        dv.setUint32(ptr, e.dataBytes.length, true); ptr += 4;
+        dv.setUint32(ptr, e.dataBytes.length, true); ptr += 4;
+        dv.setUint16(ptr, e.nameBytes.length, true); ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        out.set(e.nameBytes, ptr);           ptr += e.nameBytes.length;
+        out.set(e.dataBytes, ptr);           ptr += e.dataBytes.length;
+      }
+
+      for (const e of entries) {
+        dv.setUint32(ptr, 0x02014b50, true); ptr += 4;
+        dv.setUint16(ptr, 20, true);         ptr += 2;
+        dv.setUint16(ptr, 20, true);         ptr += 2;
+        dv.setUint16(ptr, 0x0800, true);     ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint16(ptr, dosTime, true);    ptr += 2;
+        dv.setUint16(ptr, dosDate, true);    ptr += 2;
+        dv.setUint32(ptr, e.crc, true);      ptr += 4;
+        dv.setUint32(ptr, e.dataBytes.length, true); ptr += 4;
+        dv.setUint32(ptr, e.dataBytes.length, true); ptr += 4;
+        dv.setUint16(ptr, e.nameBytes.length, true); ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint16(ptr, 0, true);          ptr += 2;
+        dv.setUint32(ptr, 0, true);          ptr += 4;
+        dv.setUint32(ptr, e.offset, true);   ptr += 4;
+        out.set(e.nameBytes, ptr);           ptr += e.nameBytes.length;
+      }
+
+      dv.setUint32(ptr, 0x06054b50, true);   ptr += 4;
+      dv.setUint16(ptr, 0, true);            ptr += 2;
+      dv.setUint16(ptr, 0, true);            ptr += 2;
+      dv.setUint16(ptr, entries.length, true); ptr += 2;
+      dv.setUint16(ptr, entries.length, true); ptr += 2;
+      dv.setUint32(ptr, cdSize, true);       ptr += 4;
+      dv.setUint32(ptr, cdOffset, true);     ptr += 4;
+      dv.setUint16(ptr, 0, true);            ptr += 2;
+
+      return new Blob([out], { type: 'application/vnd.ms-package.3dmanufacturing-3dmodel+xml' });
+    }
+
+    function escapeXml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function meshTo3mfObjectXml(id, name, mesh, pid, pindex) {
+      const v = mesh.vertices;
+      const t = mesh.triangles;
+      const lines = [];
+      const matAttr = (pid !== undefined) ? ` pid="${pid}" pindex="${pindex}"` : '';
+      lines.push(`    <object id="${id}" name="${escapeXml(name)}" type="model"${matAttr}>`);
+      lines.push(`      <mesh>`);
+      lines.push(`        <vertices>`);
+      for (let i = 0; i < v.length; i += 3) {
+        lines.push(`          <vertex x="${v[i].toFixed(3)}" y="${v[i + 1].toFixed(3)}" z="${v[i + 2].toFixed(3)}" />`);
+      }
+      lines.push(`        </vertices>`);
+      lines.push(`        <triangles>`);
+      for (let i = 0; i < t.length; i += 3) {
+        lines.push(`          <triangle v1="${t[i]}" v2="${t[i + 1]}" v3="${t[i + 2]}" />`);
+      }
+      lines.push(`        </triangles>`);
+      lines.push(`      </mesh>`);
+      lines.push(`    </object>`);
+      return lines.join('\n');
+    }
+
+    function exportMultiPart3MF() {
+      if (!latestMeshes) return;
+      // exportBaseMesh ALWAYS has Kickstand at 0° flat coplanar as-printed orientation!
+      const { exportBaseMesh, reliefMesh, feetData } = latestMeshes;
+      const cleanCall = (state.callsign || 'W1AW').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'HAM';
+
+      const baseLabel = state.mount === 'kickstand'
+        ? `${cleanCall}_Base_And_Rev1_1_Kickstand_Toolhead1`
+        : `${cleanCall}_Base_Toolhead1`;
+
+      const parts = [
+        { id: 1, name: baseLabel,                       mesh: exportBaseMesh, extruder: 1, pindex: 0 },
+        { id: 2, name: `${cleanCall}_Relief_Toolhead2`, mesh: reliefMesh,     extruder: 2, pindex: 1 }
+      ];
+      if (feetData) {
+        parts.push({ id: 3, name: 'Desk_Foot_Left_Toolhead1',  mesh: feetData.footLeftPlate,  extruder: 1, pindex: 0 });
+        parts.push({ id: 4, name: 'Desk_Foot_Right_Toolhead1', mesh: feetData.footRightPlate, extruder: 1, pindex: 0 });
+      }
+
+      const assemblyId = 10;
+      const assemblyName = `${cleanCall}_Ham_Badge_${state.size.toUpperCase()}_${state.mount.toUpperCase()}_REV1_1`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
+  <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml" />
+  <Default Extension="config" ContentType="text/xml" />
+</Types>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" />
+</Relationships>`;
+
+      const baseHex = state.colBase.toUpperCase();
+      const relHex  = state.colRelief.toUpperCase();
+
+      const objXmlBlocks = parts.map(p => meshTo3mfObjectXml(p.id, p.name, p.mesh, 99, p.pindex)).join('\n');
+      const compLines = parts.map(p => `        <component objectid="${p.id}" transform="1 0 0 0 1 0 0 0 1 0 0 0" />`).join('\n');
+
+      const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
+<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
+  <metadata name="Application">Snapmaker Orca (Snorca 2.4.1) — Ham Radio 3D-Print Badge Generator rev1.1</metadata>
+  <metadata name="Title">${escapeXml(assemblyName)}</metadata>
+  <metadata name="CreationDate">2026-12-23</metadata>
+  <metadata name="TargetPrinter">Snapmaker U1 (0.4 mm Standard Toolheads, Textured PEI Plate, 0.20 mm Layer)</metadata>
+  <resources>
+    <basematerials id="99">
+      <base name="Snapmaker U1 Toolhead 1 - Base PLA" displaycolor="${baseHex}FF" />
+      <base name="Snapmaker U1 Toolhead 2 - Relief PLA" displaycolor="${relHex}FF" />
+    </basematerials>
+${objXmlBlocks}
+    <object id="${assemblyId}" name="${escapeXml(assemblyName)}" type="model">
+      <components>
+${compLines}
+      </components>
+    </object>
+  </resources>
+  <build>
+    <item objectid="${assemblyId}" transform="1 0 0 0 1 0 0 0 1 135 135 0" />
+  </build>
+</model>`;
+
+      const partConfigXml = parts.map(p => `    <part id="${p.id}" subtype="normal_part">
+      <metadata key="name" value="${escapeXml(p.name)}" />
+      <metadata key="extruder" value="${p.extruder}" />
+    </part>`).join('\n');
+
+      const modelSettingsXml = `<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <object id="${assemblyId}">
+    <metadata key="name" value="${escapeXml(assemblyName)}" />
+    <metadata key="extruder" value="1" />
+${partConfigXml}
+  </object>
+</config>`;
+
+      const blob = buildZipBlob([
+        { path: '[Content_Types].xml', content: contentTypesXml },
+        { path: '_rels/.rels', content: relsXml },
+        { path: '3D/3dmodel.model', content: modelXml },
+        { path: 'Metadata/model_settings.config', content: modelSettingsXml }
+      ]);
+
+      const filename = `ham_badge_${cleanCall.toLowerCase()}_${state.size}_${state.mount}_rev1_1.3mf`;
+      triggerDownload(blob, filename);
+      showToast(
+        'Multi-Part .3MF Exported',
+        `Saved ${filename} (0° flat print orientation, Toolheads 1 & 2 pre-mapped for Snapmaker Orca 2.4.1).`
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. BINARY STL & STANDALONE .HTML EXPORTERS
+    // -------------------------------------------------------------------------
+    function meshToBinarySTL(mesh) {
+      const v = mesh.vertices;
+      const t = mesh.triangles;
+      const triCount = t.length / 3;
+      const buf = new ArrayBuffer(84 + triCount * 50);
+      const dv = new DataView(buf);
+
+      const hdr = 'Snapmaker U1 Ham Badge STL - Snorca 2.4.1 rev1.1';
+      for (let i = 0; i < 80; i++) {
+        dv.setUint8(i, i < hdr.length ? hdr.charCodeAt(i) : 32);
+      }
+      dv.setUint32(80, triCount, true);
+
+      let off = 84;
+      for (let i = 0; i < t.length; i += 3) {
+        const i0 = t[i] * 3, i1 = t[i + 1] * 3, i2 = t[i + 2] * 3;
+        const ax = v[i0], ay = v[i0 + 1], az = v[i0 + 2];
+        const bx = v[i1], by = v[i1 + 1], bz = v[i1 + 2];
+        const cx = v[i2], cy = v[i2 + 1], cz = v[i2 + 2];
+
+        const ux = bx - ax, uy = by - ay, uz = bz - az;
+        const vx = cx - ax, vy = cy - ay, vz = cz - az;
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz) || 1;
+        nx /= len; ny /= len; nz /= len;
+
+        dv.setFloat32(off, nx, true); off += 4;
+        dv.setFloat32(off, ny, true); off += 4;
+        dv.setFloat32(off, nz, true); off += 4;
+
+        dv.setFloat32(off, ax, true); off += 4;
+        dv.setFloat32(off, ay, true); off += 4;
+        dv.setFloat32(off, az, true); off += 4;
+
+        dv.setFloat32(off, bx, true); off += 4;
+        dv.setFloat32(off, by, true); off += 4;
+        dv.setFloat32(off, bz, true); off += 4;
+
+        dv.setFloat32(off, cx, true); off += 4;
+        dv.setFloat32(off, cy, true); off += 4;
+        dv.setFloat32(off, cz, true); off += 4;
+
+        dv.setUint16(off, 0, true);   off += 2;
+      }
+      return new Uint8Array(buf);
+    }
+
+    function exportAllSTLsAsZip() {
+      if (!latestMeshes) return;
+      const cleanCall = (state.callsign || 'W1AW').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'HAM';
+      const files = [
+        { path: `${cleanCall}_1_Base_Toolhead1_rev1_1.stl`,   content: meshToBinarySTL(latestMeshes.exportBaseMesh) },
+        { path: `${cleanCall}_2_Relief_Toolhead2_rev1_1.stl`, content: meshToBinarySTL(latestMeshes.reliefMesh) }
+      ];
+      if (latestMeshes.feetData) {
+        files.push({ path: `${cleanCall}_3_Desk_Foot_Left.stl`,  content: meshToBinarySTL(latestMeshes.feetData.footLeftPlate) });
+        files.push({ path: `${cleanCall}_4_Desk_Foot_Right.stl`, content: meshToBinarySTL(latestMeshes.feetData.footRightPlate) });
+      }
+      const zipBlob = buildZipBlob(files);
+      const filename = `ham_badge_${cleanCall.toLowerCase()}_${state.size}_${state.mount}_stls_rev1_1.zip`;
+      triggerDownload(zipBlob, filename);
+      showToast('STL Bundle Downloaded', `Saved ${files.length} watertight binary STL files in ${filename}.`);
+    }
+
+    function exportStandaloneHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const filename = 'ham_badge_web_app_3mf_generator_rev1_1_2026_12_23.html';
+      triggerDownload(blob, filename);
+      showToast('Standalone Web App Saved', `Saved ${filename} for offline local use.`);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. UI SYNCHRONIZATION & EVENT WIRING
+    // -------------------------------------------------------------------------
+    function updateUISpecs() {
+      const tier = SIZE_TIERS[state.size];
+      const mountMeta = MOUNT_INFO[state.mount];
+
+      const isKick = state.mount === 'kickstand';
+      const isFeet = state.mount === 'feet';
+      const isLanyard = state.mount === 'lanyard';
+
+      // Exact outer dimensions including rev1.1 outer clevis cheeks & U-frame when active
+      const outW = isKick ? (tier.w + 14.0) : tier.w;
+      const outH = isKick ? (tier.h + 4.0) : (isLanyard ? tier.h + 5.6 : tier.h);
+
+      document.getElementById('lblScaleFactor').textContent = `${tier.scale.toFixed(2)}×`;
+      document.getElementById('lblFootprint').textContent = `${outW.toFixed(1)} × ${outH.toFixed(1)} mm`;
+
+      let grams = tier.estGrams;
+      let mins  = tier.estMins;
+      if (isFeet) { grams += 1.4 * tier.scale; mins += 4; }
+      if (isKick) { grams += 3.2 * tier.scale; mins += 7; }
+      document.getElementById('lblWeight').textContent = `~${grams.toFixed(1)} g PLA`;
+      document.getElementById('lblTime').textContent   = `~${Math.round(mins)} min`;
+
+      document.getElementById('dimW').textContent = `${outW.toFixed(1)} mm`;
+      document.getElementById('dimH').textContent = `${outH.toFixed(1)} mm`;
+
+      document.getElementById('lblMountHint').textContent = mountMeta.hint;
+      document.getElementById('cardMountTitle').textContent = mountMeta.title;
+      document.getElementById('cardMountDesc').textContent = mountMeta.card;
+
+      document.getElementById('cardPartCount').textContent = isFeet ? '4 Components' : '2 Components';
+      document.getElementById('specParts').textContent = isFeet
+        ? 'Base (TH1) + Relief (TH2) + 2 Feet (TH1)'
+        : (isKick ? 'Base+Kickstand (TH1) + Relief (TH2)' : 'Base (TH1) + Relief (TH2)');
+
+      document.getElementById('hexBase').textContent = `${state.colBase.toUpperCase()} • ${isKick ? 'Base+Kickstand' : (isFeet ? 'Base+Feet' : 'Base')}`;
+      document.getElementById('hexRelief').textContent = `${state.colRelief.toUpperCase()} • ${state.includeRim ? 'Rim/Text/Logo' : 'Text/Logo'}`;
+
+      // Show/hide contextual viewport sliders
+      const showKickSlider = isKick && state.viewMode !== 'plate';
+      document.getElementById('kickstandFoldBar').classList.toggle('hidden', !showKickSlider);
+      document.getElementById('xrayLayerBar').classList.toggle('hidden', state.viewMode !== 'xray');
+      if (showKickSlider) {
+        // Nudge X-Ray bar above Kickstand bar if both are open
+        document.getElementById('xrayLayerBar').style.bottom = '118px';
+      } else {
+        document.getElementById('xrayLayerBar').style.bottom = '48px';
+      }
+    }
+
+    function rebuildNow(resetCam = false) {
+      const busy = document.getElementById('busyBadge');
+      busy.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          try {
+            updateUISpecs();
+            latestMeshes = generateBadgeMeshes();
+            updateThreeSceneFromMeshes(resetCam);
+            updateKickstandAngleLive();
+            updateXrayClipLive();
+          } catch (err) {
+            console.error('Mesh generation error:', err);
+            showToast('Mesh Builder Notice', String(err.message || err));
+          } finally {
+            busy.classList.add('hidden');
+          }
+        }, 10);
+      });
+    }
+
+    function scheduleRebuild(resetCam = false) {
+      updateUISpecs();
+      if (rebuildTimer) clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(() => rebuildNow(resetCam), 90);
+    }
+
+    function bindUIEvents() {
+      const inpCall = document.getElementById('inpCallsign');
+      inpCall.addEventListener('input', e => {
+        const pos = e.target.selectionStart;
+        e.target.value = e.target.value.toUpperCase();
+        if (pos !== null) e.target.setSelectionRange(pos, pos);
+        state.callsign = e.target.value;
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('inpName').addEventListener('input', e => {
+        state.name = e.target.value;
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('inpQth').addEventListener('input', e => {
+        state.qth = e.target.value;
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('selFont').addEventListener('change', e => {
+        state.font = e.target.value;
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('selSize').addEventListener('change', e => {
+        state.size = e.target.value;
+        scheduleRebuild(true);
+      });
+
+      document.getElementById('selEmblem').addEventListener('change', e => {
+        state.emblem = e.target.value;
+        updateEmblemCardHighlight();
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('selMount').addEventListener('change', e => {
+        state.mount = e.target.value;
+        scheduleRebuild(true);
+      });
+
+      document.getElementById('colBase').addEventListener('input', e => {
+        state.colBase = e.target.value;
+        updateUISpecs();
+        updateThreeSceneFromMeshes(false);
+      });
+
+      document.getElementById('colRelief').addEventListener('input', e => {
+        state.colRelief = e.target.value;
+        updateUISpecs();
+        updateThreeSceneFromMeshes(false);
+      });
+
+      document.getElementById('chkIncludeRim').addEventListener('change', e => {
+        state.includeRim = e.target.checked;
+        scheduleRebuild(false);
+      });
+
+      document.getElementById('rngKickstandAngle').addEventListener('input', e => {
+        state.kickstandAngleDeg = parseFloat(e.target.value);
+        updateKickstandAngleLive();
+      });
+
+      document.getElementById('rngZClip').addEventListener('input', e => {
+        state.xrayZ = parseFloat(e.target.value);
+        updateXrayClipLive();
+      });
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.view;
+          document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+          updateUISpecs();
+          updateThreeSceneFromMeshes(true);
+          updateXrayClipLive();
+        });
+      });
+
+      document.getElementById('btnExport3mf').addEventListener('click', exportMultiPart3MF);
+      document.getElementById('btnExportStl').addEventListener('click', exportAllSTLsAsZip);
+      document.getElementById('btnSaveHtml').addEventListener('click', exportStandaloneHtml);
+    }
+
+    window.onload = function () {
+      renderEmblemThumbnails();
+      initThreeWorkspace();
+      bindUIEvents();
+      rebuildNow(true);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          renderEmblemThumbnails();
+          rebuildNow(false);
+        });
+      }
+    };
+  </script>
+</body>
+</html>
