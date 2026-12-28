@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Artifact: highdesert_projects_hub_web_index_rev1_0_2026_12_27.html -->
+  <title>High Desert Workshop | 3D Printing & Fabrication Utilities</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171f27;
+      --panel-hover: #1d2731;
+      --border: #2a3644;
+      --text: #e6edf3;
+      --muted: #8b98a5;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --badge-bg: #1f2d3d;
+      --badge-text: #7dd3fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #121820;
+      padding: 2.25rem 1.5rem;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 680px;
+    }
+    main {
+      flex: 1;
+      padding: 2.25rem 1.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      background: var(--panel-hover);
+      border-color: var(--accent);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #2b4257;
+    }
+    .rev {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 1.35rem;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #111827;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">High Desert Workshop</div>
+      <h1>3D Printing &amp; Fabrication Utilities</h1>
+      <p class="subtitle">Parametric multi-color .3MF browser generators and Python SDF CAD scripts built for multi-toolhead FFF 3D printers.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="meta-row">
+              <span class="tag">Browser .3MF App</span>
+              <span class="rev">REV 1.2</span>
+            </div>
+            <h2>Ham Radio Name Badge Generator</h2>
+            <p>Client-side multi-part .3MF callsign badge generator featuring a print-in-place double-shear conical clevis kickstand (45&deg; hard stop), snap-in desk feet, and wearable clip/magnet backings.</p>
+          </div>
+          <a class="btn" href="./ham-badge/index.html">Launch Badge Generator</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="meta-row">
+              <span class="tag">Browser .3MF App</span>
+              <span class="rev">REV 1.2</span>
+            </div>
+            <h2>Filament Dry-Box Label Generator</h2>
+            <p>Generates hinged multi-color filament dry-box swatch labels and tub mounting clips in .3MF format with single-spool preview and CSV batch export.</p>
+          </div>
+          <a class="btn" href="./filament-labels/index.html">Launch Label Generator</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="meta-row">
+              <span class="tag">Python SDF CAD</span>
+              <span class="rev">REV 1.4</span>
+            </div>
+            <h2>RegO 7141 Propane Cap &amp; Plug Suite</h2>
+            <p>Parametric Python mesh scripts for multi-color ASA 7141F male hose plugs and 7141M female tank dust caps with arched tail-number inlays, free-spinning M3 pivot sleeves, and 90A TPU keepers.</p>
+          </div>
+          <a class="btn" href="./fuel-caps/index.html">View Scripts &amp; Guide</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      High Desert Workshop &bull; Client-side utilities run locally in your browser with zero server uploads.
+    </div>
+  </footer>
+</body>
+</html>
